@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PlacePrep | Aptitude</title>
+
+<style id="placeprep-global-css">
+/* =========================================================
+   PLACEPREP - COMPLETE STYLE.CSS
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8fafc;
+    color: #172033;
+    line-height: 1.6;
+    opacity: 1;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    position: relative;
+    z-index: 100;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border-bottom: 1px solid #e5e7eb;
+
+    backdrop-filter: blur(14px);
+}
+
+.nav-container {
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    text-decoration: none;
+
+    color: #172033;
+
+    font-size: 23px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+}
+
+.logo span:not(.logo-icon) {
+    color: #6366f1;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #8b5cf6
+        );
+
+    box-shadow:
+        0 8px 20px rgba(79, 70, 229, 0.25);
+
+    transition:
+        transform 0.3s ease;
+}
+
+.logo:hover .logo-icon {
+    transform:
+        rotate(-5deg)
+        scale(1.08);
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    position: relative;
+
+    padding: 9px 14px;
+
+    text-decoration: none;
+
+    color: #5b6475;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border-radius: 9px;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #4f46e5;
+
+    background: #eef2ff;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 7px 18px
+        rgba(79, 70, 229, 0.10);
+}
+
+.nav-links a.active {
+    color: #4f46e5;
+}
+
+
+/* =========================================================
+   LOGIN / SIGNUP
+========================================================= */
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.login-btn,
+.signup-btn {
+    text-decoration: none;
+
+    padding: 10px 17px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.login-btn {
+    color: #4f46e5;
+}
+
+.login-btn:hover {
+    transform: translateY(-4px);
+
+    background: #eef2ff;
+
+    box-shadow:
+        0 7px 18px
+        rgba(79, 70, 229, 0.10);
+}
+
+.signup-btn {
+    color: white;
+
+    background: #4f46e5;
+}
+
+.signup-btn:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 28px
+        rgba(79, 70, 229, 0.30);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    padding: 100px 0 110px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f7f8ff 100%
+        );
+}
+
+
+/* =========================================================
+   ANIMATED GRADIENT 1
+========================================================= */
+
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 850px;
+    height: 850px;
+
+    top: -350px;
+    right: -250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 25% 25%,
+            rgba(99, 102, 241, 0.70),
+            transparent 48%
+        ),
+
+        radial-gradient(
+            circle at 75% 55%,
+            rgba(168, 85, 247, 0.60),
+            transparent 50%
+        ),
+
+        radial-gradient(
+            circle at 45% 80%,
+            rgba(37, 99, 235, 0.50),
+            transparent 52%
+        );
+
+    filter: blur(45px);
+
+    opacity: 0.78;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    animation:
+        placeprepGradientOne
+        8s
+        ease-in-out
+        infinite alternate;
+}
+
+
+/* =========================================================
+   ANIMATED GRADIENT 2
+========================================================= */
+
+.hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    left: -250px;
+    bottom: -330px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 45% 45%,
+            rgba(79, 70, 229, 0.55),
+            transparent 55%
+        ),
+
+        radial-gradient(
+            circle at 70% 30%,
+            rgba(139, 92, 246, 0.45),
+            transparent 50%
+        ),
+
+        radial-gradient(
+            circle at 30% 80%,
+            rgba(59, 130, 246, 0.35),
+            transparent 55%
+        );
+
+    filter: blur(55px);
+
+    opacity: 0.70;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    animation:
+        placeprepGradientTwo
+        10s
+        ease-in-out
+        infinite alternate;
+}
+
+
+/* =========================================================
+   GRADIENT KEYFRAMES
+========================================================= */
+
+@keyframes placeprepGradientOne {
+
+    0% {
+        transform:
+            translate3d(0, 0, 0)
+            scale(1);
+    }
+
+    25% {
+        transform:
+            translate3d(-90px, 50px, 0)
+            scale(1.08);
+    }
+
+    50% {
+        transform:
+            translate3d(60px, 100px, 0)
+            scale(0.95);
+    }
+
+    75% {
+        transform:
+            translate3d(130px, -30px, 0)
+            scale(1.15);
+    }
+
+    100% {
+        transform:
+            translate3d(-40px, -90px, 0)
+            scale(1.02);
+    }
+}
+
+@keyframes placeprepGradientTwo {
+
+    0% {
+        transform:
+            translate3d(0, 0, 0)
+            scale(1);
+    }
+
+    25% {
+        transform:
+            translate3d(100px, -60px, 0)
+            scale(1.10);
+    }
+
+    50% {
+        transform:
+            translate3d(170px, 60px, 0)
+            scale(0.95);
+    }
+
+    75% {
+        transform:
+            translate3d(60px, 130px, 0)
+            scale(1.12);
+    }
+
+    100% {
+        transform:
+            translate3d(-50px, 50px, 0)
+            scale(1.02);
+    }
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-container {
+    position: relative;
+
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(380px, 0.95fr);
+
+    align-items: center;
+
+    gap: 70px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.hero-badge {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 8px 15px;
+
+    margin-bottom: 25px;
+
+    overflow: hidden;
+
+    border: 1px solid #dcdcff;
+
+    border-radius: 50px;
+
+    background:
+        rgba(255, 255, 255, 0.78);
+
+    color: #4f46e5;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero-badge::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 80%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.85),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation:
+        badgeShine
+        4s
+        ease-in-out
+        infinite;
+}
+
+@keyframes badgeShine {
+
+    0% {
+        left: -120%;
+    }
+
+    35% {
+        left: 130%;
+    }
+
+    100% {
+        left: 130%;
+    }
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.hero h1 {
+    margin-bottom: 22px;
+
+    font-size: clamp(45px, 5vw, 70px);
+
+    line-height: 1.05;
+
+    letter-spacing: -2.5px;
+
+    color: #172033;
+}
+
+.hero h1 span {
+
+    display: block;
+
+    background:
+        linear-gradient(
+            100deg,
+            #4f46e5,
+            #8b5cf6,
+            #6366f1,
+            #2563eb,
+            #8b5cf6
+        );
+
+    background-size: 300% 100%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        titleGradient
+        6s
+        ease
+        infinite;
+}
+
+@keyframes titleGradient {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.hero-description {
+
+    max-width: 600px;
+
+    margin-bottom: 32px;
+
+    color: #667085;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+========================================================= */
+
+.hero-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 42px;
+}
+
+.primary-btn,
+.secondary-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+
+    padding: 14px 22px;
+
+    border-radius: 11px;
+
+    font-weight: 700;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.primary-btn {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            110deg,
+            #4f46e5,
+            #6366f1,
+            #8b5cf6,
+            #2563eb,
+            #4f46e5
+        );
+
+    background-size: 300% 100%;
+
+    animation:
+        buttonGradient
+        5s
+        ease
+        infinite;
+}
+
+.primary-btn:hover {
+
+    transform:
+        translateY(-6px)
+        scale(1.02);
+
+    box-shadow:
+        0 16px 35px
+        rgba(79, 70, 229, 0.30);
+}
+
+.secondary-btn {
+
+    color: #4f46e5;
+
+    background: white;
+
+    border: 1px solid #dfe3ff;
+}
+
+.secondary-btn:hover {
+
+    transform:
+        translateY(-6px)
+        scale(1.02);
+
+    box-shadow:
+        0 14px 30px
+        rgba(15, 23, 42, 0.12);
+}
+
+@keyframes buttonGradient {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* =========================================================
+   HERO STATS
+========================================================= */
+
+.hero-stats {
+
+    display: flex;
+
+    gap: 35px;
+}
+
+.stat {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.stat strong {
+
+    color: #172033;
+
+    font-size: 22px;
+}
+
+.stat span {
+
+    color: #7a8496;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.hero-visual {
+
+    position: relative;
+
+    min-height: 450px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.dashboard-card {
+
+    width: min(100%, 430px);
+
+    padding: 28px;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    border-radius: 22px;
+
+    background:
+        rgba(255, 255, 255, 0.88);
+
+    box-shadow:
+        0 30px 70px
+        rgba(40, 45, 90, 0.15);
+
+    backdrop-filter: blur(18px);
+
+    animation:
+        dashboardFloat
+        5s
+        ease-in-out
+        infinite;
+
+    transition:
+        box-shadow 0.4s ease;
+}
+
+.dashboard-card:hover {
+
+    box-shadow:
+        0 35px 80px
+        rgba(79, 70, 229, 0.20);
+}
+
+@keyframes dashboardFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =========================================================
+   DASHBOARD HEADER
+========================================================= */
+
+.dashboard-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.small-text {
+
+    display: block;
+
+    color: #8992a3;
+
+    font-size: 12px;
+}
+
+.dashboard-header h3 {
+
+    margin-top: 3px;
+
+    font-size: 18px;
+}
+
+.dashboard-icon {
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #eef2ff;
+
+    font-size: 21px;
+
+    transition:
+        transform 0.35s ease;
+}
+
+.dashboard-card:hover .dashboard-icon {
+
+    transform:
+        rotate(-7deg)
+        scale(1.08);
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-section {
+    margin-bottom: 22px;
+}
+
+.progress-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+
+    color: #667085;
+
+    font-size: 13px;
+}
+
+.progress-info strong {
+    color: #4f46e5;
+}
+
+.progress-bar {
+
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #e8eaff;
+}
+
+.progress-fill {
+
+    width: 72%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #8b5cf6
+        );
+}
+
+
+/* =========================================================
+   DASHBOARD ITEMS
+========================================================= */
+
+.dashboard-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 14px 0;
+
+    border-top: 1px solid #edf0f5;
+
+    transition:
+        transform 0.3s ease,
+        padding-left 0.3s ease;
+}
+
+.dashboard-item:hover {
+
+    transform: translateX(5px);
+
+    padding-left: 5px;
+}
+
+.item-icon {
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #f1f3ff;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.dashboard-item:hover .item-icon {
+
+    transform:
+        rotate(-5deg)
+        scale(1.08);
+}
+
+.dashboard-item > div:nth-child(2) {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.dashboard-item strong {
+    font-size: 14px;
+}
+
+.dashboard-item span {
+
+    color: #8a93a3;
+
+    font-size: 12px;
+}
+
+.dashboard-item b {
+    color: #4f46e5;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.dashboard-item:hover b {
+
+    transform:
+        translateX(5px);
+}
+
+
+/* =========================================================
+   FLOATING CARDS
+========================================================= */
+
+.floating-card {
+
+    position: absolute;
+
+    padding: 11px 15px;
+
+    border-radius: 12px;
+
+    background: white;
+
+    box-shadow:
+        0 15px 35px
+        rgba(30, 41, 59, 0.12);
+
+    color: #475467;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.floating-one {
+
+    top: 45px;
+    right: -15px;
+
+    animation:
+        floatingOne
+        4s
+        ease-in-out
+        infinite;
+}
+
+.floating-two {
+
+    bottom: 55px;
+    left: -15px;
+
+    animation:
+        floatingTwo
+        4.5s
+        ease-in-out
+        infinite;
+}
+
+@keyframes floatingOne {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes floatingTwo {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+
+/* =========================================================
+   GENERAL SECTIONS
+========================================================= */
+
+.section {
+    padding: 100px 0;
+}
+
+.section-heading {
+
+    max-width: 700px;
+
+    margin: 0 auto 55px;
+
+    text-align: center;
+}
+
+.section-label {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #6366f1;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+
+    margin-bottom: 15px;
+
+    color: #172033;
+
+    font-size: clamp(30px, 4vw, 45px);
+
+    line-height: 1.15;
+}
+
+.section-heading h2 span {
+    color: #6366f1;
+}
+
+.section-heading p {
+    color: #737d8f;
+}
+
+
+/* =========================================================
+   CATEGORY CARDS
+   THIS CONTROLS HOME + APTITUDE CARDS
+========================================================= */
+
+.category-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+
+/* CARD */
+
+.category-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 28px;
+
+    border: 1px solid #e7eaf0;
+
+    border-radius: 18px;
+
+    background: white;
+
+    cursor: pointer;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+
+/* CARD HOVER */
+
+.category-card:hover {
+
+    transform:
+        translateY(-12px)
+        scale(1.015);
+
+    border-color: #c7ccff;
+
+    box-shadow:
+        0 25px 50px
+        rgba(79, 70, 229, 0.16);
+}
+
+
+/* CARD GLOW */
+
+.category-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -100px;
+    right: -100px;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(99, 102, 241, 0.15),
+            transparent 70%
+        );
+
+    opacity: 0;
+
+    transform: scale(0.5);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.5s ease;
+
+    pointer-events: none;
+}
+
+.category-card:hover::before {
+
+    opacity: 1;
+
+    transform: scale(1.3);
+}
+
+
+/* ICON */
+
+.category-icon {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 14px;
+
+    background: #eef2ff;
+
+    font-size: 23px;
+
+    transform:
+        translateY(0)
+        rotate(0deg)
+        scale(1);
+
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+}
+
+
+/* ICON HOVER */
+
+.category-card:hover .category-icon {
+
+    transform:
+        translateY(-3px)
+        rotate(-5deg)
+        scale(1.12);
+
+    box-shadow:
+        0 8px 18px
+        rgba(79, 70, 229, 0.15);
+}
+
+
+/* CARD TITLE */
+
+.category-card h3 {
+
+    position: relative;
+
+    z-index: 1;
+
+    margin-bottom: 10px;
+
+    font-size: 18px;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.category-card:hover h3 {
+
+    transform: translateX(3px);
+
+    color: #4f46e5;
+}
+
+
+/* CARD DESCRIPTION */
+
+.category-card p {
+
+    position: relative;
+
+    z-index: 1;
+
+    min-height: 90px;
+
+    margin-bottom: 15px;
+
+    color: #737d8f;
+
+    font-size: 14px;
+}
+
+
+/* CARD LINK */
+
+.category-card a {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: inline-block;
+
+    color: #4f46e5;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    transform: translateX(0);
+
+    transition:
+        transform 0.3s ease,
+        letter-spacing 0.3s ease;
+}
+
+.category-card:hover a {
+
+    transform: translateX(7px);
+
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   WHY SECTION
+========================================================= */
+
+.why-section {
+    background: #ffffff;
+}
+
+.why-container {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 0.75fr;
+
+    gap: 90px;
+
+    align-items: center;
+}
+
+.why-content h2 {
+
+    margin-bottom: 18px;
+
+    font-size: clamp(32px, 4vw, 46px);
+
+    line-height: 1.15;
+}
+
+.why-content h2 span {
+    color: #6366f1;
+}
+
+.why-content > p {
+
+    margin-bottom: 35px;
+
+    color: #737d8f;
+}
+
+
+/* BENEFITS */
+
+.benefit {
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.benefit-icon {
+
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    font-weight: 800;
+}
+
+.benefit h4 {
+    margin-bottom: 3px;
+}
+
+.benefit p {
+
+    color: #7b8494;
+
+    font-size: 13px;
+}
+
+
+/* WHY CARD */
+
+.why-card {
+
+    padding: 40px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #eef2ff,
+            #f5f3ff
+        );
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 50px
+        rgba(79, 70, 229, 0.10);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.why-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 30px 60px
+        rgba(79, 70, 229, 0.16);
+}
+
+.achievement-icon {
+
+    font-size: 45px;
+
+    margin-bottom: 12px;
+}
+
+.why-card h3 {
+
+    margin-bottom: 8px;
+
+    font-size: 24px;
+}
+
+.why-card > p {
+
+    margin-bottom: 25px;
+
+    color: #737d8f;
+}
+
+
+/* =========================================================
+   MINI PROGRESS
+========================================================= */
+
+.mini-progress {
+    margin-bottom: 25px;
+}
+
+.mini-progress-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+
+    color: #667085;
+
+    font-size: 13px;
+}
+
+.mini-progress-top strong {
+    color: #4f46e5;
+}
+
+.mini-bar {
+
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #dfe3ff;
+}
+
+.mini-bar div {
+
+    width: 72%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #8b5cf6
+        );
+}
+
+
+/* =========================================================
+   FULL BUTTON
+========================================================= */
+
+.full-btn {
+
+    display: block;
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    color: white;
+
+    background: #4f46e5;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.full-btn:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.02);
+
+    box-shadow:
+        0 14px 28px
+        rgba(79, 70, 229, 0.25);
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta-section {
+
+    padding: 90px 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+
+    color: white;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+.cta-content {
+
+    max-width: 700px;
+
+    margin: auto;
+}
+
+.cta-icon {
+
+    font-size: 40px;
+
+    margin-bottom: 15px;
+}
+
+.cta-content h2 {
+
+    margin-bottom: 15px;
+
+    font-size: clamp(30px, 4vw, 45px);
+
+    line-height: 1.15;
+}
+
+.cta-content p {
+
+    margin-bottom: 28px;
+
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.cta-button {
+
+    display: inline-flex;
+
+    padding: 14px 22px;
+
+    border-radius: 10px;
+
+    color: #4f46e5;
+
+    background: white;
+
+    text-decoration: none;
+
+    font-weight: 800;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+
+    transform:
+        translateY(-5px)
+        scale(1.02);
+
+    box-shadow:
+        0 15px 30px
+        rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+    background: #111827;
+
+    color: white;
+
+    padding-top: 65px;
+}
+
+.footer-container {
+
+    display: grid;
+
+    grid-template-columns:
+        1.5fr 1fr 1fr;
+
+    gap: 60px;
+
+    padding-bottom: 50px;
+}
+
+.footer-brand p {
+
+    max-width: 300px;
+
+    margin-top: 15px;
+
+    color: #9ca3af;
+
+    font-size: 14px;
+}
+
+.footer-column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.footer-column h4 {
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+
+    color: #9ca3af;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-column a:hover {
+
+    color: white;
+
+    transform: translateX(5px);
+}
+
+.footer-bottom {
+
+    padding: 20px;
+
+    border-top: 1px solid #252d3a;
+
+    text-align: center;
+
+    color: #7d8797;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+    }
+
+    .hero-content {
+
+        max-width: 750px;
+
+        margin: auto;
+
+        text-align: center;
+    }
+
+    .hero-buttons,
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-description {
+
+        margin-left: auto;
+
+        margin-right: auto;
+    }
+
+    .hero-visual {
+
+        max-width: 550px;
+
+        margin: auto;
+
+        width: 100%;
+    }
+
+    .category-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .why-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+
+    .why-content {
+        text-align: center;
+    }
+
+    .benefit {
+        text-align: left;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .nav-buttons {
+        display: none;
+    }
+
+    .nav-container {
+        min-height: 68px;
+    }
+
+    .hero {
+        padding: 70px 0 80px;
+    }
+
+    .hero h1 {
+
+        font-size: 43px;
+
+        letter-spacing: -1.5px;
+    }
+
+    .hero-buttons {
+
+        flex-direction: column;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+
+        width: 100%;
+    }
+
+    .hero-stats {
+
+        gap: 18px;
+
+        flex-wrap: wrap;
+    }
+
+    .dashboard-card {
+        padding: 22px;
+    }
+
+    .floating-card {
+        display: none;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .hero::before {
+
+        width: 550px;
+        height: 550px;
+
+        top: -200px;
+        right: -250px;
+
+        filter: blur(40px);
+    }
+
+    .hero::after {
+
+        width: 450px;
+        height: 450px;
+
+        left: -250px;
+        bottom: -220px;
+
+        filter: blur(45px);
+    }
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="page-wrapper">
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <!-- LOGO -->
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">
+                    P
+                </span>
+
+                Place<span>Prep</span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="aptitude.html"
+                   class="active">
+
+                    Aptitude
+
+                </a>
+
+                <a href="#">
+                    Coding
+                </a>
+
+                <a href="#">
+                    Interview
+                </a>
+
+                <a href="#">
+                    Resources
+                </a>
+
+            </nav>
+
+
+            <!-- BUTTONS -->
+
+            <div class="nav-buttons">
+
+                <a href="#"
+                   class="login-btn">
+
+                    Login
+
+                </a>
+
+                <a href="#"
+                   class="signup-btn">
+
+                    Get Started
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="container hero-container">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+
+                    🧮 Aptitude Preparation
+
+                </div>
+
+
+                <h1>
+
+                    Improve Your
+
+                    <span>
+                        Aptitude Skills.
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Practice important aptitude topics
+                    commonly asked in placement tests.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="#topics"
+                       class="primary-btn">
+
+                        Explore Topics →
+
+                    </a>
+
+
+                    <a href="index.html"
+                       class="secondary-btn">
+
+                        ← Back Home
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RIGHT SIDE DASHBOARD -->
+
+            <div class="hero-visual">
+
+                <div class="dashboard-card">
+
+
+                    <div class="dashboard-header">
+
+                        <div>
+
+                            <span class="small-text">
+
+                                Practice Area
+
+                            </span>
+
+                            <h3>
+                                Aptitude
+                            </h3>
+
+                        </div>
+
+
+                        <div class="dashboard-icon">
+
+                            🧮
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PERCENTAGES -->
+
+                    <div class="dashboard-item">
+
+                        <div class="item-icon">
+
+                            %
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                Percentages
+                            </strong>
+
+                            <span>
+                                Basic to advanced
+                            </span>
+
+                        </div>
+
+
+                        <b>
+                            →
+                        </b>
+
+                    </div>
+
+
+
+                    <!-- PROFIT LOSS -->
+
+                    <div class="dashboard-item">
+
+                        <div class="item-icon">
+
+                            ₹
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                Profit & Loss
+                            </strong>
+
+                            <span>
+                                Placement questions
+                            </span>
+
+                        </div>
+
+
+                        <b>
+                            →
+                        </b>
+
+                    </div>
+
+
+
+                    <!-- TIME WORK -->
+
+                    <div class="dashboard-item">
+
+                        <div class="item-icon">
+
+                            ⏱️
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                Time & Work
+                            </strong>
+
+                            <span>
+                                Practice problems
+                            </span>
+
+                        </div>
+
+
+                        <b>
+                            →
+                        </b>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= TOPICS ================= -->
+
+    <section class="section categories"
+             id="topics">
+
+
+        <div class="container">
+
+
+            <!-- HEADING -->
+
+            <div class="section-heading">
+
+                <span class="section-label">
+
+                    APTITUDE TOPICS
+
+                </span>
+
+
+                <h2>
+
+                    Choose a Topic and
+
+                    <span>
+                        Start Practicing
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Begin with basic concepts and
+                    gradually improve your
+                    problem-solving speed.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ================= CARDS ================= -->
+
+            <div class="category-grid">
+
+
+
+                <!-- =================================================
+                     1. PERCENTAGES
+                ================================================= -->
+
+                <div class="category-card">
+
+
+                    <div class="category-icon">
+
+                        %
+
+                    </div>
+
+
+                    <h3>
+
+                        Percentages
+
+                    </h3>
+
+
+                    <p>
+
+                        Learn percentage concepts
+                        and solve placement-oriented
+                        questions.
+
+                    </p>
+
+
+                    <!-- IMPORTANT:
+                         THIS BUTTON OPENS percentage.html -->
+
+                    <a href="percentage.html">
+
+                        Practice Now →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     2. PROFIT & LOSS
+                ================================================= -->
+
+                <div class="category-card">
+
+
+                    <div class="category-icon">
+
+                        ₹
+
+                    </div>
+
+
+                    <h3>
+
+                        Profit & Loss
+
+                    </h3>
+
+
+                    <p>
+
+                        Practice cost price,
+                        selling price, profit
+                        and loss questions.
+
+                    </p>
+
+
+                    <!-- We will connect this later -->
+
+                    <a href="#">
+
+                        Practice Now →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     3. TIME & WORK
+                ================================================= -->
+
+                <div class="category-card">
+
+
+                    <div class="category-icon">
+
+                        ⏱️
+
+                    </div>
+
+
+                    <h3>
+
+                        Time & Work
+
+                    </h3>
+
+
+                    <p>
+
+                        Solve work efficiency
+                        and time-based placement
+                        problems.
+
+                    </p>
+
+
+                    <!-- We will connect this later -->
+
+                    <a href="#">
+
+                        Practice Now →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     4. PROBABILITY
+                ================================================= -->
+
+                <div class="category-card">
+
+
+                    <div class="category-icon">
+
+                        🎲
+
+                    </div>
+
+
+                    <h3>
+
+                        Probability
+
+                    </h3>
+
+
+                    <p>
+
+                        Understand probability
+                        concepts and practice
+                        common questions.
+
+                    </p>
+
+
+                    <!-- We will connect this later -->
+
+                    <a href="#">
+
+                        Practice Now →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     5. TIME SPEED DISTANCE
+                ================================================= -->
+
+                <div class="category-card">
+
+
+                    <div class="category-icon">
+
+                        🚗
+
+                    </div>
+
+
+                    <h3>
+
+                        Time, Speed & Distance
+
+                    </h3>
+
+
+                    <p>
+
+                        Practice speed, distance
+                        and travel-related questions.
+
+                    </p>
+
+
+                    <!-- We will connect this later -->
+
+                    <a href="#">
+
+                        Practice Now →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     6. NUMBER SYSTEM
+                ================================================= -->
+
+                <div class="category-card">
+
+
+                    <div class="category-icon">
+
+                        🔢
+
+                    </div>
+
+
+                    <h3>
+
+                        Number System
+
+                    </h3>
+
+
+                    <p>
+
+                        Practice numbers,
+                        divisibility, remainders
+                        and related concepts.
+
+                    </p>
+
+
+                    <!-- We will connect this later -->
+
+                    <a href="#">
+
+                        Practice Now →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     7. RATIO PROPORTION
+                ================================================= -->
+
+                <div class="category-card">
+
+
+                    <div class="category-icon">
+
+                        ⚖️
+
+                    </div>
+
+
+                    <h3>
+
+                        Ratio & Proportion
+
+                    </h3>
+
+
+                    <p>
+
+                        Learn ratios and solve
+                        proportion-based problems.
+
+                    </p>
+
+
+                    <!-- We will connect this later -->
+
+                    <a href="#">
+
+                        Practice Now →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     8. AVERAGES
+                ================================================= -->
+
+                <div class="category-card">
+
+
+                    <div class="category-icon">
+
+                        📊
+
+                    </div>
+
+
+                    <h3>
+
+                        Averages
+
+                    </h3>
+
+
+                    <p>
+
+                        Practice average-based
+                        questions for placement
+                        examinations.
+
+                    </p>
+
+
+                    <!-- We will connect this later -->
+
+                    <a href="#">
+
+                        Practice Now →
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CTA ================= -->
+
+    <section class="cta-section">
+
+
+        <div class="container cta-content">
+
+
+            <div class="cta-icon">
+
+                🎯
+
+            </div>
+
+
+            <h2>
+
+                Practice Every Day.
+
+            </h2>
+
+
+            <p>
+
+                Improve your speed, accuracy
+                and confidence.
+
+            </p>
+
+
+            <a href="index.html"
+               class="cta-button">
+
+                ← Back to Home
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+
+        <div class="container footer-container">
+
+
+            <div class="footer-brand">
+
+
+                <a href="index.html"
+                   class="logo">
+
+                    <span class="logo-icon">
+
+                        P
+
+                    </span>
+
+                    Place<span>Prep</span>
+
+                </a>
+
+
+                <p>
+
+                    Your simple and smart platform
+                    for placement preparation.
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Preparation
+                </h4>
+
+
+                <a href="aptitude.html">
+                    Aptitude
+                </a>
+
+
+                <a href="#">
+                    Coding
+                </a>
+
+
+                <a href="#">
+                    Interview
+                </a>
+
+
+                <a href="#">
+                    Resources
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>
+                    PlacePrep
+                </h4>
+
+
+                <a href="#">
+                    About Us
+                </a>
+
+
+                <a href="#">
+                    Contact
+                </a>
+
+
+                <a href="#">
+                    Privacy Policy
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            © 2026 PlacePrep. All Rights Reserved.
+
+        </div>
+
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.body.classList.add("page-loaded");
+    /*
+       PAGE NAVIGATION
+
+       Normal browser navigation is intentionally used.
+       There is NO preventDefault(), NO page-exit class,
+       and NO setTimeout(). Therefore every HTML page
+       opens at the same speed.
+    */
+
+    const revealElements = document.querySelectorAll(
+        ".category-card, .benefit, .why-card, .dashboard-card"
+    );
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(function (element) {
+            element.classList.add("reveal");
+            revealObserver.observe(element);
+        });
+    } else {
+        revealElements.forEach(function (element) {
+            element.classList.add("reveal", "show");
+        });
+    }
+
+    document.querySelectorAll(
+        ".primary-btn, .secondary-btn, .signup-btn, .login-btn, .cta-button"
+    ).forEach(function (button) {
+        button.addEventListener("mousedown", function () {
+            this.style.transform = "scale(0.97)";
+        });
+        button.addEventListener("mouseup", function () {
+            this.style.transform = "";
+        });
+        button.addEventListener("mouseleave", function () {
+            this.style.transform = "";
+        });
+    });
+});
+</script>
+
+</body>
+
+</html>
