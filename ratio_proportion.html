@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PlacePrep | Ratio & Proportion</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =====================================================
+   RATIO & PROPORTION PAGE
+===================================================== */
+
+.rp-page {
+    min-height: calc(100vh - 76px);
+    padding: 65px 0 90px;
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f7f8ff 50%,
+        #ffffff 100%
+    );
+}
+
+.rp-container {
+    width: min(1120px, 92%);
+    margin: auto;
+}
+
+
+/* ================= HERO ================= */
+
+.rp-hero {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 48px;
+}
+
+.rp-badge {
+    display: inline-flex;
+    padding: 9px 16px;
+    border: 1px solid #dddfff;
+    border-radius: 50px;
+    background: #fff;
+    color: #4f46e5;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 8px 25px rgba(79,70,229,.08);
+}
+
+.rp-hero h1 {
+    margin: 18px 0 12px;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.05;
+    color: #172033;
+    letter-spacing: -2px;
+}
+
+.rp-hero h1 span {
+    background: linear-gradient(
+        100deg,
+        #4f46e5,
+        #8b5cf6,
+        #2563eb
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.rp-hero p {
+    max-width: 760px;
+    margin: auto;
+    color: #667085;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+
+/* ================= 7 NAVIGATION CARDS ================= */
+
+.rp-nav {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 12px !important;
+    margin-bottom: 48px !important;
+}
+
+.rp-nav a {
+    min-height: 96px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 9px !important;
+
+    padding: 16px 10px !important;
+
+    border: 1px solid #e5e7ef !important;
+    border-radius: 16px !important;
+
+    background: #fff !important;
+
+    color: #344054 !important;
+
+    text-decoration: none !important;
+    text-align: center !important;
+
+    font-size: 13px !important;
+    font-weight: 800 !important;
+
+    transition: all .25s ease !important;
+}
+
+.rp-nav a:hover {
+    transform: translateY(-5px) !important;
+
+    border-color: #aeb5ff !important;
+
+    color: #4f46e5 !important;
+
+    box-shadow:
+        0 14px 30px rgba(79,70,229,.12) !important;
+}
+
+.rp-nav b {
+    display: block !important;
+
+    font-size: 22px !important;
+
+    line-height: 1 !important;
+
+    margin: 0 !important;
+
+    font-weight: normal !important;
+}
+
+.rp-nav span {
+    display: block !important;
+    line-height: 1.2 !important;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.rp-section {
+    scroll-margin-top: 90px;
+
+    margin-bottom: 24px;
+
+    padding: 34px;
+
+    border: 1px solid #e5e7ef;
+
+    border-radius: 24px;
+
+    background: rgba(255,255,255,.95);
+
+    box-shadow:
+        0 18px 45px rgba(40,45,90,.07);
+
+    transition: .3s ease;
+}
+
+.rp-section:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 24px 55px rgba(40,45,90,.11);
+}
+
+
+/* ================= SECTION HEADING ================= */
+
+.rp-heading {
+    display: flex;
+
+    gap: 15px;
+
+    align-items: flex-start;
+
+    margin-bottom: 22px;
+}
+
+.rp-number {
+    width: 45px;
+    height: 45px;
+
+    flex: 0 0 45px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 13px;
+
+    color: #fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #8b5cf6
+        );
+
+    font-weight: 900;
+
+    box-shadow:
+        0 10px 24px rgba(79,70,229,.22);
+}
+
+.rp-heading h2 {
+    margin: 0 0 5px;
+
+    color: #172033;
+
+    font-size: 26px;
+}
+
+.rp-heading p {
+    margin: 0;
+
+    color: #737d8f;
+
+    font-size: 14px;
+}
+
+
+/* ================= CARDS ================= */
+
+.rp-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 14px;
+}
+
+.rp-card {
+    padding: 19px;
+
+    border: 1px solid #e7eaf0;
+
+    border-radius: 16px;
+
+    background: #fafbff;
+
+    transition: .25s ease;
+}
+
+.rp-card:hover {
+    transform: translateY(-6px);
+
+    border-color: #b8bdff;
+
+    box-shadow:
+        0 16px 30px rgba(79,70,229,.10);
+
+    background: #fff;
+}
+
+.rp-card h3 {
+    margin: 0 0 7px;
+
+    color: #344054;
+
+    font-size: 16px;
+}
+
+.rp-card p {
+    margin: 0;
+
+    color: #667085;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+}
+
+
+/* ================= FORMULAS ================= */
+
+.rp-formulas {
+    display: grid;
+
+    gap: 12px;
+}
+
+.rp-formula {
+    padding: 17px 19px;
+
+    border-left: 4px solid #6366f1;
+
+    border-radius: 12px;
+
+    background: #f7f8ff;
+
+    transition: .25s;
+}
+
+.rp-formula:hover {
+    transform: translateX(6px);
+
+    background: #eef0ff;
+}
+
+.rp-formula strong {
+    display: block;
+
+    color: #4f46e5;
+
+    margin-bottom: 5px;
+}
+
+
+/* ================= EXAMPLES ================= */
+
+.rp-example {
+    margin-top: 14px;
+
+    padding: 20px;
+
+    border: 1px solid #e1e4ff;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8f8ff,
+            #ffffff
+        );
+
+    transition: .25s;
+}
+
+.rp-example:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 14px 28px rgba(79,70,229,.10);
+}
+
+.rp-example h3 {
+    margin: 0 0 8px;
+
+    color: #172033;
+}
+
+.rp-answer {
+    margin-top: 10px;
+
+    padding: 10px 13px;
+
+    border-radius: 10px;
+
+    background: #ecfdf3;
+
+    color: #15803d;
+
+    font-weight: 800;
+}
+
+
+/* ================= PLACEMENT ================= */
+
+.rp-list {
+    display: grid;
+
+    gap: 12px;
+
+    padding: 0;
+
+    margin: 0;
+
+    list-style: none;
+}
+
+.rp-list li {
+    padding: 15px 18px;
+
+    border: 1px solid #e7eaf0;
+
+    border-radius: 13px;
+
+    background: #fafbff;
+
+    color: #475467;
+
+    transition: .25s;
+}
+
+.rp-list li:hover {
+    transform: translateX(7px);
+
+    border-color: #b8bdff;
+
+    background: #fff;
+
+    box-shadow:
+        0 10px 22px rgba(79,70,229,.08);
+}
+
+
+/* ================= MOCK TITLE ================= */
+
+.rp-mock-title {
+    text-align: center;
+
+    margin: 50px 0 24px;
+}
+
+.rp-mock-title h2 {
+    margin: 10px 0 7px;
+
+    color: #172033;
+
+    font-size: 34px;
+}
+
+.rp-mock-title p {
+    color: #737d8f;
+}
+
+
+/* ================= QUIZ ================= */
+
+.rp-quiz {
+    padding: 34px;
+
+    border: 1px solid #e5e7ef;
+
+    border-radius: 24px;
+
+    background: #fff;
+
+    box-shadow:
+        0 18px 45px rgba(40,45,90,.08);
+}
+
+.rp-quiz-start {
+    text-align: center;
+}
+
+.rp-start-icon {
+    font-size: 58px;
+}
+
+.rp-quiz-start h2 {
+    margin: 15px 0 10px;
+
+    color: #172033;
+
+    font-size: 32px;
+}
+
+.rp-quiz-start p {
+    color: #667085;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* ================= RULES ================= */
+
+.rp-rules {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 12px;
+
+    margin: 25px auto;
+
+    max-width: 650px;
+}
+
+.rp-rule {
+    padding: 17px;
+
+    text-align: center;
+
+    border: 1px solid #e7eaf0;
+
+    border-radius: 14px;
+
+    background: #fafbff;
+}
+
+.rp-rule strong {
+    display: block;
+
+    color: #4f46e5;
+
+    font-size: 21px;
+}
+
+.rp-rule span {
+    color: #737d8f;
+
+    font-size: 12px;
+}
+
+
+/* ================= BUTTON ================= */
+
+.rp-next {
+    border: 0;
+
+    border-radius: 12px;
+
+    padding: 13px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+
+    color: #fff;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.rp-next:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 22px rgba(79,70,229,.22);
+}
+
+.rp-next:disabled {
+    opacity: .45;
+
+    cursor: not-allowed;
+}
+
+
+/* ================= QUIZ AREA ================= */
+
+.rp-quiz-head {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.rp-timer {
+    padding: 9px 13px;
+
+    border-radius: 10px;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    font-weight: 900;
+}
+
+.rp-timer.warning {
+    background: #fff1f2;
+
+    color: #dc2626;
+
+    animation: rpPulse 1s infinite;
+}
+
+@keyframes rpPulse {
+
+    50% {
+        transform: scale(1.05);
+    }
+
+}
+
+.rp-progress {
+    height: 8px;
+
+    margin: 18px 0 25px;
+
+    border-radius: 99px;
+
+    background: #eceef4;
+
+    overflow: hidden;
+}
+
+.rp-progress span {
+    display: block;
+
+    height: 100%;
+
+    width: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #8b5cf6
+        );
+
+    transition: .3s;
+}
+
+.rp-question {
+    color: #172033;
+
+    font-size: 21px;
+
+    line-height: 1.55;
+
+    margin-bottom: 20px;
+}
+
+.rp-options {
+    display: grid;
+
+    gap: 11px;
+}
+
+.rp-option {
+    width: 100%;
+
+    padding: 15px 17px;
+
+    border: 1px solid #e3e6ed;
+
+    border-radius: 13px;
+
+    background: #fff;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    color: #344054;
+
+    transition: .2s;
+}
+
+.rp-option:hover:not(:disabled) {
+    transform: translateX(6px);
+
+    border-color: #8b8ff5;
+
+    background: #f8f8ff;
+}
+
+.rp-option.selected {
+    border-color: #6366f1;
+
+    background: #eef0ff;
+}
+
+.rp-option.correct {
+    border-color: #22c55e;
+
+    background: #ecfdf3;
+
+    color: #15803d;
+}
+
+.rp-option.wrong {
+    border-color: #ef4444;
+
+    background: #fff1f2;
+
+    color: #dc2626;
+}
+
+.rp-feedback {
+    min-height: 25px;
+
+    margin: 13px 0;
+
+    font-weight: 800;
+}
+
+.rp-feedback.good {
+    color: #15803d;
+}
+
+.rp-feedback.bad {
+    color: #dc2626;
+}
+
+.rp-actions {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 16px;
+}
+
+.rp-back {
+    color: #4f46e5;
+
+    text-decoration: none;
+
+    font-weight: 800;
+
+    font-size: 14px;
+}
+
+.rp-back:hover {
+    text-decoration: underline;
+}
+
+
+/* ================= RESULT ================= */
+
+.rp-result {
+    text-align: center;
+
+    display: none;
+}
+
+.rp-result-icon {
+    font-size: 58px;
+}
+
+.rp-final-score {
+    font-size: 44px;
+
+    font-weight: 900;
+
+    color: #4f46e5;
+
+    margin: 16px;
+}
+
+.rp-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 12px;
+
+    max-width: 650px;
+
+    margin: 25px auto;
+}
+
+.rp-stat {
+    padding: 18px;
+
+    border: 1px solid #e7eaf0;
+
+    border-radius: 14px;
+
+    background: #fafbff;
+}
+
+.rp-stat strong {
+    display: block;
+
+    color: #4f46e5;
+
+    font-size: 22px;
+}
+
+.rp-stat span {
+    color: #737d8f;
+
+    font-size: 12px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:900px) {
+
+    .rp-nav {
+        grid-template-columns:
+            repeat(4,1fr) !important;
+    }
+
+}
+
+@media (max-width:650px) {
+
+    .rp-page {
+        padding: 45px 0 70px;
+    }
+
+    .rp-nav {
+        grid-template-columns:
+            repeat(2,1fr) !important;
+    }
+
+    .rp-section,
+    .rp-quiz {
+        padding: 23px;
+    }
+
+    .rp-grid,
+    .rp-rules,
+    .rp-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .rp-quiz-head {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+<div class="container nav-container">
+
+<a href="index.html" class="logo">
+
+<span class="logo-icon">P</span>
+
+Place<span>Prep</span>
+
+</a>
+
+
+<nav class="nav-links">
+
+<a href="index.html">
+Home
+</a>
+
+<a href="aptitude.html" class="active">
+Aptitude
+</a>
+
+<a href="#">
+Coding
+</a>
+
+<a href="#">
+Interview
+</a>
+
+<a href="#">
+Resources
+</a>
+
+</nav>
+
+
+<div class="nav-buttons">
+
+<a href="login.html" class="login-btn">
+Login
+</a>
+
+<a href="register.html" class="signup-btn">
+Get Started
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<main class="rp-page">
+
+<div class="rp-container">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="rp-hero">
+
+<span class="rp-badge">
+⚖️ Aptitude • Ratio & Proportion
+</span>
+
+<h1>
+Master <span>Ratio & Proportion.</span>
+</h1>
+
+<p>
+Learn ratios from the basics, understand proportion,
+master important formulas and shortcuts, solve
+placement-level problems and test yourself with
+a timed practice quiz.
+</p>
+
+</section>
+
+
+
+<!-- =====================================================
+     7 NAVIGATION CARDS
+===================================================== -->
+
+<nav class="rp-nav">
+
+<a href="#what">
+<b>📖</b>
+<span>What is it?</span>
+</a>
+
+<a href="#basics">
+<b>🧠</b>
+<span>Basic Concepts</span>
+</a>
+
+<a href="#formulas">
+<b>📐</b>
+<span>Formulas</span>
+</a>
+
+<a href="#tricks">
+<b>💡</b>
+<span>Tricks</span>
+</a>
+
+<a href="#examples">
+<b>📝</b>
+<span>Examples</span>
+</a>
+
+<a href="#placement">
+<b>🎯</b>
+<span>Placement</span>
+</a>
+
+<a href="#mock-test">
+<b>🏆</b>
+<span>Practice Quiz</span>
+</a>
+
+</nav>
+
+
+
+<!-- =====================================================
+     SECTION 1
+===================================================== -->
+
+<section class="rp-section" id="what">
+
+<div class="rp-heading">
+
+<div class="rp-number">
+1
+</div>
+
+<div>
+
+<h2>
+📖 What is Ratio & Proportion?
+</h2>
+
+<p>
+Understand the basic idea before solving questions.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="rp-grid">
+
+
+<div class="rp-card">
+
+<h3>
+⚖️ Ratio
+</h3>
+
+<p>
+A ratio compares two quantities of the same kind.
+For example, if there are 2 boys and 3 girls,
+their ratio is 2:3.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+🔢 Terms of a Ratio
+</h3>
+
+<p>
+In a:b, a is called the first term and b is
+called the second term.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+➗ Equivalent Ratios
+</h3>
+
+<p>
+Ratios remain equivalent when both terms are
+multiplied or divided by the same non-zero number.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+🔗 Proportion
+</h3>
+
+<p>
+A proportion means that two ratios are equal.
+For example, 2:3 = 4:6.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+📈 Direct Proportion
+</h3>
+
+<p>
+When one quantity increases in the same relationship
+with another quantity, they are directly proportional.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+📉 Inverse Proportion
+</h3>
+
+<p>
+When one quantity increases while the other decreases
+so that their product remains constant, they are
+inversely proportional.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SECTION 2
+===================================================== -->
+
+<section class="rp-section" id="basics">
+
+<div class="rp-heading">
+
+<div class="rp-number">
+2
+</div>
+
+<div>
+
+<h2>
+🧠 Basic Concepts
+</h2>
+
+<p>
+Important concepts used in placement questions.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="rp-grid">
+
+
+<div class="rp-card">
+
+<h3>
+Simplifying Ratios
+</h3>
+
+<p>
+Divide both terms by their HCF to get the simplest
+form of a ratio.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+Ratio of Three Numbers
+</h3>
+
+<p>
+Ratios such as 2:3:4 compare three quantities.
+All quantities must use compatible units.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+Ratio and Fraction
+</h3>
+
+<p>
+The ratio a:b can be represented as the fraction a/b.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+Sharing in a Ratio
+</h3>
+
+<p>
+To divide a quantity in the ratio a:b, first find
+the total number of parts a+b.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+Direct Proportion
+</h3>
+
+<p>
+If x is directly proportional to y, their ratio x/y
+remains constant.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+Inverse Proportion
+</h3>
+
+<p>
+If x is inversely proportional to y, their product
+xy remains constant.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+Fourth Proportional
+</h3>
+
+<p>
+If a:b = c:x, then x is called the fourth proportional
+to a, b and c.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+Mean Proportional
+</h3>
+
+<p>
+If a:x = x:b, then x is the mean proportional between
+a and b.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SECTION 3
+===================================================== -->
+
+<section class="rp-section" id="formulas">
+
+<div class="rp-heading">
+
+<div class="rp-number">
+3
+</div>
+
+<div>
+
+<h2>
+📐 Important Formulas
+</h2>
+
+<p>
+Formulas you should remember for aptitude tests.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="rp-formulas">
+
+
+<div class="rp-formula">
+
+<strong>Basic Ratio</strong>
+
+a:b = a/b
+
+</div>
+
+
+<div class="rp-formula">
+
+<strong>Proportion</strong>
+
+a:b = c:d → ad = bc
+
+</div>
+
+
+<div class="rp-formula">
+
+<strong>Divide a Quantity in Ratio a:b</strong>
+
+First share = Total × a/(a+b)
+
+Second share = Total × b/(a+b)
+
+</div>
+
+
+<div class="rp-formula">
+
+<strong>Direct Proportion</strong>
+
+x/y = constant
+
+</div>
+
+
+<div class="rp-formula">
+
+<strong>Inverse Proportion</strong>
+
+xy = constant
+
+</div>
+
+
+<div class="rp-formula">
+
+<strong>Mean Proportional</strong>
+
+If a:x = x:b, then x² = ab
+
+</div>
+
+
+<div class="rp-formula">
+
+<strong>Compound Ratio</strong>
+
+Ratio of a:b and c:d = ac:bd
+
+</div>
+
+
+<div class="rp-formula">
+
+<strong>Duplicate Ratio</strong>
+
+Duplicate ratio of a:b = a²:b²
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SECTION 4
+===================================================== -->
+
+<section class="rp-section" id="tricks">
+
+<div class="rp-heading">
+
+<div class="rp-number">
+4
+</div>
+
+<div>
+
+<h2>
+💡 Short Tricks & Logic
+</h2>
+
+<p>
+Quick methods that save time in placement exams.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="rp-grid">
+
+
+<div class="rp-card">
+
+<h3>
+⚡ Always Simplify
+</h3>
+
+<p>
+Before solving a ratio question, reduce the ratio
+to its simplest form whenever possible.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+⚡ Find Total Parts
+</h3>
+
+<p>
+For a:b, total parts = a+b. This makes sharing
+questions much faster.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+⚡ Use Cross Multiplication
+</h3>
+
+<p>
+For a:b = c:d, cross multiply:
+a × d = b × c.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+⚡ Same Units
+</h3>
+
+<p>
+Always convert quantities into the same unit before
+forming their ratio.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+⚡ Direct or Inverse?
+</h3>
+
+<p>
+Ask: "When one increases, does the other increase
+or decrease?" This quickly identifies the type.
+</p>
+
+</div>
+
+
+<div class="rp-card">
+
+<h3>
+🎯 Ratio Scaling
+</h3>
+
+<p>
+If a:b = 3:5, then multiplying both by 2 gives
+6:10 without changing the ratio.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SECTION 5
+===================================================== -->
+
+<section class="rp-section" id="examples">
+
+<div class="rp-heading">
+
+<div class="rp-number">
+5
+</div>
+
+<div>
+
+<h2>
+📝 Solved Examples
+</h2>
+
+<p>
+Easy → medium → placement-level examples.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="rp-example">
+
+<h3>
+Easy — Simplify a Ratio
+</h3>
+
+<p>
+Simplify the ratio 24:36.
+</p>
+
+<div class="rp-answer">
+Answer: Divide by 12 → 2:3
+</div>
+
+</div>
+
+
+<div class="rp-example">
+
+<h3>
+Medium — Divide Money
+</h3>
+
+<p>
+Divide ₹500 between A and B in the ratio 2:3.
+</p>
+
+<div class="rp-answer">
+Answer: Total parts = 5.
+A = ₹200 and B = ₹300.
+</div>
+
+</div>
+
+
+<div class="rp-example">
+
+<h3>
+Find the Missing Term
+</h3>
+
+<p>
+If 3:5 = 12:x, find x.
+</p>
+
+<div class="rp-answer">
+Answer: 3x = 60 → x = 20
+</div>
+
+</div>
+
+
+<div class="rp-example">
+
+<h3>
+Three-Part Ratio
+</h3>
+
+<p>
+The ratio of boys, girls and teachers is 3:2:1.
+If there are 30 people in total, how many are boys?
+</p>
+
+<div class="rp-answer">
+Answer: Total parts = 6.
+One part = 5. Boys = 3 × 5 = 15.
+</div>
+
+</div>
+
+
+<div class="rp-example">
+
+<h3>
+Direct Proportion
+</h3>
+
+<p>
+5 pens cost ₹50. What will 8 pens cost if the
+price per pen remains the same?
+</p>
+
+<div class="rp-answer">
+Answer: 50/5 = ₹10 per pen.
+8 × 10 = ₹80.
+</div>
+
+</div>
+
+
+<div class="rp-example">
+
+<h3>
+Inverse Proportion
+</h3>
+
+<p>
+6 workers complete a job in 10 days.
+How many days will 12 workers take, assuming
+the same work rate?
+</p>
+
+<div class="rp-answer">
+Answer: Workers × Days = constant.
+6 × 10 = 12 × x → x = 5 days.
+</div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     SECTION 6
+===================================================== -->
+
+<section class="rp-section" id="placement">
+
+<div class="rp-heading">
+
+<div class="rp-number">
+6
+</div>
+
+<div>
+
+<h2>
+🎯 Placement Questions
+</h2>
+
+<p>
+Important question patterns to practice.
+</p>
+
+</div>
+
+</div>
+
+
+<ul class="rp-list">
+
+<li>
+⚖️ Simplification of ratios
+</li>
+
+<li>
+💰 Distribution of money in a given ratio
+</li>
+
+<li>
+👨‍👩‍👧 Age problems using ratios
+</li>
+
+<li>
+🎯 Ratio of marks, salaries and investments
+</li>
+
+<li>
+📊 Ratio of three or more quantities
+</li>
+
+<li>
+🔗 Direct proportion problems
+</li>
+
+<li>
+🔄 Inverse proportion problems
+</li>
+
+<li>
+🔥 Compound and mixed ratio problems
+</li>
+
+</ul>
+
+</section>
+
+
+
+<!-- =====================================================
+     MOCK TEST TITLE
+===================================================== -->
+
+<div
+class="rp-mock-title"
+id="mock-test">
+
+<span class="rp-badge">
+🏆 Final Challenge
+</span>
+
+<h2>
+Ratio & Proportion Practice Quiz
+</h2>
+
+<p>
+50+ question bank • 10 random questions • 10-minute time limit
+</p>
+
+</div>
+
+
+
+<!-- =====================================================
+     QUIZ
+===================================================== -->
+
+<section class="rp-quiz">
+
+
+<div
+class="rp-quiz-start"
+id="quizStart">
+
+<div class="rp-start-icon">
+🏆
+</div>
+
+<h2>
+Ready for the Ratio & Proportion Mock Test?
+</h2>
+
+<p>
+10 random questions will be selected from the question bank.
+You have <strong>10 minutes</strong> to complete the test.
+</p>
+
+
+<div class="rp-rules">
+
+<div class="rp-rule">
+
+<strong>50+</strong>
+
+<span>
+Question Bank
+</span>
+
+</div>
+
+
+<div class="rp-rule">
+
+<strong>10</strong>
+
+<span>
+Questions / Test
+</span>
+
+</div>
+
+
+<div class="rp-rule">
+
+<strong>10:00</strong>
+
+<span>
+Time Limit
+</span>
+
+</div>
+
+</div>
+
+
+<button
+class="rp-next"
+id="startQuiz"
+type="button">
+
+Start Mock Test →
+
+</button>
+
+</div>
+
+
+
+<!-- =====================================================
+     QUIZ AREA
+===================================================== -->
+
+<div
+id="quizArea"
+style="display:none">
+
+
+<div class="rp-quiz-head">
+
+<strong id="qNumber">
+Question 1 of 10
+</strong>
+
+
+<div>
+
+<span
+class="rp-timer"
+id="timer">
+
+10:00
+
+</span>
+
+<span
+id="quizScore"
+style="margin-left:8px;color:#667085;font-weight:800">
+
+Score: 0
+
+</span>
+
+</div>
+
+</div>
+
+
+<div class="rp-progress">
+
+<span id="progress"></span>
+
+</div>
+
+
+<div
+class="rp-question"
+id="question">
+</div>
+
+
+<div
+class="rp-options"
+id="options">
+</div>
+
+
+<div
+class="rp-feedback"
+id="feedback">
+</div>
+
+
+<div class="rp-actions">
+
+<a
+href="aptitude.html"
+class="rp-back">
+
+← Back to Aptitude
+
+</a>
+
+
+<button
+class="rp-next"
+id="next"
+disabled>
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+<div
+class="rp-result"
+id="result">
+
+<div
+class="rp-result-icon"
+id="resultIcon">
+
+🏆
+
+</div>
+
+
+<h2>
+Mock Test Completed!
+</h2>
+
+
+<p id="resultMessage"></p>
+
+
+<div
+class="rp-final-score"
+id="finalScore">
+
+0 / 10
+
+</div>
+
+
+<div class="rp-stats">
+
+
+<div class="rp-stat">
+
+<strong id="correct">
+0
+</strong>
+
+<span>
+Correct
+</span>
+
+</div>
+
+
+<div class="rp-stat">
+
+<strong id="wrong">
+0
+</strong>
+
+<span>
+Wrong / Unanswered
+</span>
+
+</div>
+
+
+<div class="rp-stat">
+
+<strong id="accuracy">
+0%
+</strong>
+
+<span>
+Accuracy
+</span>
+
+</div>
+
+
+</div>
+
+
+<button
+class="rp-next"
+id="retry"
+type="button">
+
+Try New Questions ↻
+
+</button>
+
+
+<a
+href="aptitude.html"
+class="rp-back"
+style="margin-left:15px">
+
+Back to Aptitude
+
+</a>
+
+</div>
+
+
+</section>
+
+</div>
+
+</main>
+
+
+
+<script>
+
+/* =====================================================
+   RATIO & PROPORTION QUESTION BANK
+===================================================== */
+
+const BANK = [
+
+{
+q:"Simplify the ratio 24:36.",
+options:["1:2","2:3","3:4","4:5"],
+answer:"2:3"
+},
+
+{
+q:"What is the ratio of 15 to 25?",
+options:["2:3","3:5","4:5","5:3"],
+answer:"3:5"
+},
+
+{
+q:"If 3:5 = 12:x, find x.",
+options:["15","18","20","24"],
+answer:"20"
+},
+
+{
+q:"Divide ₹500 in the ratio 2:3. What is the first share?",
+options:["₹100","₹150","₹200","₹250"],
+answer:"₹200"
+},
+
+{
+q:"Divide ₹600 in the ratio 1:2:3. What is the largest share?",
+options:["₹200","₹250","₹300","₹350"],
+answer:"₹300"
+},
+
+{
+q:"If a:b = 2:5 and b:c = 3:4, find a:b:c.",
+options:["2:5:4","6:15:20","2:15:20","6:5:4"],
+answer:"6:15:20"
+},
+
+{
+q:"If 4 pens cost ₹40, what is the cost of 7 pens?",
+options:["₹60","₹65","₹70","₹80"],
+answer:"₹70"
+},
+
+{
+q:"If 6 workers finish a job in 10 days, how many days will 12 workers take?",
+options:["3","4","5","6"],
+answer:"5"
+},
+
+{
+q:"The ratio of boys to girls is 3:2. If there are 25 students, how many are boys?",
+options:["10","12","15","18"],
+answer:"15"
+},
+
+{
+q:"If A:B = 4:7 and A = 20, find B.",
+options:["28","30","35","40"],
+answer:"35"
+},
+
+{
+q:"If x:y = 5:8 and y = 24, find x.",
+options:["12","15","18","20"],
+answer:"15"
+},
+
+{
+q:"The ratio of two numbers is 3:4 and their sum is 56. Find the smaller number.",
+options:["21","24","28","32"],
+answer:"24"
+},
+
+{
+q:"The ratio of two numbers is 5:7 and their difference is 18. Find the smaller number.",
+options:["30","35","40","45"],
+answer:"30"
+},
+
+{
+q:"If 2:3 = x:15, find x.",
+options:["5","8","10","12"],
+answer:"10"
+},
+
+{
+q:"If 5:8 = 20:x, find x.",
+options:["24","28","30","32"],
+answer:"32"
+},
+
+{
+q:"What is the fourth proportional to 2, 4 and 8?",
+options:["12","14","16","20"],
+answer:"16"
+},
+
+{
+q:"What is the mean proportional between 4 and 16?",
+options:["6","8","10","12"],
+answer:"8"
+},
+
+{
+q:"The ratio of A and B is 3:5. If A = 21, find B.",
+options:["25","30","35","40"],
+answer:"35"
+},
+
+{
+q:"A sum is divided in the ratio 4:5. If the smaller share is ₹80, find the total.",
+options:["₹160","₹180","₹200","₹220"],
+answer:"₹180"
+},
+
+{
+q:"The ratio of ages of A and B is 2:3. If A is 20, B's age is:",
+options:["25","30","35","40"],
+answer:"30"
+},
+
+{
+q:"If 8 books cost ₹400, how much will 12 books cost?",
+options:["₹500","₹550","₹600","₹650"],
+answer:"₹600"
+},
+
+{
+q:"If 10 machines produce 500 units, how many units will 20 machines produce at the same rate?",
+options:["750","900","1000","1200"],
+answer:"1000"
+},
+
+{
+q:"If 5 workers take 12 days, how many days will 10 workers take?",
+options:["4","5","6","8"],
+answer:"6"
+},
+
+{
+q:"If x:y = 3:7 and x+y = 50, find y.",
+options:["20","30","35","40"],
+answer:"35"
+},
+
+{
+q:"The ratio of income to expenditure is 5:4. If income is ₹25,000, expenditure is:",
+options:["₹15,000","₹18,000","₹20,000","₹22,000"],
+answer:"₹20,000"
+},
+
+{
+q:"The ratio of boys to girls is 5:4. If there are 45 students, how many girls are there?",
+options:["15","20","25","30"],
+answer:"20"
+},
+
+{
+q:"If 3 kg of rice costs ₹150, what is the cost of 8 kg?",
+options:["₹300","₹350","₹400","₹450"],
+answer:"₹400"
+},
+
+{
+q:"If 12 men complete a work in 15 days, how many days will 20 men take?",
+options:["7","8","9","10"],
+answer:"9"
+},
+
+{
+q:"If A:B = 2:3 and B:C = 4:5, find A:B:C.",
+options:["8:12:15","2:12:5","8:3:15","2:3:5"],
+answer:"8:12:15"
+},
+
+{
+q:"The ratio of two numbers is 7:9 and their sum is 80. Find the larger number.",
+options:["36","40","45","48"],
+answer:"45"
+},
+
+{
+q:"The ratio of two numbers is 4:7 and their difference is 21. Find the larger number.",
+options:["24","28","35","49"],
+answer:"49"
+},
+
+{
+q:"If 5:x = 15:21, find x.",
+options:["5","6","7","8"],
+answer:"7"
+},
+
+{
+q:"If 7:9 = 21:x, find x.",
+options:["24","27","30","36"],
+answer:"27"
+},
+
+{
+q:"A:B = 5:6. If B = 42, find A.",
+options:["30","35","36","40"],
+answer:"35"
+},
+
+{
+q:"The ratio of red to blue balls is 2:5. If there are 35 balls, how many are red?",
+options:["8","10","12","15"],
+answer:"10"
+},
+
+{
+q:"A sum of ₹900 is divided in the ratio 2:3:4. What is the second share?",
+options:["₹200","₹250","₹300","₹350"],
+answer:"₹300"
+},
+
+{
+q:"If x is directly proportional to y and x=10 when y=5, find x when y=15.",
+options:["20","25","30","35"],
+answer:"30"
+},
+
+{
+q:"If x is inversely proportional to y and x=10 when y=4, find x when y=8.",
+options:["2","4","5","8"],
+answer:"5"
+},
+
+{
+q:"If 4 workers can complete a task in 15 days, how many days will 6 workers take?",
+options:["8","10","12","14"],
+answer:"10"
+},
+
+{
+q:"If 8 men complete a job in 20 days, how many men are required to finish it in 10 days?",
+options:["12","14","16","18"],
+answer:"16"
+},
+
+{
+q:"The ratio 18:24 in simplest form is:",
+options:["2:3","3:4","4:5","5:6"],
+answer:"3:4"
+},
+
+{
+q:"The compound ratio of 2:3 and 4:5 is:",
+options:["6:8","8:15","8:12","4:15"],
+answer:"8:15"
+},
+
+{
+q:"The duplicate ratio of 2:3 is:",
+options:["2:6","4:6","4:9","6:9"],
+answer:"4:9"
+},
+
+{
+q:"If A:B = 3:4 and B:C = 8:9, find A:C.",
+options:["2:3","3:4","4:9","6:9"],
+answer:"2:3"
+},
+
+{
+q:"The ratio of 2 hours to 30 minutes is:",
+options:["2:1","3:1","4:1","5:1"],
+answer:"4:1"
+},
+
+{
+q:"The ratio of 2 metres to 50 centimetres is:",
+options:["2:1","3:1","4:1","5:1"],
+answer:"4:1"
+},
+
+{
+q:"If 5 notebooks cost ₹250, the cost of 9 notebooks is:",
+options:["₹400","₹450","₹500","₹550"],
+answer:"₹450"
+},
+
+{
+q:"A and B invest money in the ratio 3:5. If total profit is ₹16,000, B's share is:",
+options:["₹6,000","₹8,000","₹10,000","₹12,000"],
+answer:"₹10,000"
+},
+
+{
+q:"A:B:C = 2:3:5. If total amount is ₹20,000, C receives:",
+options:["₹6,000","₹8,000","₹10,000","₹12,000"],
+answer:"₹10,000"
+},
+
+{
+q:"If 15 workers complete a job in 8 days, how many workers are required for 5 days?",
+options:["20","24","25","30"],
+answer:"24"
+},
+
+{
+q:"If 3 pencils cost ₹15, what is the cost of 20 pencils?",
+options:["₹75","₹90","₹100","₹120"],
+answer:"₹100"
+},
+
+{
+q:"The ratio of 45 minutes to 1.5 hours is:",
+options:["1:2","2:3","1:3","3:2"],
+answer:"1:2"
+}
+
+];
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let test = [];
+
+let current = 0;
+
+let score = 0;
+
+let selected = null;
+
+let answered = false;
+
+let seconds = 600;
+
+let timerId = null;
+
+
+/* =====================================================
+   HELPER
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+
+/* =====================================================
+   SHUFFLE
+===================================================== */
+
+function shuffle(array) {
+
+    array = [...array];
+
+    for (
+        let i = array.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() * (i + 1)
+            );
+
+        [
+            array[i],
+            array[j]
+        ] =
+        [
+            array[j],
+            array[i]
+        ];
+    }
+
+    return array;
+}
+
+
+/* =====================================================
+   TIME
+===================================================== */
+
+function timeText(seconds) {
+
+    return String(
+        Math.floor(seconds / 60)
+    ).padStart(2,"0")
+
+    + ":"
+
+    + String(
+        seconds % 60
+    ).padStart(2,"0");
+}
+
+
+/* =====================================================
+   START TEST
+===================================================== */
+
+function startTest() {
+
+    clearInterval(timerId);
+
+    test =
+        shuffle(BANK).slice(0,10);
+
+    current = 0;
+
+    score = 0;
+
+    selected = null;
+
+    answered = false;
+
+    seconds = 600;
+
+
+    $("quizStart").style.display =
+        "none";
+
+    $("result").style.display =
+        "none";
+
+    $("quizArea").style.display =
+        "block";
+
+
+    loadQuestion();
+
+    updateTimer();
+
+
+    timerId =
+        setInterval(() => {
+
+            seconds--;
+
+            updateTimer();
+
+
+            if (seconds <= 0) {
+
+                clearInterval(timerId);
+
+                finish(true);
+
+            }
+
+        },1000);
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function updateTimer() {
+
+    $("timer").textContent =
+        timeText(
+            Math.max(seconds,0)
+        );
+
+
+    $("timer").classList.toggle(
+        "warning",
+        seconds <= 120
+    );
+}
+
+
+/* =====================================================
+   LOAD QUESTION
+===================================================== */
+
+function loadQuestion() {
+
+    const item =
+        test[current];
+
+
+    selected = null;
+
+    answered = false;
+
+
+    $("qNumber").textContent =
+        `Question ${current + 1} of 10`;
+
+
+    $("quizScore").textContent =
+        `Score: ${score}`;
+
+
+    $("progress").style.width =
+        `${((current + 1) / 10) * 100}%`;
+
+
+    $("question").textContent =
+        item.q;
+
+
+    $("feedback").textContent =
+        "";
+
+    $("feedback").className =
+        "rp-feedback";
+
+
+    $("next").disabled =
+        true;
+
+
+    $("next").textContent =
+        current === 9
+        ? "Submit Test →"
+        : "Next →";
+
+
+    const box =
+        $("options");
+
+    box.innerHTML = "";
+
+
+    shuffle(item.options)
+    .forEach(text => {
+
+        const button =
+            document.createElement("button");
+
+
+        button.className =
+            "rp-option";
+
+
+        button.type =
+            "button";
+
+
+        button.textContent =
+            text;
+
+
+        button.dataset.correct =
+            text === item.answer
+            ? "true"
+            : "false";
+
+
+        button.onclick = () => {
+
+            if (answered)
+                return;
+
+
+            document
+            .querySelectorAll(".rp-option")
+            .forEach(x =>
+                x.classList.remove("selected")
+            );
+
+
+            button.classList.add(
+                "selected"
+            );
+
+
+            selected =
+                button;
+
+
+            $("next").disabled =
+                false;
+        };
+
+
+        box.appendChild(button);
+
+    });
+}
+
+
+/* =====================================================
+   SUBMIT ANSWER
+===================================================== */
+
+function submitAnswer() {
+
+    if (!selected || answered)
+        return;
+
+
+    answered = true;
+
+
+    const correct =
+        selected.dataset.correct ===
+        "true";
+
+
+    document
+    .querySelectorAll(".rp-option")
+    .forEach(button => {
+
+        button.disabled = true;
+
+
+        if (
+            button.dataset.correct ===
+            "true"
+        ) {
+
+            button.classList.add(
+                "correct"
+            );
+
+        }
+
+    });
+
+
+    if (correct) {
+
+        score++;
+
+
+        selected.classList.add(
+            "correct"
+        );
+
+
+        $("feedback").textContent =
+            "✓ Correct!";
+
+
+        $("feedback").className =
+            "rp-feedback good";
+
+    }
+
+    else {
+
+        selected.classList.add(
+            "wrong"
+        );
+
+
+        $("feedback").textContent =
+            "✗ Incorrect — the correct answer is highlighted.";
+
+
+        $("feedback").className =
+            "rp-feedback bad";
+    }
+
+
+    $("quizScore").textContent =
+        `Score: ${score}`;
+
+
+    $("next").disabled =
+        false;
+}
+
+
+/* =====================================================
+   NEXT BUTTON
+===================================================== */
+
+$("next").onclick = () => {
+
+    if (!answered) {
+
+        submitAnswer();
+
+        return;
+    }
+
+
+    if (current < 9) {
+
+        current++;
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        finish(false);
+
+    }
+};
+
+
+/* =====================================================
+   FINISH TEST
+===================================================== */
+
+function finish(timeUp) {
+
+    clearInterval(timerId);
+
+
+    $("quizArea").style.display =
+        "none";
+
+
+    $("result").style.display =
+        "block";
+
+
+    const wrong =
+        10 - score;
+
+
+    const accuracy =
+        Math.round(
+            score / 10 * 100
+        );
+
+
+    $("finalScore").textContent =
+        `${score} / 10`;
+
+
+    $("correct").textContent =
+        score;
+
+
+    $("wrong").textContent =
+        wrong;
+
+
+    $("accuracy").textContent =
+        `${accuracy}%`;
+
+
+    if (timeUp) {
+
+        $("resultIcon").textContent =
+            "⏰";
+
+
+        $("resultMessage").textContent =
+            "Time is up! Unanswered questions are counted as wrong.";
+
+    }
+
+    else if (accuracy >= 80) {
+
+        $("resultIcon").textContent =
+            "🏆";
+
+
+        $("resultMessage").textContent =
+            "Excellent! Your Ratio & Proportion concepts are strong.";
+
+    }
+
+    else if (accuracy >= 60) {
+
+        $("resultIcon").textContent =
+            "🔥";
+
+
+        $("resultMessage").textContent =
+            "Good attempt! Keep practicing to improve your speed.";
+
+    }
+
+    else {
+
+        $("resultIcon").textContent =
+            "💪";
+
+
+        $("resultMessage").textContent =
+            "Good start! Review the concepts and try another mock test.";
+    }
+}
+
+
+/* =====================================================
+   BUTTON EVENTS
+===================================================== */
+
+$("startQuiz").onclick =
+    startTest;
+
+
+$("retry").onclick =
+    startTest;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PlacePrep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<div class="page-wrapper">
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo"><span class="logo-icon">P</span>Place<span>Prep</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="aptitude.html">Aptitude</a>
+            <a href="#">Coding</a>
+            <a href="#">Interview</a>
+            <a href="#">Resources</a>
+        </nav>
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="signup-btn">Register</a>
+        </div>
+    </div>
+</header>
+
+<main class="auth-page">
+<section class="auth-wrapper">
+    <div class="auth-intro">
+        <div class="auth-badge">🔐 Secure Login</div>
+        <h1>Welcome <span>Back.</span></h1>
+        <p class="auth-description">Continue your placement preparation journey and keep improving your skills with PlacePrep.</p>
+        <div class="auth-features">
+            <div class="auth-feature"><div class="auth-feature-icon">📊</div><div><strong>Track Your Progress</strong><small>Monitor your preparation journey.</small></div></div>
+            <div class="auth-feature"><div class="auth-feature-icon">💻</div><div><strong>Practice Coding</strong><small>Improve your technical skills.</small></div></div>
+            <div class="auth-feature"><div class="auth-feature-icon">🎯</div><div><strong>Prepare for Placements</strong><small>Build confidence for your interviews.</small></div></div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <div class="auth-icon">P</div>
+            <h2>Welcome Back</h2>
+            <p>Login to continue to PlacePrep</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="auth-field">
+                <label for="loginEmail">Email Address</label>
+                <div class="auth-input"><span class="input-icon">✉</span><input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email" required></div>
+            </div>
+
+            <div class="auth-field">
+                <label for="loginPassword">Password</label>
+                <div class="auth-input"><span class="input-icon">🔒</span><input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="password-button" data-target="loginPassword">👁</button></div>
+            </div>
+
+            <div class="auth-options">
+                <label class="remember-option"><input type="checkbox" id="rememberMe"><span>Remember me</span></label>
+                <a href="#" id="forgotPassword">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="auth-submit">Login <span>→</span></button>
+        </form>
+
+        <div class="auth-divider"><span>OR</span></div>
+        <div class="auth-footer">Don't have an account? <a href="register.html">Create Account</a></div>
+    </div>
+</section>
+</main>
+</div>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

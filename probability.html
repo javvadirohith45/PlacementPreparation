@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PlacePrep | Probability</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================================
+   PROBABILITY PAGE
+   Same model as Percentage / Profit & Loss
+========================================================= */
+
+.probability-page{
+    min-height:calc(100vh - 76px);
+    padding:65px 0 90px;
+    background:linear-gradient(
+        180deg,
+        #fff 0%,
+        #f7f8ff 48%,
+        #fff 100%
+    );
+}
+
+.probability-container{
+    width:min(1120px,92%);
+    margin:auto;
+}
+
+
+/* ================= HERO ================= */
+
+.probability-hero{
+    text-align:center;
+    max-width:850px;
+    margin:0 auto 48px;
+}
+
+.probability-badge{
+    display:inline-flex;
+    padding:9px 16px;
+    border:1px solid #dddfff;
+    border-radius:50px;
+    background:#fff;
+    color:#4f46e5;
+    font-size:13px;
+    font-weight:800;
+    box-shadow:0 8px 25px rgba(79,70,229,.08);
+}
+
+.probability-hero h1{
+    margin:18px 0 12px;
+    font-size:clamp(42px,6vw,68px);
+    line-height:1.05;
+    color:#172033;
+    letter-spacing:-2px;
+}
+
+.probability-hero h1 span{
+    background:linear-gradient(
+        100deg,
+        #4f46e5,
+        #8b5cf6,
+        #2563eb
+    );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.probability-hero p{
+    max-width:730px;
+    margin:auto;
+    color:#667085;
+    line-height:1.8;
+    font-size:17px;
+}
+
+
+/* ================= 7 NAVIGATION ================= */
+
+.probability-nav{
+    display:grid !important;
+    grid-template-columns:repeat(7,1fr) !important;
+    gap:12px !important;
+    margin-bottom:48px !important;
+}
+
+.probability-nav a{
+    min-height:96px !important;
+
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    gap:9px !important;
+
+    padding:16px 10px !important;
+
+    border:1px solid #e5e7ef !important;
+    border-radius:16px !important;
+
+    background:#fff !important;
+
+    color:#344054 !important;
+
+    text-decoration:none !important;
+    text-align:center !important;
+
+    font-size:13px !important;
+    font-weight:800 !important;
+
+    transition:all .25s ease !important;
+}
+
+.probability-nav a:hover{
+    transform:translateY(-5px) !important;
+
+    border-color:#aeb5ff !important;
+
+    color:#4f46e5 !important;
+
+    box-shadow:
+        0 14px 30px rgba(79,70,229,.12) !important;
+}
+
+.probability-nav b{
+    display:block !important;
+
+    font-size:22px !important;
+
+    line-height:1 !important;
+
+    margin:0 !important;
+
+    font-weight:normal !important;
+}
+
+.probability-nav span{
+    display:block !important;
+    line-height:1.2 !important;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.probability-section{
+    scroll-margin-top:90px;
+
+    margin-bottom:24px;
+
+    padding:34px;
+
+    border:1px solid #e5e7ef;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.95);
+
+    box-shadow:
+        0 18px 45px rgba(40,45,90,.07);
+
+    transition:.3s ease;
+}
+
+.probability-section:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 24px 55px rgba(40,45,90,.11);
+}
+
+
+/* ================= HEADING ================= */
+
+.probability-heading{
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+    margin-bottom:22px;
+}
+
+.probability-number{
+    width:45px;
+    height:45px;
+
+    flex:0 0 45px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:13px;
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #8b5cf6
+        );
+
+    font-weight:900;
+
+    box-shadow:
+        0 10px 24px rgba(79,70,229,.22);
+}
+
+.probability-heading h2{
+    margin:0 0 5px;
+
+    color:#172033;
+
+    font-size:26px;
+}
+
+.probability-heading p{
+    margin:0;
+
+    color:#737d8f;
+
+    font-size:14px;
+}
+
+
+/* ================= GRID CARDS ================= */
+
+.probability-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:14px;
+}
+
+.probability-card{
+    padding:19px;
+
+    border:1px solid #e7eaf0;
+
+    border-radius:16px;
+
+    background:#fafbff;
+
+    transition:.25s ease;
+}
+
+.probability-card:hover{
+    transform:translateY(-6px);
+
+    border-color:#b8bdff;
+
+    box-shadow:
+        0 16px 30px rgba(79,70,229,.10);
+
+    background:#fff;
+}
+
+.probability-card h3{
+    margin:0 0 7px;
+
+    color:#344054;
+
+    font-size:16px;
+}
+
+.probability-card p{
+    margin:0;
+
+    color:#667085;
+
+    line-height:1.7;
+
+    font-size:14px;
+}
+
+
+/* ================= FORMULAS ================= */
+
+.probability-formulas{
+    display:grid;
+
+    gap:12px;
+}
+
+.probability-formula{
+    padding:17px 19px;
+
+    border-left:4px solid #6366f1;
+
+    border-radius:12px;
+
+    background:#f7f8ff;
+
+    transition:.25s;
+}
+
+.probability-formula:hover{
+    transform:translateX(6px);
+
+    background:#eef0ff;
+}
+
+.probability-formula strong{
+    display:block;
+
+    color:#4f46e5;
+
+    margin-bottom:5px;
+}
+
+
+/* ================= EXAMPLES ================= */
+
+.probability-example{
+    margin-top:14px;
+
+    padding:20px;
+
+    border:1px solid #e1e4ff;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8f8ff,
+            #fff
+        );
+
+    transition:.25s;
+}
+
+.probability-example:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 14px 28px rgba(79,70,229,.10);
+}
+
+.probability-example h3{
+    margin:0 0 8px;
+
+    color:#172033;
+}
+
+.probability-answer{
+    margin-top:10px;
+
+    padding:10px 13px;
+
+    border-radius:10px;
+
+    background:#ecfdf3;
+
+    color:#15803d;
+
+    font-weight:800;
+}
+
+
+/* ================= PLACEMENT ================= */
+
+.probability-list{
+    display:grid;
+
+    gap:12px;
+
+    padding:0;
+
+    margin:0;
+
+    list-style:none;
+}
+
+.probability-list li{
+    padding:15px 18px;
+
+    border:1px solid #e7eaf0;
+
+    border-radius:13px;
+
+    background:#fafbff;
+
+    color:#475467;
+
+    transition:.25s;
+}
+
+.probability-list li:hover{
+    transform:translateX(7px);
+
+    border-color:#b8bdff;
+
+    background:#fff;
+
+    box-shadow:
+        0 10px 22px rgba(79,70,229,.08);
+}
+
+
+/* =========================================================
+   MOCK TEST
+========================================================= */
+
+.probability-mock-title{
+    text-align:center;
+
+    margin:50px 0 24px;
+}
+
+.probability-mock-title h2{
+    margin:10px 0 7px;
+
+    color:#172033;
+
+    font-size:34px;
+}
+
+.probability-mock-title p{
+    color:#737d8f;
+}
+
+
+/* ================= QUIZ CARD ================= */
+
+.probability-quiz{
+    padding:34px;
+
+    border:1px solid #e5e7ef;
+
+    border-radius:24px;
+
+    background:#fff;
+
+    box-shadow:
+        0 18px 45px rgba(40,45,90,.08);
+}
+
+
+/* START */
+
+.probability-quiz-start{
+    text-align:center;
+}
+
+.probability-start-icon{
+    font-size:58px;
+}
+
+.probability-quiz-start h2{
+    margin:15px 0 10px;
+
+    color:#172033;
+
+    font-size:32px;
+}
+
+.probability-quiz-start p{
+    color:#667085;
+
+    font-size:16px;
+
+    line-height:1.7;
+}
+
+
+/* RULES */
+
+.probability-rules{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+
+    margin:25px auto;
+
+    max-width:650px;
+}
+
+.probability-rule{
+    padding:17px;
+
+    text-align:center;
+
+    border:1px solid #e7eaf0;
+
+    border-radius:14px;
+
+    background:#fafbff;
+}
+
+.probability-rule strong{
+    display:block;
+
+    color:#4f46e5;
+
+    font-size:21px;
+}
+
+.probability-rule span{
+    color:#737d8f;
+
+    font-size:12px;
+}
+
+
+/* BUTTON */
+
+.probability-next{
+    border:0;
+
+    border-radius:12px;
+
+    padding:13px 20px;
+
+    background:#4f46e5;
+
+    color:#fff;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.probability-next:hover:not(:disabled){
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 10px 22px rgba(79,70,229,.22);
+}
+
+.probability-next:disabled{
+    opacity:.45;
+
+    cursor:not-allowed;
+}
+
+
+/* QUIZ AREA */
+
+.probability-quiz-head{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.probability-timer{
+    padding:9px 13px;
+
+    border-radius:10px;
+
+    background:#eef2ff;
+
+    color:#4f46e5;
+
+    font-weight:900;
+}
+
+.probability-timer.warning{
+    background:#fff1f2;
+
+    color:#dc2626;
+
+    animation:probPulse 1s infinite;
+}
+
+@keyframes probPulse{
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+.probability-progress{
+    height:8px;
+
+    margin:18px 0 25px;
+
+    border-radius:99px;
+
+    background:#eceef4;
+
+    overflow:hidden;
+}
+
+.probability-progress span{
+    display:block;
+
+    height:100%;
+
+    width:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #8b5cf6
+        );
+
+    transition:.3s;
+}
+
+.probability-question{
+    color:#172033;
+
+    font-size:21px;
+
+    line-height:1.55;
+
+    margin-bottom:20px;
+}
+
+.probability-options{
+    display:grid;
+
+    gap:11px;
+}
+
+.probability-option{
+    width:100%;
+
+    padding:15px 17px;
+
+    border:1px solid #e3e6ed;
+
+    border-radius:13px;
+
+    background:#fff;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    color:#344054;
+
+    transition:.2s;
+}
+
+.probability-option:hover:not(:disabled){
+    transform:translateX(6px);
+
+    border-color:#8b8ff5;
+
+    background:#f8f8ff;
+}
+
+.probability-option.selected{
+    border-color:#6366f1;
+
+    background:#eef0ff;
+}
+
+.probability-option.correct{
+    border-color:#22c55e;
+
+    background:#ecfdf3;
+
+    color:#15803d;
+}
+
+.probability-option.wrong{
+    border-color:#ef4444;
+
+    background:#fff1f2;
+
+    color:#dc2626;
+}
+
+.probability-feedback{
+    min-height:25px;
+
+    margin:13px 0;
+
+    font-weight:800;
+}
+
+.probability-feedback.good{
+    color:#15803d;
+}
+
+.probability-feedback.bad{
+    color:#dc2626;
+}
+
+.probability-actions{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:16px;
+}
+
+.probability-back{
+    color:#4f46e5;
+
+    text-decoration:none;
+
+    font-weight:800;
+
+    font-size:14px;
+}
+
+.probability-back:hover{
+    text-decoration:underline;
+}
+
+
+/* RESULT */
+
+.probability-result{
+    text-align:center;
+
+    display:none;
+}
+
+.probability-result-icon{
+    font-size:58px;
+}
+
+.probability-final-score{
+    font-size:44px;
+
+    font-weight:900;
+
+    color:#4f46e5;
+
+    margin:16px;
+}
+
+.probability-stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+
+    max-width:650px;
+
+    margin:25px auto;
+}
+
+.probability-stat{
+    padding:18px;
+
+    border:1px solid #e7eaf0;
+
+    border-radius:14px;
+
+    background:#fafbff;
+}
+
+.probability-stat strong{
+    display:block;
+
+    color:#4f46e5;
+
+    font-size:22px;
+}
+
+.probability-stat span{
+    color:#737d8f;
+
+    font-size:12px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .probability-nav{
+        grid-template-columns:
+            repeat(4,1fr) !important;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .probability-page{
+        padding:45px 0 70px;
+    }
+
+    .probability-nav{
+        grid-template-columns:
+            repeat(2,1fr) !important;
+    }
+
+    .probability-section,
+    .probability-quiz{
+        padding:23px;
+    }
+
+    .probability-grid,
+    .probability-rules,
+    .probability-stats{
+        grid-template-columns:1fr;
+    }
+
+    .probability-quiz-head{
+        align-items:flex-start;
+
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+<div class="container nav-container">
+
+<a href="index.html" class="logo">
+<span class="logo-icon">P</span>
+Place<span>Prep</span>
+</a>
+
+<nav class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="aptitude.html" class="active">
+Aptitude
+</a>
+
+<a href="#">Coding</a>
+
+<a href="#">Interview</a>
+
+<a href="#">Resources</a>
+
+</nav>
+
+<div class="nav-buttons">
+
+<a href="login.html" class="login-btn">
+Login
+</a>
+
+<a href="register.html" class="signup-btn">
+Get Started
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main class="probability-page">
+
+<div class="probability-container">
+
+
+<!-- HERO -->
+
+<section class="probability-hero">
+
+<span class="probability-badge">
+🎲 Aptitude • Probability
+</span>
+
+<h1>
+Master <span>Probability.</span>
+</h1>
+
+<p>
+Learn probability from the basics, understand important
+formulas, discover quick tricks, solve examples and finally
+test yourself with a timed placement mock test.
+</p>
+
+</section>
+
+
+<!-- NAVIGATION -->
+
+<nav class="probability-nav">
+
+<a href="#what">
+<b>📖</b>
+<span>What is it?</span>
+</a>
+
+<a href="#basics">
+<b>🧠</b>
+<span>Basic Concepts</span>
+</a>
+
+<a href="#formulas">
+<b>📐</b>
+<span>Formulas</span>
+</a>
+
+<a href="#tricks">
+<b>💡</b>
+<span>Tricks</span>
+</a>
+
+<a href="#examples">
+<b>📝</b>
+<span>Examples</span>
+</a>
+
+<a href="#placement">
+<b>🎯</b>
+<span>Placement</span>
+</a>
+
+<a href="#mock-test">
+<b>🏆</b>
+<span>Practice Quiz</span>
+</a>
+
+</nav>
+
+
+<!-- 1 -->
+
+<section class="probability-section" id="what">
+
+<div class="probability-heading">
+
+<div class="probability-number">
+1
+</div>
+
+<div>
+
+<h2>📖 What is Probability?</h2>
+
+<p>
+Understand the basic idea before solving questions.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="probability-grid">
+
+<div class="probability-card">
+
+<h3>
+What is Probability?
+</h3>
+
+<p>
+Probability tells us how likely an event is to happen.
+Its value is always between 0 and 1.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Certain Event
+</h3>
+
+<p>
+An event that will definitely happen has probability 1.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Impossible Event
+</h3>
+
+<p>
+An event that cannot happen has probability 0.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Random Experiment
+</h3>
+
+<p>
+An experiment whose exact outcome cannot be predicted
+before it is performed.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 2 -->
+
+<section class="probability-section" id="basics">
+
+<div class="probability-heading">
+
+<div class="probability-number">
+2
+</div>
+
+<div>
+
+<h2>🧠 Basic Concepts</h2>
+
+<p>
+Build the foundation used in placement questions.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="probability-grid">
+
+<div class="probability-card">
+
+<h3>
+Sample Space
+</h3>
+
+<p>
+The set of all possible outcomes of an experiment.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Favourable Outcomes
+</h3>
+
+<p>
+The outcomes that satisfy the condition of the required event.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Event
+</h3>
+
+<p>
+An event is a collection of one or more outcomes.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Complement
+</h3>
+
+<p>
+The complement of an event contains all outcomes where
+the event does not happen.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Independent Events
+</h3>
+
+<p>
+The occurrence of one event does not affect the other event.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Mutually Exclusive Events
+</h3>
+
+<p>
+Two events that cannot occur at the same time.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 3 -->
+
+<section class="probability-section" id="formulas">
+
+<div class="probability-heading">
+
+<div class="probability-number">
+3
+</div>
+
+<div>
+
+<h2>📐 Important Formulas</h2>
+
+<p>
+These are the formulas you should remember.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="probability-formulas">
+
+<div class="probability-formula">
+
+<strong>Basic Probability</strong>
+
+P(E) = Favourable Outcomes ÷ Total Outcomes
+
+</div>
+
+<div class="probability-formula">
+
+<strong>Complement</strong>
+
+P(not E) = 1 − P(E)
+
+</div>
+
+<div class="probability-formula">
+
+<strong>Probability of Either Event</strong>
+
+P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+
+</div>
+
+<div class="probability-formula">
+
+<strong>Independent Events</strong>
+
+P(A ∩ B) = P(A) × P(B)
+
+</div>
+
+<div class="probability-formula">
+
+<strong>Conditional Probability</strong>
+
+P(A|B) = P(A ∩ B) ÷ P(B)
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 4 -->
+
+<section class="probability-section" id="tricks">
+
+<div class="probability-heading">
+
+<div class="probability-number">
+4
+</div>
+
+<div>
+
+<h2>💡 Short Tricks & Logic</h2>
+
+<p>
+Useful shortcuts for solving placement questions faster.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="probability-grid">
+
+<div class="probability-card">
+
+<h3>
+Use Total Outcomes
+</h3>
+
+<p>
+First identify all possible outcomes. This makes many
+basic probability questions very easy.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Complement Trick
+</h3>
+
+<p>
+For questions containing “at least one”, calculate
+the probability of none and subtract it from 1.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Cards Trick
+</h3>
+
+<p>
+A standard deck contains 52 cards, 4 suits and
+13 cards in each suit.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Dice Trick
+</h3>
+
+<p>
+Two dice have 36 equally likely ordered outcomes.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Coin Trick
+</h3>
+
+<p>
+For n independent coin tosses, total outcomes are 2ⁿ.
+</p>
+
+</div>
+
+<div class="probability-card">
+
+<h3>
+Keep Fractions
+</h3>
+
+<p>
+Keep probability values as fractions until the final
+step to avoid unnecessary calculation errors.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 5 -->
+
+<section class="probability-section" id="examples">
+
+<div class="probability-heading">
+
+<div class="probability-number">
+5
+</div>
+
+<div>
+
+<h2>📝 Solved Examples</h2>
+
+<p>
+Easy → medium → placement-level examples.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="probability-example">
+
+<h3>
+Easy — Coin
+</h3>
+
+<p>
+A fair coin is tossed once. What is the probability
+of getting a head?
+</p>
+
+<div class="probability-answer">
+Answer: 1/2
+</div>
+
+</div>
+
+
+<div class="probability-example">
+
+<h3>
+Medium — Dice
+</h3>
+
+<p>
+A fair die is rolled once. What is the probability
+of getting an even number?
+</p>
+
+<div class="probability-answer">
+Answer: 3/6 = 1/2
+</div>
+
+</div>
+
+
+<div class="probability-example">
+
+<h3>
+Cards
+</h3>
+
+<p>
+What is the probability of drawing an Ace from a
+standard deck of 52 cards?
+</p>
+
+<div class="probability-answer">
+Answer: 4/52 = 1/13
+</div>
+
+</div>
+
+
+<div class="probability-example">
+
+<h3>
+Placement Level
+</h3>
+
+<p>
+Two dice are rolled. What is the probability that
+the sum is 7?
+</p>
+
+<div class="probability-answer">
+Answer: 6/36 = 1/6
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 6 -->
+
+<section class="probability-section" id="placement">
+
+<div class="probability-heading">
+
+<div class="probability-number">
+6
+</div>
+
+<div>
+
+<h2>🎯 Placement Questions</h2>
+
+<p>
+Question types to practice before the timed test.
+</p>
+
+</div>
+
+</div>
+
+
+<ul class="probability-list">
+
+<li>
+🎲 Basic coin and dice probability
+</li>
+
+<li>
+🃏 Cards and deck-based questions
+</li>
+
+<li>
+🔄 Complement probability problems
+</li>
+
+<li>
+➕ Addition and multiplication of probabilities
+</li>
+
+<li>
+🎯 At least one / at most one questions
+</li>
+
+<li>
+🧩 Conditional probability problems
+</li>
+
+<li>
+🔥 Difficult placement-level probability problems
+</li>
+
+</ul>
+
+</section>
+
+
+<!-- MOCK TITLE -->
+
+<div class="probability-mock-title" id="mock-test">
+
+<span class="probability-badge">
+🏆 Final Challenge
+</span>
+
+<h2>
+Practice Quiz
+</h2>
+
+<p>
+100-question bank • 10 random questions • 10-minute time limit
+</p>
+
+</div>
+
+
+<!-- QUIZ -->
+
+<section class="probability-quiz">
+
+
+<div
+class="probability-quiz-start"
+id="quizStart">
+
+<div class="probability-start-icon">
+🏆
+</div>
+
+<h2>
+Ready for the Probability Mock Test?
+</h2>
+
+<p>
+10 random questions will be selected from the
+100-question bank. You have <strong>10 minutes</strong>
+to complete the test.
+</p>
+
+
+<div class="probability-rules">
+
+<div class="probability-rule">
+<strong>100+</strong>
+<span>Question Bank</span>
+</div>
+
+<div class="probability-rule">
+<strong>10</strong>
+<span>Questions / Test</span>
+</div>
+
+<div class="probability-rule">
+<strong>10:00</strong>
+<span>Time Limit</span>
+</div>
+
+</div>
+
+
+<button
+class="probability-next"
+id="startQuiz"
+type="button">
+
+Start Mock Test →
+
+</button>
+
+</div>
+
+
+<!-- QUIZ AREA -->
+
+<div
+id="quizArea"
+style="display:none">
+
+<div class="probability-quiz-head">
+
+<strong id="qNumber">
+Question 1 of 10
+</strong>
+
+<div>
+
+<span
+class="probability-timer"
+id="timer">
+
+10:00
+
+</span>
+
+<span
+id="quizScore"
+style="margin-left:8px;color:#667085;font-weight:800">
+
+Score: 0
+
+</span>
+
+</div>
+
+</div>
+
+
+<div class="probability-progress">
+
+<span id="progress"></span>
+
+</div>
+
+
+<div
+class="probability-question"
+id="question">
+</div>
+
+
+<div
+class="probability-options"
+id="options">
+</div>
+
+
+<div
+class="probability-feedback"
+id="feedback">
+</div>
+
+
+<div class="probability-actions">
+
+<a
+href="aptitude.html"
+class="probability-back">
+
+← Back to Aptitude
+
+</a>
+
+
+<button
+class="probability-next"
+id="next"
+disabled>
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- RESULT -->
+
+<div
+class="probability-result"
+id="result">
+
+<div
+class="probability-result-icon"
+id="resultIcon">
+
+🏆
+
+</div>
+
+<h2>
+Mock Test Completed!
+</h2>
+
+<p id="resultMessage"></p>
+
+
+<div
+class="probability-final-score"
+id="finalScore">
+
+0 / 10
+
+</div>
+
+
+<div class="probability-stats">
+
+<div class="probability-stat">
+
+<strong id="correct">
+0
+</strong>
+
+<span>
+Correct
+</span>
+
+</div>
+
+
+<div class="probability-stat">
+
+<strong id="wrong">
+0
+</strong>
+
+<span>
+Wrong / Unanswered
+</span>
+
+</div>
+
+
+<div class="probability-stat">
+
+<strong id="accuracy">
+0%
+</strong>
+
+<span>
+Accuracy
+</span>
+
+</div>
+
+</div>
+
+
+<button
+class="probability-next"
+id="retry"
+type="button">
+
+Try New Questions ↻
+
+</button>
+
+
+<a
+href="aptitude.html"
+class="probability-back"
+style="margin-left:15px">
+
+Back to Aptitude
+
+</a>
+
+</div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   PROBABILITY MOCK TEST
+========================================================= */
+
+const BANK = [
+
+{
+q:"A fair coin is tossed once. What is the probability of getting a head?",
+options:["1/4","1/2","1/3","1"],
+answer:"1/2"
+},
+
+{
+q:"A fair die is rolled once. What is the probability of getting an even number?",
+options:["1/6","1/3","1/2","2/3"],
+answer:"1/2"
+},
+
+{
+q:"A fair die is rolled once. What is the probability of getting a number greater than 4?",
+options:["1/6","1/3","1/2","2/3"],
+answer:"1/3"
+},
+
+{
+q:"What is the probability of getting a tail when a fair coin is tossed?",
+options:["1","1/2","1/3","1/4"],
+answer:"1/2"
+},
+
+{
+q:"A standard deck has 52 cards. What is the probability of drawing an Ace?",
+options:["1/52","1/26","1/13","4/13"],
+answer:"1/13"
+},
+
+{
+q:"A standard deck has 52 cards. What is the probability of drawing a King?",
+options:["1/13","1/4","1/26","4/13"],
+answer:"1/13"
+},
+
+{
+q:"Two dice are rolled. How many total outcomes are possible?",
+options:["12","24","36","42"],
+answer:"36"
+},
+
+{
+q:"Two dice are rolled. What is the probability that their sum is 7?",
+options:["1/12","1/6","1/9","1/4"],
+answer:"1/6"
+},
+
+{
+q:"A bag contains 3 red balls and 2 blue balls. What is the probability of drawing a red ball?",
+options:["2/5","3/5","1/2","3/2"],
+answer:"3/5"
+},
+
+{
+q:"A bag contains 4 white balls and 6 black balls. Probability of drawing a white ball?",
+options:["2/5","3/5","1/5","4/6"],
+answer:"2/5"
+},
+
+{
+q:"What is the probability of an impossible event?",
+options:["0","1/2","1","-1"],
+answer:"0"
+},
+
+{
+q:"What is the probability of a certain event?",
+options:["0","1/4","1/2","1"],
+answer:"1"
+},
+
+{
+q:"If P(A)=0.3, what is P(not A)?",
+options:["0.3","0.5","0.7","1.3"],
+answer:"0.7"
+},
+
+{
+q:"A coin is tossed twice. How many outcomes are possible?",
+options:["2","3","4","6"],
+answer:"4"
+},
+
+{
+q:"Two coins are tossed. Probability of getting two heads?",
+options:["1/2","1/3","1/4","1/8"],
+answer:"1/4"
+},
+
+{
+q:"Three coins are tossed. How many possible outcomes are there?",
+options:["3","6","8","9"],
+answer:"8"
+},
+
+{
+q:"Three coins are tossed. Probability of getting all tails?",
+options:["1/2","1/4","1/8","1/16"],
+answer:"1/8"
+},
+
+{
+q:"A die is rolled. Probability of getting a number less than 3?",
+options:["1/6","1/3","1/2","2/3"],
+answer:"1/3"
+},
+
+{
+q:"A die is rolled. Probability of getting a prime number?",
+options:["1/3","1/2","2/3","1/6"],
+answer:"1/2"
+},
+
+{
+q:"A card is drawn from a standard deck. Probability of drawing a red card?",
+options:["1/4","1/2","1/13","2/3"],
+answer:"1/2"
+},
+
+{
+q:"A card is drawn from a standard deck. Probability of drawing a heart?",
+options:["1/2","1/4","1/13","4/13"],
+answer:"1/4"
+},
+
+{
+q:"A box contains 5 red and 5 blue balls. Probability of selecting blue?",
+options:["1/5","1/2","2/5","3/5"],
+answer:"1/2"
+},
+
+{
+q:"If P(A)=1/4 and P(B)=1/2 and A and B are independent, P(A and B) is:",
+options:["1/8","1/4","1/2","3/4"],
+answer:"1/8"
+},
+
+{
+q:"If P(A)=0.4 and P(B)=0.3 for mutually exclusive events, P(A or B) is:",
+options:["0.1","0.3","0.7","1.2"],
+answer:"0.7"
+},
+
+{
+q:"A number is selected from 1 to 10. Probability of selecting an odd number?",
+options:["1/5","2/5","1/2","3/5"],
+answer:"1/2"
+},
+
+{
+q:"A number is selected from 1 to 20. Probability of selecting a multiple of 5?",
+options:["1/10","1/5","1/4","1/2"],
+answer:"1/5"
+},
+
+{
+q:"A die is rolled twice. Probability of getting two sixes?",
+options:["1/6","1/12","1/36","1/18"],
+answer:"1/36"
+},
+
+{
+q:"Two dice are rolled. Probability that the sum is 2?",
+options:["1/36","1/18","1/12","1/6"],
+answer:"1/36"
+},
+
+{
+q:"A card is drawn from 52 cards. Probability that it is not an Ace?",
+options:["1/13","4/13","12/13","11/13"],
+answer:"12/13"
+},
+
+{
+q:"If P(A)=0.6, then the probability that A does not occur is:",
+options:["0.2","0.4","0.6","1.6"],
+answer:"0.4"
+
+}
+
+];
+
+
+let test=[];
+let current=0;
+let score=0;
+let selected=null;
+let answered=false;
+let seconds=600;
+let timerId=null;
+
+
+const $=id=>document.getElementById(id);
+
+
+function shuffle(array){
+
+    array=[...array];
+
+    for(
+        let i=array.length-1;
+        i>0;
+        i--
+    ){
+
+        const j=
+            Math.floor(
+                Math.random()*(i+1)
+            );
+
+        [array[i],array[j]]=
+        [array[j],array[i]];
+
+    }
+
+    return array;
+}
+
+
+function timeText(s){
+
+    return String(
+        Math.floor(s/60)
+    ).padStart(2,"0")
+    +
+    ":"
+    +
+    String(
+        s%60
+    ).padStart(2,"0");
+
+}
+
+
+function startTest(){
+
+    clearInterval(timerId);
+
+    test=
+        shuffle(BANK)
+        .slice(0,10);
+
+    current=0;
+    score=0;
+    selected=null;
+    answered=false;
+    seconds=600;
+
+    $("quizStart").style.display="none";
+    $("result").style.display="none";
+    $("quizArea").style.display="block";
+
+    loadQuestion();
+
+    updateTimer();
+
+    timerId=setInterval(()=>{
+
+        seconds--;
+
+        updateTimer();
+
+        if(seconds<=0){
+
+            clearInterval(timerId);
+
+            finish(true);
+
+        }
+
+    },1000);
+
+}
+
+
+function updateTimer(){
+
+    $("timer").textContent=
+        timeText(
+            Math.max(seconds,0)
+        );
+
+    $("timer").classList.toggle(
+        "warning",
+        seconds<=120
+    );
+
+}
+
+
+function loadQuestion(){
+
+    const item=test[current];
+
+    selected=null;
+
+    answered=false;
+
+    $("qNumber").textContent=
+        `Question ${current+1} of 10`;
+
+    $("quizScore").textContent=
+        `Score: ${score}`;
+
+    $("progress").style.width=
+        `${((current+1)/10)*100}%`;
+
+    $("question").textContent=
+        item.q;
+
+    $("feedback").textContent="";
+
+    $("feedback").className=
+        "probability-feedback";
+
+    $("next").disabled=true;
+
+    $("next").textContent=
+        current===9
+        ?
+        "Submit Test →"
+        :
+        "Next →";
+
+    const box=$("options");
+
+    box.innerHTML="";
+
+
+    shuffle(item.options)
+    .forEach(text=>{
+
+        const button=
+            document.createElement("button");
+
+        button.className=
+            "probability-option";
+
+        button.type="button";
+
+        button.textContent=text;
+
+        button.dataset.correct=
+            text===item.answer
+            ?
+            "true"
+            :
+            "false";
+
+
+        button.onclick=()=>{
+
+            if(answered)return;
+
+            document
+            .querySelectorAll(
+                ".probability-option"
+            )
+            .forEach(
+                x=>
+                x.classList.remove(
+                    "selected"
+                )
+            );
+
+            button.classList.add(
+                "selected"
+            );
+
+            selected=button;
+
+            $("next").disabled=false;
+
+        };
+
+
+        box.appendChild(button);
+
+    });
+
+}
+
+
+function submit(){
+
+    if(!selected || answered)return;
+
+    answered=true;
+
+    const correct=
+        selected.dataset.correct==="true";
+
+
+    document
+    .querySelectorAll(
+        ".probability-option"
+    )
+    .forEach(button=>{
+
+        button.disabled=true;
+
+        if(
+            button.dataset.correct==="true"
+        ){
+
+            button.classList.add(
+                "correct"
+            );
+
+        }
+
+    });
+
+
+    if(correct){
+
+        score++;
+
+        selected.classList.add(
+            "correct"
+        );
+
+        $("feedback").textContent=
+            "✓ Correct!";
+
+        $("feedback").className=
+            "probability-feedback good";
+
+    }
+
+    else{
+
+        selected.classList.add(
+            "wrong"
+        );
+
+        $("feedback").textContent=
+            "✗ Incorrect — the correct answer is highlighted.";
+
+        $("feedback").className=
+            "probability-feedback bad";
+
+    }
+
+
+    $("quizScore").textContent=
+        `Score: ${score}`;
+
+    $("next").disabled=false;
+
+}
+
+
+$("next").onclick=()=>{
+
+    if(!answered){
+
+        submit();
+
+        return;
+
+    }
+
+    if(current<9){
+
+        current++;
+
+        loadQuestion();
+
+    }
+
+    else{
+
+        finish(false);
+
+    }
+
+};
+
+
+function finish(timeUp){
+
+    clearInterval(timerId);
+
+    $("quizArea").style.display="none";
+
+    $("result").style.display="block";
+
+
+    const wrong=
+        10-score;
+
+    const accuracy=
+        Math.round(
+            score/10*100
+        );
+
+
+    $("finalScore").textContent=
+        `${score} / 10`;
+
+    $("correct").textContent=
+        score;
+
+    $("wrong").textContent=
+        wrong;
+
+    $("accuracy").textContent=
+        `${accuracy}%`;
+
+
+    if(timeUp){
+
+        $("resultIcon").textContent="⏰";
+
+        $("resultMessage").textContent=
+            "Time is up! Unanswered questions are counted as wrong.";
+
+    }
+
+    else if(accuracy>=80){
+
+        $("resultIcon").textContent="🏆";
+
+        $("resultMessage").textContent=
+            "Excellent! Your Probability concepts are strong.";
+
+    }
+
+    else if(accuracy>=60){
+
+        $("resultIcon").textContent="🔥";
+
+        $("resultMessage").textContent=
+            "Good attempt! Keep practicing to improve your speed.";
+
+    }
+
+    else{
+
+        $("resultIcon").textContent="💪";
+
+        $("resultMessage").textContent=
+            "Good start! Review the concepts and try another mock test.";
+
+    }
+
+}
+
+
+$("startQuiz").onclick=
+    startTest;
+
+$("retry").onclick=
+    startTest;
+
+</script>
+
+</body>
+</html>

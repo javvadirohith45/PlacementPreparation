@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PlacePrep | Time, Speed & Distance</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================================
+   TIME SPEED DISTANCE
+   Same model as Percentage / Profit & Loss
+========================================================= */
+
+.tsd-page{
+    min-height:calc(100vh - 76px);
+
+    padding:65px 0 90px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fff 0%,
+            #f7f8ff 48%,
+            #fff 100%
+        );
+}
+
+.tsd-container{
+    width:min(1120px,92%);
+
+    margin:auto;
+}
+
+
+/* ================= HERO ================= */
+
+.tsd-hero{
+    text-align:center;
+
+    max-width:850px;
+
+    margin:0 auto 48px;
+}
+
+.tsd-badge{
+    display:inline-flex;
+
+    padding:9px 16px;
+
+    border:1px solid #dddfff;
+
+    border-radius:50px;
+
+    background:#fff;
+
+    color:#4f46e5;
+
+    font-size:13px;
+
+    font-weight:800;
+
+    box-shadow:
+        0 8px 25px rgba(79,70,229,.08);
+}
+
+.tsd-hero h1{
+    margin:18px 0 12px;
+
+    font-size:clamp(42px,6vw,68px);
+
+    line-height:1.05;
+
+    color:#172033;
+
+    letter-spacing:-2px;
+}
+
+.tsd-hero h1 span{
+    background:
+        linear-gradient(
+            100deg,
+            #4f46e5,
+            #8b5cf6,
+            #2563eb
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+.tsd-hero p{
+    max-width:730px;
+
+    margin:auto;
+
+    color:#667085;
+
+    line-height:1.8;
+
+    font-size:17px;
+}
+
+
+/* ================= 7 NAV ================= */
+
+.tsd-nav{
+    display:grid !important;
+
+    grid-template-columns:
+        repeat(7,1fr) !important;
+
+    gap:12px !important;
+
+    margin-bottom:48px !important;
+}
+
+.tsd-nav a{
+    min-height:96px !important;
+
+    display:flex !important;
+
+    flex-direction:column !important;
+
+    align-items:center !important;
+
+    justify-content:center !important;
+
+    gap:9px !important;
+
+    padding:16px 10px !important;
+
+    border:1px solid #e5e7ef !important;
+
+    border-radius:16px !important;
+
+    background:#fff !important;
+
+    color:#344054 !important;
+
+    text-decoration:none !important;
+
+    text-align:center !important;
+
+    font-size:13px !important;
+
+    font-weight:800 !important;
+
+    transition:all .25s ease !important;
+}
+
+.tsd-nav a:hover{
+    transform:translateY(-5px) !important;
+
+    border-color:#aeb5ff !important;
+
+    color:#4f46e5 !important;
+
+    box-shadow:
+        0 14px 30px rgba(79,70,229,.12) !important;
+}
+
+.tsd-nav b{
+    display:block !important;
+
+    font-size:22px !important;
+
+    line-height:1 !important;
+
+    margin:0 !important;
+
+    font-weight:normal !important;
+}
+
+.tsd-nav span{
+    display:block !important;
+
+    line-height:1.2 !important;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.tsd-section{
+    scroll-margin-top:90px;
+
+    margin-bottom:24px;
+
+    padding:34px;
+
+    border:1px solid #e5e7ef;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.95);
+
+    box-shadow:
+        0 18px 45px rgba(40,45,90,.07);
+
+    transition:.3s ease;
+}
+
+.tsd-section:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 24px 55px rgba(40,45,90,.11);
+}
+
+
+/* ================= HEADINGS ================= */
+
+.tsd-heading{
+    display:flex;
+
+    gap:15px;
+
+    align-items:flex-start;
+
+    margin-bottom:22px;
+}
+
+.tsd-number{
+    width:45px;
+
+    height:45px;
+
+    flex:0 0 45px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:13px;
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #8b5cf6
+        );
+
+    font-weight:900;
+
+    box-shadow:
+        0 10px 24px rgba(79,70,229,.22);
+}
+
+.tsd-heading h2{
+    margin:0 0 5px;
+
+    color:#172033;
+
+    font-size:26px;
+}
+
+.tsd-heading p{
+    margin:0;
+
+    color:#737d8f;
+
+    font-size:14px;
+}
+
+
+/* ================= CARDS ================= */
+
+.tsd-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:14px;
+}
+
+.tsd-card{
+    padding:19px;
+
+    border:1px solid #e7eaf0;
+
+    border-radius:16px;
+
+    background:#fafbff;
+
+    transition:.25s ease;
+}
+
+.tsd-card:hover{
+    transform:translateY(-6px);
+
+    border-color:#b8bdff;
+
+    box-shadow:
+        0 16px 30px rgba(79,70,229,.10);
+
+    background:#fff;
+}
+
+.tsd-card h3{
+    margin:0 0 7px;
+
+    color:#344054;
+
+    font-size:16px;
+}
+
+.tsd-card p{
+    margin:0;
+
+    color:#667085;
+
+    line-height:1.7;
+
+    font-size:14px;
+}
+
+
+/* ================= FORMULAS ================= */
+
+.tsd-formulas{
+    display:grid;
+
+    gap:12px;
+}
+
+.tsd-formula{
+    padding:17px 19px;
+
+    border-left:4px solid #6366f1;
+
+    border-radius:12px;
+
+    background:#f7f8ff;
+
+    transition:.25s;
+}
+
+.tsd-formula:hover{
+    transform:translateX(6px);
+
+    background:#eef0ff;
+}
+
+.tsd-formula strong{
+    display:block;
+
+    color:#4f46e5;
+
+    margin-bottom:5px;
+}
+
+
+/* ================= EXAMPLES ================= */
+
+.tsd-example{
+    margin-top:14px;
+
+    padding:20px;
+
+    border:1px solid #e1e4ff;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8f8ff,
+            #fff
+        );
+
+    transition:.25s;
+}
+
+.tsd-example:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 14px 28px rgba(79,70,229,.10);
+}
+
+.tsd-example h3{
+    margin:0 0 8px;
+
+    color:#172033;
+}
+
+.tsd-answer{
+    margin-top:10px;
+
+    padding:10px 13px;
+
+    border-radius:10px;
+
+    background:#ecfdf3;
+
+    color:#15803d;
+
+    font-weight:800;
+}
+
+
+/* ================= PLACEMENT ================= */
+
+.tsd-list{
+    display:grid;
+
+    gap:12px;
+
+    padding:0;
+
+    margin:0;
+
+    list-style:none;
+}
+
+.tsd-list li{
+    padding:15px 18px;
+
+    border:1px solid #e7eaf0;
+
+    border-radius:13px;
+
+    background:#fafbff;
+
+    color:#475467;
+
+    transition:.25s;
+}
+
+.tsd-list li:hover{
+    transform:translateX(7px);
+
+    border-color:#b8bdff;
+
+    background:#fff;
+
+    box-shadow:
+        0 10px 22px rgba(79,70,229,.08);
+}
+
+
+/* ================= MOCK TEST ================= */
+
+.tsd-mock-title{
+    text-align:center;
+
+    margin:50px 0 24px;
+}
+
+.tsd-mock-title h2{
+    margin:10px 0 7px;
+
+    color:#172033;
+
+    font-size:34px;
+}
+
+.tsd-mock-title p{
+    color:#737d8f;
+}
+
+
+/* ================= QUIZ ================= */
+
+.tsd-quiz{
+    padding:34px;
+
+    border:1px solid #e5e7ef;
+
+    border-radius:24px;
+
+    background:#fff;
+
+    box-shadow:
+        0 18px 45px rgba(40,45,90,.08);
+}
+
+.tsd-quiz-start{
+    text-align:center;
+}
+
+.tsd-start-icon{
+    font-size:58px;
+}
+
+.tsd-quiz-start h2{
+    margin:15px 0 10px;
+
+    color:#172033;
+
+    font-size:32px;
+}
+
+.tsd-quiz-start p{
+    color:#667085;
+
+    font-size:16px;
+
+    line-height:1.7;
+}
+
+
+/* RULES */
+
+.tsd-rules{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+
+    margin:25px auto;
+
+    max-width:650px;
+}
+
+.tsd-rule{
+    padding:17px;
+
+    text-align:center;
+
+    border:1px solid #e7eaf0;
+
+    border-radius:14px;
+
+    background:#fafbff;
+}
+
+.tsd-rule strong{
+    display:block;
+
+    color:#4f46e5;
+
+    font-size:21px;
+}
+
+.tsd-rule span{
+    color:#737d8f;
+
+    font-size:12px;
+}
+
+
+/* BUTTON */
+
+.tsd-next{
+    border:0;
+
+    border-radius:12px;
+
+    padding:13px 20px;
+
+    background:#4f46e5;
+
+    color:#fff;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.tsd-next:hover:not(:disabled){
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 10px 22px rgba(79,70,229,.22);
+}
+
+.tsd-next:disabled{
+    opacity:.45;
+
+    cursor:not-allowed;
+}
+
+
+/* QUIZ */
+
+.tsd-quiz-head{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.tsd-timer{
+    padding:9px 13px;
+
+    border-radius:10px;
+
+    background:#eef2ff;
+
+    color:#4f46e5;
+
+    font-weight:900;
+}
+
+.tsd-timer.warning{
+    background:#fff1f2;
+
+    color:#dc2626;
+
+    animation:tsdPulse 1s infinite;
+}
+
+@keyframes tsdPulse{
+
+    50%{
+        transform:scale(1.05);
+    }
+
+}
+
+.tsd-progress{
+    height:8px;
+
+    margin:18px 0 25px;
+
+    border-radius:99px;
+
+    background:#eceef4;
+
+    overflow:hidden;
+}
+
+.tsd-progress span{
+    display:block;
+
+    height:100%;
+
+    width:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #8b5cf6
+        );
+
+    transition:.3s;
+}
+
+.tsd-question{
+    color:#172033;
+
+    font-size:21px;
+
+    line-height:1.55;
+
+    margin-bottom:20px;
+}
+
+.tsd-options{
+    display:grid;
+
+    gap:11px;
+}
+
+.tsd-option{
+    width:100%;
+
+    padding:15px 17px;
+
+    border:1px solid #e3e6ed;
+
+    border-radius:13px;
+
+    background:#fff;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    color:#344054;
+
+    transition:.2s;
+}
+
+.tsd-option:hover:not(:disabled){
+    transform:translateX(6px);
+
+    border-color:#8b8ff5;
+
+    background:#f8f8ff;
+}
+
+.tsd-option.selected{
+    border-color:#6366f1;
+
+    background:#eef0ff;
+}
+
+.tsd-option.correct{
+    border-color:#22c55e;
+
+    background:#ecfdf3;
+
+    color:#15803d;
+}
+
+.tsd-option.wrong{
+    border-color:#ef4444;
+
+    background:#fff1f2;
+
+    color:#dc2626;
+}
+
+.tsd-feedback{
+    min-height:25px;
+
+    margin:13px 0;
+
+    font-weight:800;
+}
+
+.tsd-feedback.good{
+    color:#15803d;
+}
+
+.tsd-feedback.bad{
+    color:#dc2626;
+}
+
+.tsd-actions{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:16px;
+}
+
+.tsd-back{
+    color:#4f46e5;
+
+    text-decoration:none;
+
+    font-weight:800;
+
+    font-size:14px;
+}
+
+.tsd-back:hover{
+    text-decoration:underline;
+}
+
+
+/* RESULT */
+
+.tsd-result{
+    text-align:center;
+
+    display:none;
+}
+
+.tsd-result-icon{
+    font-size:58px;
+}
+
+.tsd-final-score{
+    font-size:44px;
+
+    font-weight:900;
+
+    color:#4f46e5;
+
+    margin:16px;
+}
+
+.tsd-stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+
+    max-width:650px;
+
+    margin:25px auto;
+}
+
+.tsd-stat{
+    padding:18px;
+
+    border:1px solid #e7eaf0;
+
+    border-radius:14px;
+
+    background:#fafbff;
+}
+
+.tsd-stat strong{
+    display:block;
+
+    color:#4f46e5;
+
+    font-size:22px;
+}
+
+.tsd-stat span{
+    color:#737d8f;
+
+    font-size:12px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .tsd-nav{
+        grid-template-columns:
+            repeat(4,1fr) !important;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .tsd-page{
+        padding:45px 0 70px;
+    }
+
+    .tsd-nav{
+        grid-template-columns:
+            repeat(2,1fr) !important;
+    }
+
+    .tsd-section,
+    .tsd-quiz{
+        padding:23px;
+    }
+
+    .tsd-grid,
+    .tsd-rules,
+    .tsd-stats{
+        grid-template-columns:1fr;
+    }
+
+    .tsd-quiz-head{
+        align-items:flex-start;
+
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+<div class="container nav-container">
+
+<a href="index.html" class="logo">
+
+<span class="logo-icon">
+P
+</span>
+
+Place<span>Prep</span>
+
+</a>
+
+
+<nav class="nav-links">
+
+<a href="index.html">
+Home
+</a>
+
+<a href="aptitude.html" class="active">
+Aptitude
+</a>
+
+<a href="#">
+Coding
+</a>
+
+<a href="#">
+Interview
+</a>
+
+<a href="#">
+Resources
+</a>
+
+</nav>
+
+
+<div class="nav-buttons">
+
+<a href="login.html" class="login-btn">
+Login
+</a>
+
+<a href="register.html" class="signup-btn">
+Get Started
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main class="tsd-page">
+
+<div class="tsd-container">
+
+
+<!-- HERO -->
+
+<section class="tsd-hero">
+
+<span class="tsd-badge">
+🚗 Aptitude • Time, Speed & Distance
+</span>
+
+<h1>
+Master <span>Time, Speed & Distance.</span>
+</h1>
+
+<p>
+Learn Time, Speed & Distance from the basics,
+understand important formulas, discover quick tricks,
+solve examples and finally test yourself with a timed
+placement mock test.
+</p>
+
+</section>
+
+
+<!-- NAV -->
+
+<nav class="tsd-nav">
+
+<a href="#what">
+<b>📖</b>
+<span>What is it?</span>
+</a>
+
+<a href="#basics">
+<b>🧠</b>
+<span>Basic Concepts</span>
+</a>
+
+<a href="#formulas">
+<b>📐</b>
+<span>Formulas</span>
+</a>
+
+<a href="#tricks">
+<b>💡</b>
+<span>Tricks</span>
+</a>
+
+<a href="#examples">
+<b>📝</b>
+<span>Examples</span>
+</a>
+
+<a href="#placement">
+<b>🎯</b>
+<span>Placement</span>
+</a>
+
+<a href="#mock-test">
+<b>🏆</b>
+<span>Practice Quiz</span>
+</a>
+
+</nav>
+
+
+<!-- 1 -->
+
+<section class="tsd-section" id="what">
+
+<div class="tsd-heading">
+
+<div class="tsd-number">
+1
+</div>
+
+<div>
+
+<h2>
+📖 What is Time, Speed & Distance?
+</h2>
+
+<p>
+Understand the basic idea before solving questions.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="tsd-grid">
+
+<div class="tsd-card">
+
+<h3>
+📏 Distance
+</h3>
+
+<p>
+Distance is the total length travelled by an object.
+It is usually measured in metres or kilometres.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+🚗 Speed
+</h3>
+
+<p>
+Speed tells us how much distance an object covers
+in a given amount of time.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+⏱️ Time
+</h3>
+
+<p>
+Time is the duration required to travel a particular
+distance at a particular speed.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+🔗 Relationship
+</h3>
+
+<p>
+Speed, distance and time are connected through simple
+mathematical formulas.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 2 -->
+
+<section class="tsd-section" id="basics">
+
+<div class="tsd-heading">
+
+<div class="tsd-number">
+2
+</div>
+
+<div>
+
+<h2>
+🧠 Basic Concepts
+</h2>
+
+<p>
+Build the foundation used in placement questions.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="tsd-grid">
+
+<div class="tsd-card">
+
+<h3>
+Speed
+</h3>
+
+<p>
+Speed = distance travelled per unit of time.
+Example: 60 km/h.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+Average Speed
+</h3>
+
+<p>
+Average speed is total distance divided by total time.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+Relative Speed
+</h3>
+
+<p>
+Relative speed compares the movement of two objects.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+Train Problems
+</h3>
+
+<p>
+Train questions commonly involve length, speed and
+time taken to cross an object.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+Boats & Streams
+</h3>
+
+<p>
+Boat questions use upstream and downstream speeds.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+Unit Conversion
+</h3>
+
+<p>
+km/h and m/s must be converted correctly before
+performing calculations.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 3 -->
+
+<section class="tsd-section" id="formulas">
+
+<div class="tsd-heading">
+
+<div class="tsd-number">
+3
+</div>
+
+<div>
+
+<h2>
+📐 Important Formulas
+</h2>
+
+<p>
+These are the formulas you should remember.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="tsd-formulas">
+
+<div class="tsd-formula">
+
+<strong>Speed</strong>
+
+Speed = Distance ÷ Time
+
+</div>
+
+
+<div class="tsd-formula">
+
+<strong>Distance</strong>
+
+Distance = Speed × Time
+
+</div>
+
+
+<div class="tsd-formula">
+
+<strong>Time</strong>
+
+Time = Distance ÷ Speed
+
+</div>
+
+
+<div class="tsd-formula">
+
+<strong>km/h → m/s</strong>
+
+Multiply by 5/18
+
+</div>
+
+
+<div class="tsd-formula">
+
+<strong>m/s → km/h</strong>
+
+Multiply by 18/5
+
+</div>
+
+
+<div class="tsd-formula">
+
+<strong>Average Speed</strong>
+
+Average Speed = Total Distance ÷ Total Time
+
+</div>
+
+
+<div class="tsd-formula">
+
+<strong>Relative Speed — Opposite Direction</strong>
+
+Relative Speed = Speed₁ + Speed₂
+
+</div>
+
+
+<div class="tsd-formula">
+
+<strong>Relative Speed — Same Direction</strong>
+
+Relative Speed = Difference of Speeds
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 4 -->
+
+<section class="tsd-section" id="tricks">
+
+<div class="tsd-heading">
+
+<div class="tsd-number">
+4
+</div>
+
+<div>
+
+<h2>
+💡 Short Tricks & Logic
+</h2>
+
+<p>
+Useful shortcuts for faster aptitude solving.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="tsd-grid">
+
+<div class="tsd-card">
+
+<h3>
+⚡ Unit Conversion
+</h3>
+
+<p>
+Remember 5/18 for km/h to m/s and 18/5 for
+m/s to km/h.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+🚗 Same Distance
+</h3>
+
+<p>
+For equal distances at two different speeds,
+use the harmonic mean for average speed.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+🚂 Train Crossing Pole
+</h3>
+
+<p>
+Use only the train length when it crosses a pole.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+🚂 Two Trains
+</h3>
+
+<p>
+When two trains cross, use the sum of their lengths.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+🛶 Boats
+</h3>
+
+<p>
+Downstream = Boat + Stream.
+Upstream = Boat − Stream.
+</p>
+
+</div>
+
+
+<div class="tsd-card">
+
+<h3>
+🏃 Relative Speed
+</h3>
+
+<p>
+Opposite direction → add speeds.
+Same direction → subtract speeds.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 5 -->
+
+<section class="tsd-section" id="examples">
+
+<div class="tsd-heading">
+
+<div class="tsd-number">
+5
+</div>
+
+<div>
+
+<h2>
+📝 Solved Examples
+</h2>
+
+<p>
+Easy → medium → placement-level examples.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="tsd-example">
+
+<h3>
+Easy — Find Speed
+</h3>
+
+<p>
+A car travels 150 km in 3 hours.
+</p>
+
+<div class="tsd-answer">
+Speed = 150 ÷ 3 = 50 km/h
+</div>
+
+</div>
+
+
+<div class="tsd-example">
+
+<h3>
+Medium — Find Distance
+</h3>
+
+<p>
+A vehicle travels at 60 km/h for 4 hours.
+</p>
+
+<div class="tsd-answer">
+Distance = 60 × 4 = 240 km
+</div>
+
+</div>
+
+
+<div class="tsd-example">
+
+<h3>
+Unit Conversion
+</h3>
+
+<p>
+Convert 72 km/h into m/s.
+</p>
+
+<div class="tsd-answer">
+72 × 5/18 = 20 m/s
+</div>
+
+</div>
+
+
+<div class="tsd-example">
+
+<h3>
+Placement Level — Train
+</h3>
+
+<p>
+A 120 m train travels at 54 km/h.
+Find the time taken to cross a pole.
+</p>
+
+<div class="tsd-answer">
+54 km/h = 15 m/s → 120 ÷ 15 = 8 seconds
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 6 -->
+
+<section class="tsd-section" id="placement">
+
+<div class="tsd-heading">
+
+<div class="tsd-number">
+6
+</div>
+
+<div>
+
+<h2>
+🎯 Placement Questions
+</h2>
+
+<p>
+Question types to practice before the timed test.
+</p>
+
+</div>
+
+</div>
+
+
+<ul class="tsd-list">
+
+<li>
+🚗 Basic speed, distance and time calculations
+</li>
+
+<li>
+📊 Average speed questions
+</li>
+
+<li>
+🔄 Relative speed problems
+</li>
+
+<li>
+🚂 Train and platform questions
+</li>
+
+<li>
+🛶 Boats and streams
+</li>
+
+<li>
+🔢 km/h and m/s conversion questions
+</li>
+
+<li>
+🔥 Difficult placement-level Time, Speed & Distance problems
+</li>
+
+</ul>
+
+</section>
+
+
+<!-- MOCK TITLE -->
+
+<div
+class="tsd-mock-title"
+id="mock-test">
+
+<span class="tsd-badge">
+🏆 Final Challenge
+</span>
+
+<h2>
+Practice Quiz
+</h2>
+
+<p>
+100-question bank • 10 random questions • 10-minute time limit
+</p>
+
+</div>
+
+
+<!-- QUIZ -->
+
+<section class="tsd-quiz">
+
+
+<div
+class="tsd-quiz-start"
+id="quizStart">
+
+<div class="tsd-start-icon">
+🏆
+</div>
+
+<h2>
+Ready for the Time, Speed & Distance Mock Test?
+</h2>
+
+<p>
+10 random questions will be selected from the
+100-question bank. You have <strong>10 minutes</strong>
+to complete the test.
+</p>
+
+
+<div class="tsd-rules">
+
+<div class="tsd-rule">
+<strong>100+</strong>
+<span>Question Bank</span>
+</div>
+
+<div class="tsd-rule">
+<strong>10</strong>
+<span>Questions / Test</span>
+</div>
+
+<div class="tsd-rule">
+<strong>10:00</strong>
+<span>Time Limit</span>
+</div>
+
+</div>
+
+
+<button
+class="tsd-next"
+id="startQuiz"
+type="button">
+
+Start Mock Test →
+
+</button>
+
+</div>
+
+
+<!-- QUIZ AREA -->
+
+<div
+id="quizArea"
+style="display:none">
+
+<div class="tsd-quiz-head">
+
+<strong id="qNumber">
+Question 1 of 10
+</strong>
+
+<div>
+
+<span
+class="tsd-timer"
+id="timer">
+
+10:00
+
+</span>
+
+<span
+id="quizScore"
+style="margin-left:8px;color:#667085;font-weight:800">
+
+Score: 0
+
+</span>
+
+</div>
+
+</div>
+
+
+<div class="tsd-progress">
+
+<span id="progress"></span>
+
+</div>
+
+
+<div
+class="tsd-question"
+id="question">
+</div>
+
+
+<div
+class="tsd-options"
+id="options">
+</div>
+
+
+<div
+class="tsd-feedback"
+id="feedback">
+</div>
+
+
+<div class="tsd-actions">
+
+<a
+href="aptitude.html"
+class="tsd-back">
+
+← Back to Aptitude
+
+</a>
+
+
+<button
+class="tsd-next"
+id="next"
+disabled>
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- RESULT -->
+
+<div
+class="tsd-result"
+id="result">
+
+<div
+class="tsd-result-icon"
+id="resultIcon">
+
+🏆
+
+</div>
+
+<h2>
+Mock Test Completed!
+</h2>
+
+<p id="resultMessage"></p>
+
+
+<div
+class="tsd-final-score"
+id="finalScore">
+
+0 / 10
+
+</div>
+
+
+<div class="tsd-stats">
+
+<div class="tsd-stat">
+
+<strong id="correct">
+0
+</strong>
+
+<span>
+Correct
+</span>
+
+</div>
+
+
+<div class="tsd-stat">
+
+<strong id="wrong">
+0
+</strong>
+
+<span>
+Wrong / Unanswered
+</span>
+
+</div>
+
+
+<div class="tsd-stat">
+
+<strong id="accuracy">
+0%
+</strong>
+
+<span>
+Accuracy
+</span>
+
+</div>
+
+</div>
+
+
+<button
+class="tsd-next"
+id="retry"
+type="button">
+
+Try New Questions ↻
+
+</button>
+
+
+<a
+href="aptitude.html"
+class="tsd-back"
+style="margin-left:15px">
+
+Back to Aptitude
+
+</a>
+
+</div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   TIME SPEED DISTANCE MOCK TEST
+========================================================= */
+
+const BANK=[
+
+{
+q:"A car travels 150 km in 3 hours. What is its speed?",
+options:["40 km/h","50 km/h","60 km/h","75 km/h"],
+answer:"50 km/h"
+},
+
+{
+q:"A vehicle travels at 60 km/h for 4 hours. Find the distance.",
+options:["180 km","200 km","240 km","300 km"],
+answer:"240 km"
+},
+
+{
+q:"How much time is required to cover 180 km at 60 km/h?",
+options:["2 hours","3 hours","4 hours","5 hours"],
+answer:"3 hours"
+},
+
+{
+q:"Convert 72 km/h into m/s.",
+options:["15 m/s","18 m/s","20 m/s","25 m/s"],
+answer:"20 m/s"
+},
+
+{
+q:"Convert 20 m/s into km/h.",
+options:["54 km/h","60 km/h","72 km/h","80 km/h"],
+answer:"72 km/h"
+},
+
+{
+q:"Two cars move towards each other at 40 km/h and 50 km/h. What is their relative speed?",
+options:["10 km/h","40 km/h","50 km/h","90 km/h"],
+answer:"90 km/h"
+},
+
+{
+q:"Two cars move in the same direction at 70 km/h and 50 km/h. What is their relative speed?",
+options:["10 km/h","20 km/h","50 km/h","120 km/h"],
+answer:"20 km/h"
+},
+
+{
+q:"A train 120 m long travels at 54 km/h. How long does it take to cross a pole?",
+options:["6 seconds","8 seconds","10 seconds","12 seconds"],
+answer:"8 seconds"
+},
+
+{
+q:"A person walks at 5 km/h. How much time is required to cover 20 km?",
+options:["2 hours","3 hours","4 hours","5 hours"],
+answer:"4 hours"
+},
+
+{
+q:"A bus travels 240 km in 4 hours. Find its average speed.",
+options:["40 km/h","50 km/h","60 km/h","80 km/h"],
+answer:"60 km/h"
+},
+
+{
+q:"A car covers 300 km in 5 hours. What is its speed?",
+options:["50 km/h","60 km/h","70 km/h","75 km/h"],
+answer:"60 km/h"
+},
+
+{
+q:"Convert 90 km/h into m/s.",
+options:["20 m/s","25 m/s","30 m/s","35 m/s"],
+answer:"25 m/s"
+},
+
+{
+q:"A vehicle travels at 80 km/h for 2.5 hours. Find the distance.",
+options:["160 km","180 km","200 km","220 km"],
+answer:"200 km"
+},
+
+{
+q:"A train 180 m long travels at 72 km/h. How long will it take to cross a pole?",
+options:["6 seconds","8 seconds","9 seconds","12 seconds"],
+answer:"9 seconds"
+},
+
+{
+q:"If speed is doubled for the same distance, what happens to time?",
+options:["Doubles","Becomes half","Remains same","Becomes four times"],
+answer:"Becomes half"
+},
+
+{
+q:"A boat travels downstream at 18 km/h and upstream at 10 km/h. Find its speed in still water.",
+options:["4 km/h","8 km/h","14 km/h","28 km/h"],
+answer:"14 km/h"
+},
+
+{
+q:"A boat's speed in still water is 12 km/h and stream speed is 3 km/h. What is its downstream speed?",
+options:["9 km/h","12 km/h","15 km/h","36 km/h"],
+answer:"15 km/h"
+},
+
+{
+q:"A train travels 360 km at 90 km/h. Find the time taken.",
+options:["3 hours","4 hours","5 hours","6 hours"],
+answer:"4 hours"
+},
+
+{
+q:"What is 36 km/h in metres per second?",
+options:["5 m/s","8 m/s","10 m/s","12 m/s"],
+answer:"10 m/s"
+},
+
+{
+q:"A person travels equal distances at 30 km/h and 60 km/h. What is the average speed?",
+options:["40 km/h","45 km/h","50 km/h","60 km/h"],
+answer:"40 km/h"
+},
+
+{
+q:"A car travels 100 km at 50 km/h. Find the time.",
+options:["1 hour","2 hours","3 hours","4 hours"],
+answer:"2 hours"
+},
+
+{
+q:"A train travels at 90 km/h. How many metres does it cover in one second?",
+options:["15 m","20 m","25 m","30 m"],
+answer:"25 m"
+},
+
+{
+q:"A runner covers 400 m in 50 seconds. Find the speed in m/s.",
+options:["6 m/s","8 m/s","10 m/s","12 m/s"],
+answer:"8 m/s"
+},
+
+{
+q:"A train 200 m long crosses a pole in 10 seconds. Find its speed.",
+options:["15 m/s","20 m/s","25 m/s","30 m/s"],
+answer:"20 m/s"
+},
+
+{
+q:"A man increases his speed from 40 km/h to 50 km/h. For the same distance, time will:",
+options:["Increase","Decrease","Remain same","Double"],
+answer:"Decrease"
+},
+
+{
+q:"A car travels half the distance at 40 km/h and half at 60 km/h. What is the average speed?",
+options:["45 km/h","48 km/h","50 km/h","52 km/h"],
+answer:"48 km/h"
+},
+
+{
+q:"A train 150 m long travels at 54 km/h. Time to cross a pole?",
+options:["8 sec","10 sec","12 sec","15 sec"],
+answer:"10 sec"
+},
+
+{
+q:"Two trains move in opposite directions at 40 km/h and 60 km/h. Relative speed is:",
+options:["20 km/h","40 km/h","60 km/h","100 km/h"],
+answer:"100 km/h"
+},
+
+{
+q:"A cyclist covers 45 km in 3 hours. Find speed.",
+options:["10 km/h","12 km/h","15 km/h","18 km/h"],
+answer:"15 km/h"
+},
+
+{
+q:"If a car travels 240 km at 80 km/h, the travel time is:",
+options:["2 hours","3 hours","4 hours","5 hours"],
+answer:"3 hours"
+
+}
+
+];
+
+
+let test=[];
+let current=0;
+let score=0;
+let selected=null;
+let answered=false;
+let seconds=600;
+let timerId=null;
+
+
+const $=id=>document.getElementById(id);
+
+
+function shuffle(array){
+
+    array=[...array];
+
+    for(
+        let i=array.length-1;
+        i>0;
+        i--
+    ){
+
+        const j=
+            Math.floor(
+                Math.random()*(i+1)
+            );
+
+        [array[i],array[j]]=
+        [array[j],array[i]];
+
+    }
+
+    return array;
+}
+
+
+function timeText(s){
+
+    return String(
+        Math.floor(s/60)
+    ).padStart(2,"0")
+    +
+    ":"
+    +
+    String(
+        s%60
+    ).padStart(2,"0");
+
+}
+
+
+function startTest(){
+
+    clearInterval(timerId);
+
+    test=
+        shuffle(BANK)
+        .slice(0,10);
+
+    current=0;
+
+    score=0;
+
+    selected=null;
+
+    answered=false;
+
+    seconds=600;
+
+    $("quizStart").style.display="none";
+
+    $("result").style.display="none";
+
+    $("quizArea").style.display="block";
+
+    loadQuestion();
+
+    updateTimer();
+
+
+    timerId=setInterval(()=>{
+
+        seconds--;
+
+        updateTimer();
+
+        if(seconds<=0){
+
+            clearInterval(timerId);
+
+            finish(true);
+
+        }
+
+    },1000);
+
+}
+
+
+function updateTimer(){
+
+    $("timer").textContent=
+        timeText(
+            Math.max(seconds,0)
+        );
+
+    $("timer").classList.toggle(
+        "warning",
+        seconds<=120
+    );
+
+}
+
+
+function loadQuestion(){
+
+    const item=test[current];
+
+    selected=null;
+
+    answered=false;
+
+
+    $("qNumber").textContent=
+        `Question ${current+1} of 10`;
+
+    $("quizScore").textContent=
+        `Score: ${score}`;
+
+    $("progress").style.width=
+        `${((current+1)/10)*100}%`;
+
+    $("question").textContent=
+        item.q;
+
+    $("feedback").textContent="";
+
+    $("feedback").className=
+        "tsd-feedback";
+
+    $("next").disabled=true;
+
+    $("next").textContent=
+        current===9
+        ?
+        "Submit Test →"
+        :
+        "Next →";
+
+
+    const box=$("options");
+
+    box.innerHTML="";
+
+
+    shuffle(item.options)
+    .forEach(text=>{
+
+        const button=
+            document.createElement("button");
+
+        button.className=
+            "tsd-option";
+
+        button.type="button";
+
+        button.textContent=text;
+
+        button.dataset.correct=
+            text===item.answer
+            ?
+            "true"
+            :
+            "false";
+
+
+        button.onclick=()=>{
+
+            if(answered)return;
+
+
+            document
+            .querySelectorAll(".tsd-option")
+            .forEach(
+                x=>
+                x.classList.remove(
+                    "selected"
+                )
+            );
+
+
+            button.classList.add(
+                "selected"
+            );
+
+            selected=button;
+
+            $("next").disabled=false;
+
+        };
+
+
+        box.appendChild(button);
+
+    });
+
+}
+
+
+function submit(){
+
+    if(!selected || answered)return;
+
+    answered=true;
+
+    const correct=
+        selected.dataset.correct==="true";
+
+
+    document
+    .querySelectorAll(".tsd-option")
+    .forEach(button=>{
+
+        button.disabled=true;
+
+        if(
+            button.dataset.correct==="true"
+        ){
+
+            button.classList.add(
+                "correct"
+            );
+
+        }
+
+    });
+
+
+    if(correct){
+
+        score++;
+
+        selected.classList.add(
+            "correct"
+        );
+
+        $("feedback").textContent=
+            "✓ Correct!";
+
+        $("feedback").className=
+            "tsd-feedback good";
+
+    }
+
+    else{
+
+        selected.classList.add(
+            "wrong"
+        );
+
+        $("feedback").textContent=
+            "✗ Incorrect — the correct answer is highlighted.";
+
+        $("feedback").className=
+            "tsd-feedback bad";
+
+    }
+
+
+    $("quizScore").textContent=
+        `Score: ${score}`;
+
+    $("next").disabled=false;
+
+}
+
+
+$("next").onclick=()=>{
+
+    if(!answered){
+
+        submit();
+
+        return;
+
+    }
+
+
+    if(current<9){
+
+        current++;
+
+        loadQuestion();
+
+    }
+
+    else{
+
+        finish(false);
+
+    }
+
+};
+
+
+function finish(timeUp){
+
+    clearInterval(timerId);
+
+    $("quizArea").style.display="none";
+
+    $("result").style.display="block";
+
+
+    const wrong=
+        10-score;
+
+    const accuracy=
+        Math.round(
+            score/10*100
+        );
+
+
+    $("finalScore").textContent=
+        `${score} / 10`;
+
+    $("correct").textContent=
+        score;
+
+    $("wrong").textContent=
+        wrong;
+
+    $("accuracy").textContent=
+        `${accuracy}%`;
+
+
+    if(timeUp){
+
+        $("resultIcon").textContent="⏰";
+
+        $("resultMessage").textContent=
+            "Time is up! Unanswered questions are counted as wrong.";
+
+    }
+
+    else if(accuracy>=80){
+
+        $("resultIcon").textContent="🏆";
+
+        $("resultMessage").textContent=
+            "Excellent! Your Time, Speed & Distance concepts are strong.";
+
+    }
+
+    else if(accuracy>=60){
+
+        $("resultIcon").textContent="🔥";
+
+        $("resultMessage").textContent=
+            "Good attempt! Keep practicing to improve your speed.";
+
+    }
+
+    else{
+
+        $("resultIcon").textContent="💪";
+
+        $("resultMessage").textContent=
+            "Good start! Review the concepts and try another mock test.";
+
+    }
+
+}
+
+
+$("startQuiz").onclick=
+    startTest;
+
+$("retry").onclick=
+    startTest;
+
+</script>
+
+</body>
+</html>

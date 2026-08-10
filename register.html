@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | PlacePrep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<div class="page-wrapper">
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo"><span class="logo-icon">P</span>Place<span>Prep</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="aptitude.html">Aptitude</a>
+            <a href="#">Coding</a>
+            <a href="#">Interview</a>
+            <a href="#">Resources</a>
+        </nav>
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="signup-btn">Register</a>
+        </div>
+    </div>
+</header>
+
+<main class="auth-page">
+<section class="auth-wrapper">
+    <div class="auth-intro">
+        <div class="auth-badge">🚀 Start Your Journey</div>
+        <h1>Build Your <span>Future.</span></h1>
+        <p class="auth-description">Create your PlacePrep account and start preparing for your dream placement.</p>
+        <div class="auth-features">
+            <div class="auth-feature"><div class="auth-feature-icon">📚</div><div><strong>Learn & Practice</strong><small>Practice placement-focused questions.</small></div></div>
+            <div class="auth-feature"><div class="auth-feature-icon">🧠</div><div><strong>Improve Your Skills</strong><small>Build aptitude and coding confidence.</small></div></div>
+            <div class="auth-feature"><div class="auth-feature-icon">🏆</div><div><strong>Get Placement Ready</strong><small>Prepare confidently for placements.</small></div></div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <div class="auth-icon">P</div>
+            <h2>Create Account</h2>
+            <p>Join PlacePrep and start preparing</p>
+        </div>
+
+        <form id="registerForm">
+            <div class="auth-field"><label for="registerName">Full Name</label><div class="auth-input"><span class="input-icon">👤</span><input type="text" id="registerName" placeholder="Enter your full name" autocomplete="name" required></div></div>
+            <div class="auth-field"><label for="registerEmail">Email Address</label><div class="auth-input"><span class="input-icon">✉</span><input type="email" id="registerEmail" placeholder="Enter your email" autocomplete="email" required></div></div>
+            <div class="auth-field"><label for="registerPassword">Password</label><div class="auth-input"><span class="input-icon">🔒</span><input type="password" id="registerPassword" placeholder="Create a password" autocomplete="new-password" required><button type="button" class="password-button" data-target="registerPassword">👁</button></div></div>
+            <div class="auth-field"><label for="confirmPassword">Confirm Password</label><div class="auth-input"><span class="input-icon">🔐</span><input type="password" id="confirmPassword" placeholder="Confirm your password" autocomplete="new-password" required><button type="button" class="password-button" data-target="confirmPassword">👁</button></div></div>
+
+            <label class="terms-option"><input type="checkbox" id="terms" required><span>I agree to the <a href="#">Terms & Conditions</a></span></label>
+            <button type="submit" class="auth-submit">Create Account <span>→</span></button>
+        </form>
+
+        <div class="auth-divider"><span>OR</span></div>
+        <div class="auth-footer">Already have an account? <a href="login.html">Login</a></div>
+    </div>
+</section>
+</main>
+</div>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

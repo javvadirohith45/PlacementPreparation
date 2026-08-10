@@ -1,0 +1,3193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlacePrep | Profit & Loss</title>
+
+    <!-- Existing shared stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================================
+           PROFIT & LOSS PAGE
+           Page-specific CSS only.
+           No changes required in style.css
+        ========================================================= */
+
+        .pl-page {
+            min-height: 100vh;
+            padding: 80px 0 100px;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.08), transparent 28%),
+                radial-gradient(circle at 90% 25%, rgba(139, 92, 246, 0.08), transparent 28%),
+                #f8f9fd;
+        }
+
+        .pl-container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        /* HERO */
+
+        .pl-hero {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 50px;
+        }
+
+        .pl-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 17px;
+            border-radius: 50px;
+            background: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #dfe3ff;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .pl-hero h1 {
+            margin: 20px 0 14px;
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.05;
+            color: #172033;
+            letter-spacing: -2px;
+        }
+
+        .pl-hero h1 span {
+            color: #6366f1;
+        }
+
+        .pl-hero p {
+            max-width: 730px;
+            margin: auto;
+            color: #737d8f;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* QUICK NAV */
+
+        .pl-topic-nav {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 45px;
+        }
+
+        .pl-topic-nav a {
+            text-decoration: none;
+            text-align: center;
+            padding: 13px 8px;
+            border-radius: 15px;
+            border: 1px solid #e5e7ef;
+            background: #ffffff;
+            color: #344054;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .3s ease;
+        }
+
+        .pl-topic-nav a span {
+            display: block;
+            margin-bottom: 5px;
+            color: #6366f1;
+            font-size: 16px;
+        }
+
+        .pl-topic-nav a:hover {
+            transform: translateY(-6px);
+            border-color: #aeb5ff;
+            color: #4f46e5;
+            box-shadow: 0 16px 32px rgba(79, 70, 229, .12);
+        }
+
+        /* SECTIONS */
+
+        .pl-section {
+            scroll-margin-top: 90px;
+            margin-bottom: 25px;
+            padding: 35px;
+            border: 1px solid #e5e7ef;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .96);
+            box-shadow: 0 18px 45px rgba(30, 41, 59, .06);
+            transition: .3s ease;
+        }
+
+        .pl-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 25px 55px rgba(30, 41, 59, .10);
+        }
+
+        .pl-section-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .pl-section-number {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+            box-shadow: 0 12px 25px rgba(79, 70, 229, .22);
+        }
+
+        .pl-section-heading h2 {
+            margin: 0 0 5px;
+            color: #172033;
+            font-size: 27px;
+        }
+
+        .pl-section-heading p {
+            margin: 0;
+            color: #737d8f;
+            font-size: 14px;
+        }
+
+        /* CARDS */
+
+        .pl-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .pl-card {
+            position: relative;
+            overflow: hidden;
+            padding: 22px;
+            border: 1px solid #e7eaf0;
+            border-radius: 17px;
+            background: #fafbff;
+            transition: .3s ease;
+        }
+
+        .pl-card::before {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            right: -35px;
+            top: -35px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, .08);
+            transition: .3s ease;
+        }
+
+        .pl-card:hover {
+            transform: translateY(-7px);
+            background: #ffffff;
+            border-color: #b9bdff;
+            box-shadow: 0 18px 35px rgba(79, 70, 229, .11);
+        }
+
+        .pl-card:hover::before {
+            transform: scale(1.7);
+        }
+
+        .pl-card h3 {
+            position: relative;
+            margin: 0 0 8px;
+            color: #344054;
+            font-size: 17px;
+        }
+
+        .pl-card p {
+            position: relative;
+            margin: 0;
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .pl-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 14px;
+            border-radius: 13px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 900;
+            font-size: 19px;
+        }
+
+        /* FORMULAS */
+
+        .pl-formula-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .pl-formula {
+            padding: 18px 20px;
+            border-left: 4px solid #6366f1;
+            border-radius: 13px;
+            background: #f7f8ff;
+            transition: .3s ease;
+        }
+
+        .pl-formula:hover {
+            transform: translateX(8px);
+            background: #eef0ff;
+            box-shadow: 0 10px 22px rgba(79, 70, 229, .08);
+        }
+
+        .pl-formula strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #4f46e5;
+            font-size: 14px;
+        }
+
+        .pl-formula code {
+            color: #344054;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+
+        /* TRICKS */
+
+        .pl-trick {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .pl-trick-number {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 900;
+        }
+
+        /* EXAMPLES */
+
+        .pl-example {
+            padding: 22px;
+            margin-bottom: 14px;
+            border: 1px solid #e4e7ff;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #f9f9ff, #ffffff);
+            transition: .3s ease;
+        }
+
+        .pl-example:last-child {
+            margin-bottom: 0;
+        }
+
+        .pl-example:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, .09);
+        }
+
+        .pl-example h3 {
+            margin: 0 0 9px;
+            color: #172033;
+        }
+
+        .pl-example p {
+            margin: 5px 0;
+            color: #667085;
+            line-height: 1.7;
+        }
+
+        .pl-answer {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            background: #ecfdf3;
+            color: #15803d;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        /* PLACEMENT */
+
+        .pl-placement-list {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pl-placement-list li {
+            position: relative;
+            padding: 16px 18px;
+            border: 1px solid #e7eaf0;
+            border-radius: 14px;
+            background: #fafbff;
+            color: #475467;
+            transition: .3s ease;
+        }
+
+        .pl-placement-list li:hover {
+            transform: translateX(7px);
+            border-color: #b8bdff;
+            background: #ffffff;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, .08);
+        }
+
+        /* QUIZ */
+
+        .pl-quiz-heading {
+            text-align: center;
+            margin: 55px 0 25px;
+        }
+
+        .pl-quiz-heading h2 {
+            margin: 13px 0 7px;
+            color: #172033;
+            font-size: 36px;
+        }
+
+        .pl-quiz-heading p {
+            color: #737d8f;
+        }
+
+        .pl-quiz-card {
+            padding: 35px;
+            border: 1px solid #e5e7ef;
+            border-radius: 25px;
+            background: #ffffff;
+            box-shadow: 0 20px 50px rgba(30, 41, 59, .08);
+        }
+
+        .pl-quiz-start {
+            text-align: center;
+        }
+
+        .pl-quiz-start-icon {
+            font-size: 58px;
+            margin-bottom: 10px;
+        }
+
+        .pl-quiz-start h2 {
+            margin: 0 0 10px;
+            color: #172033;
+            font-size: 29px;
+        }
+
+        .pl-quiz-start p {
+            max-width: 650px;
+            margin: auto;
+            color: #737d8f;
+            line-height: 1.7;
+        }
+
+        .pl-quiz-rules {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 680px;
+            margin: 28px auto;
+        }
+
+        .pl-rule {
+            padding: 18px;
+            border: 1px solid #e7eaf0;
+            border-radius: 15px;
+            background: #fafbff;
+        }
+
+        .pl-rule strong {
+            display: block;
+            color: #4f46e5;
+            font-size: 22px;
+        }
+
+        .pl-rule span {
+            color: #737d8f;
+            font-size: 12px;
+        }
+
+        .pl-start-button,
+        .pl-next-button {
+            border: none;
+            border-radius: 13px;
+            padding: 14px 22px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #ffffff;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .pl-start-button:hover,
+        .pl-next-button:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 13px 28px rgba(79, 70, 229, .25);
+        }
+
+        .pl-quiz-test {
+            display: none;
+        }
+
+        .pl-quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pl-question-number {
+            color: #344054;
+            font-weight: 800;
+        }
+
+        .pl-header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pl-timer {
+            padding: 9px 13px;
+            border-radius: 10px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 900;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .pl-timer.warning {
+            background: #fff1f2;
+            color: #dc2626;
+            animation: plPulse 1s infinite;
+        }
+
+        @keyframes plPulse {
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        .pl-score {
+            color: #667085;
+            font-weight: 800;
+        }
+
+        .pl-progress {
+            height: 8px;
+            margin: 20px 0 28px;
+            border-radius: 99px;
+            background: #eceef4;
+            overflow: hidden;
+        }
+
+        .pl-progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+            transition: width .3s ease;
+        }
+
+        .pl-question {
+            margin-bottom: 22px;
+            color: #172033;
+            font-size: 21px;
+            line-height: 1.55;
+        }
+
+        .pl-options {
+            display: grid;
+            gap: 11px;
+        }
+
+        .pl-option {
+            width: 100%;
+            padding: 16px 18px;
+            border: 1px solid #e3e6ed;
+            border-radius: 13px;
+            background: #ffffff;
+            color: #344054;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .pl-option:hover:not(:disabled) {
+            transform: translateX(6px);
+            border-color: #8b8ff5;
+            background: #f8f8ff;
+        }
+
+        .pl-option.selected {
+            border-color: #6366f1;
+            background: #eef0ff;
+        }
+
+        .pl-option.correct {
+            border-color: #22c55e;
+            background: #ecfdf3;
+            color: #15803d;
+        }
+
+        .pl-option.wrong {
+            border-color: #ef4444;
+            background: #fff1f2;
+            color: #dc2626;
+        }
+
+        .pl-feedback {
+            min-height: 25px;
+            margin: 15px 0;
+            font-weight: 800;
+        }
+
+        .pl-feedback.good {
+            color: #15803d;
+        }
+
+        .pl-feedback.bad {
+            color: #dc2626;
+        }
+
+        .pl-quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .pl-back-button {
+            text-decoration: none;
+            color: #4f46e5;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .pl-back-button:hover {
+            text-decoration: underline;
+        }
+
+        .pl-next-button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        /* RESULT */
+
+        .pl-result {
+            display: none;
+            text-align: center;
+        }
+
+        .pl-result-icon {
+            font-size: 60px;
+        }
+
+        .pl-result h2 {
+            margin: 10px 0;
+            color: #172033;
+            font-size: 34px;
+        }
+
+        .pl-result-message {
+            color: #737d8f;
+        }
+
+        .pl-final-score {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 15px 25px;
+            border-radius: 14px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 26px;
+            font-weight: 900;
+        }
+
+        .pl-result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 680px;
+            margin: 0 auto 25px;
+        }
+
+        .pl-result-stat {
+            padding: 18px;
+            border: 1px solid #e7eaf0;
+            border-radius: 15px;
+            background: #fafbff;
+        }
+
+        .pl-result-stat strong {
+            display: block;
+            color: #4f46e5;
+            font-size: 23px;
+        }
+
+        .pl-result-stat span {
+            color: #737d8f;
+            font-size: 12px;
+        }
+
+        .pl-result-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .pl-topic-nav {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .pl-page {
+                padding: 50px 0 70px;
+            }
+
+            .pl-topic-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pl-section,
+            .pl-quiz-card {
+                padding: 23px;
+            }
+
+            .pl-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pl-quiz-rules,
+            .pl-result-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .pl-quiz-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .pl-quiz-actions {
+                flex-direction: column-reverse;
+            }
+
+            .pl-next-button,
+            .pl-back-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">
+                    P
+                </span>
+
+                Place<span>Prep</span>
+
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="aptitude.html" class="active">
+                    Aptitude
+                </a>
+
+                <a href="#">
+                    Coding
+                </a>
+
+                <a href="#">
+                    Interview
+                </a>
+
+                <a href="#">
+                    Resources
+                </a>
+
+            </nav>
+
+            <div class="nav-buttons">
+
+                <a href="login.html" class="login-btn">
+                    Login
+                </a>
+
+                <a href="register.html" class="signup-btn">
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN PAGE
+    ====================================================== -->
+
+    <main class="pl-page">
+
+        <div class="pl-container">
+
+
+            <!-- =================================================
+                 HERO
+            ================================================== -->
+
+            <section class="pl-hero">
+
+                <span class="pl-badge">
+                    💰 Aptitude • Profit & Loss
+                </span>
+
+                <h1>
+                    Master
+                    <span>Profit & Loss.</span>
+                </h1>
+
+                <p>
+                    Learn Profit & Loss from the basics, understand
+                    important formulas and shortcuts, solve examples,
+                    practice placement questions and finally challenge
+                    yourself with a timed mock test.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 TOPIC NAVIGATION
+            ================================================== -->
+
+            <nav class="pl-topic-nav">
+
+                <a href="#what">
+                    <span>📖</span>
+                    What is it?
+                </a>
+
+                <a href="#basics">
+                    <span>🧠</span>
+                    Basic Concepts
+                </a>
+
+                <a href="#formulas">
+                    <span>📐</span>
+                    Formulas
+                </a>
+
+                <a href="#tricks">
+                    <span>💡</span>
+                    Tricks
+                </a>
+
+                <a href="#examples">
+                    <span>📝</span>
+                    Examples
+                </a>
+
+                <a href="#placement">
+                    <span>🎯</span>
+                    Placement
+                </a>
+
+                <a href="#quiz">
+                    <span>🏆</span>
+                    Practice Quiz
+                </a>
+
+            </nav>
+
+
+            <!-- =================================================
+                 1. WHAT IS PROFIT & LOSS?
+            ================================================== -->
+
+            <section class="pl-section" id="what">
+
+                <div class="pl-section-heading">
+
+                    <div class="pl-section-number">
+                        1
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            📖 What is Profit & Loss?
+                        </h2>
+
+                        <p>
+                            Understand the foundation before solving questions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pl-grid">
+
+
+                    <div class="pl-card">
+
+                        <div class="pl-icon">
+                            🛒
+                        </div>
+
+                        <h3>
+                            What is Cost Price (CP)?
+                        </h3>
+
+                        <p>
+                            Cost Price is the amount paid to buy an
+                            article or product.
+                        </p>
+
+                    </div>
+
+
+                    <div class="pl-card">
+
+                        <div class="pl-icon">
+                            💰
+                        </div>
+
+                        <h3>
+                            What is Selling Price (SP)?
+                        </h3>
+
+                        <p>
+                            Selling Price is the amount received when
+                            the article is sold.
+                        </p>
+
+                    </div>
+
+
+                    <div class="pl-card">
+
+                        <div class="pl-icon">
+                            📈
+                        </div>
+
+                        <h3>
+                            What is Profit?
+                        </h3>
+
+                        <p>
+                            When SP is greater than CP, the difference
+                            between them is called Profit or Gain.
+                        </p>
+
+                    </div>
+
+
+                    <div class="pl-card">
+
+                        <div class="pl-icon">
+                            📉
+                        </div>
+
+                        <h3>
+                            What is Loss?
+                        </h3>
+
+                        <p>
+                            When SP is less than CP, the difference
+                            between them is called Loss.
+                        </p>
+
+                    </div>
+
+
+                    <div class="pl-card">
+
+                        <div class="pl-icon">
+                            🏪
+                        </div>
+
+                        <h3>
+                            Real-life Example
+                        </h3>
+
+                        <p>
+                            You buy a bag for ₹500 and sell it for ₹600.
+                            You earn ₹100 profit.
+                        </p>
+
+                    </div>
+
+
+                    <div class="pl-card">
+
+                        <div class="pl-icon">
+                            🎯
+                        </div>
+
+                        <h3>
+                            Why is it important?
+                        </h3>
+
+                        <p>
+                            Profit, Loss and Discount questions are
+                            frequently asked in aptitude and placement tests.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 2. BASIC CONCEPTS
+            ================================================== -->
+
+            <section class="pl-section" id="basics">
+
+                <div class="pl-section-heading">
+
+                    <div class="pl-section-number">
+                        2
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            🧠 Basic Concepts
+                        </h2>
+
+                        <p>
+                            Learn the important terms used in Profit & Loss.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pl-grid">
+
+                    <div class="pl-card">
+                        <h3>Cost Price</h3>
+                        <p>
+                            The price at which the seller buys the article.
+                        </p>
+                    </div>
+
+                    <div class="pl-card">
+                        <h3>Selling Price</h3>
+                        <p>
+                            The price at which the seller sells the article.
+                        </p>
+                    </div>
+
+                    <div class="pl-card">
+                        <h3>Profit</h3>
+                        <p>
+                            Profit occurs when Selling Price is greater
+                            than Cost Price.
+                        </p>
+                    </div>
+
+                    <div class="pl-card">
+                        <h3>Loss</h3>
+                        <p>
+                            Loss occurs when Cost Price is greater
+                            than Selling Price.
+                        </p>
+                    </div>
+
+                    <div class="pl-card">
+                        <h3>Profit %</h3>
+                        <p>
+                            Profit percentage is calculated using Cost
+                            Price as the base.
+                        </p>
+                    </div>
+
+                    <div class="pl-card">
+                        <h3>Loss %</h3>
+                        <p>
+                            Loss percentage is calculated using Cost
+                            Price as the base.
+                        </p>
+                    </div>
+
+                    <div class="pl-card">
+                        <h3>Gain vs Loss</h3>
+                        <p>
+                            Gain means the seller receives more than
+                            the buying cost. Loss means less.
+                        </p>
+                    </div>
+
+                    <div class="pl-card">
+                        <h3>Marked Price & Discount</h3>
+                        <p>
+                            Marked Price is the listed price and discount
+                            reduces it to obtain the Selling Price.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 3. FORMULAS
+            ================================================== -->
+
+            <section class="pl-section" id="formulas">
+
+                <div class="pl-section-heading">
+
+                    <div class="pl-section-number">
+                        3
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            📐 Important Formulas
+                        </h2>
+
+                        <p>
+                            Remember these formulas for faster solving.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pl-formula-list">
+
+                    <div class="pl-formula">
+                        <strong>Profit</strong>
+                        <code>Profit = SP − CP</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Loss</strong>
+                        <code>Loss = CP − SP</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Profit Percentage</strong>
+                        <code>Profit % = (Profit ÷ CP) × 100</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Loss Percentage</strong>
+                        <code>Loss % = (Loss ÷ CP) × 100</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Selling Price when Profit % is given</strong>
+                        <code>SP = CP × (100 + Profit %) ÷ 100</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Selling Price when Loss % is given</strong>
+                        <code>SP = CP × (100 − Loss %) ÷ 100</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Cost Price when Profit % is given</strong>
+                        <code>CP = SP × 100 ÷ (100 + Profit %)</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Cost Price when Loss % is given</strong>
+                        <code>CP = SP × 100 ÷ (100 − Loss %)</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Discount</strong>
+                        <code>Discount = Marked Price − Selling Price</code>
+                    </div>
+
+                    <div class="pl-formula">
+                        <strong>Discount Percentage</strong>
+                        <code>Discount % = (Discount ÷ Marked Price) × 100</code>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 4. SHORT TRICKS & LOGIC
+            ================================================== -->
+
+            <section class="pl-section" id="tricks">
+
+                <div class="pl-section-heading">
+
+                    <div class="pl-section-number">
+                        4
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            💡 Short Tricks & Logic
+                        </h2>
+
+                        <p>
+                            Save time during placement examinations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pl-grid">
+
+                    <div class="pl-card pl-trick">
+
+                        <div class="pl-trick-number">
+                            1
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Quick Profit
+                            </h3>
+
+                            <p>
+                                20% profit means SP = 120% of CP.
+                                So multiply CP by 1.20.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pl-card pl-trick">
+
+                        <div class="pl-trick-number">
+                            2
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Quick Loss
+                            </h3>
+
+                            <p>
+                                20% loss means SP = 80% of CP.
+                                So multiply CP by 0.80.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pl-card pl-trick">
+
+                        <div class="pl-trick-number">
+                            3
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Fraction Shortcuts
+                            </h3>
+
+                            <p>
+                                50% = 1/2, 25% = 1/4,
+                                20% = 1/5 and 12.5% = 1/8.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pl-card pl-trick">
+
+                        <div class="pl-trick-number">
+                            4
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Successive Discounts
+                            </h3>
+
+                            <p>
+                                Never simply add two discounts.
+                                Apply the second discount to the reduced price.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pl-card pl-trick">
+
+                        <div class="pl-trick-number">
+                            5
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Take CP as 100
+                            </h3>
+
+                            <p>
+                                In percentage-only questions, assuming
+                                CP = 100 makes calculations much faster.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pl-card pl-trick">
+
+                        <div class="pl-trick-number">
+                            6
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                MP → Discount → SP
+                            </h3>
+
+                            <p>
+                                First calculate the marked price,
+                                then apply the discount to get SP.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 5. SOLVED EXAMPLES
+            ================================================== -->
+
+            <section class="pl-section" id="examples">
+
+                <div class="pl-section-heading">
+
+                    <div class="pl-section-number">
+                        5
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            📝 Solved Examples
+                        </h2>
+
+                        <p>
+                            Learn the method before attempting placement questions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pl-example">
+
+                    <h3>
+                        Easy — Find Profit
+                    </h3>
+
+                    <p>
+                        CP = ₹500 and SP = ₹600
+                    </p>
+
+                    <p>
+                        Profit = SP − CP = 600 − 500 = ₹100
+                    </p>
+
+                    <span class="pl-answer">
+                        Answer: ₹100 Profit
+                    </span>
+
+                </div>
+
+
+                <div class="pl-example">
+
+                    <h3>
+                        Medium — Find Profit %
+                    </h3>
+
+                    <p>
+                        CP = ₹500 and SP = ₹600
+                    </p>
+
+                    <p>
+                        Profit = ₹100
+                    </p>
+
+                    <p>
+                        Profit % = (100 ÷ 500) × 100 = 20%
+                    </p>
+
+                    <span class="pl-answer">
+                        Answer: 20% Profit
+                    </span>
+
+                </div>
+
+
+                <div class="pl-example">
+
+                    <h3>
+                        Loss Example
+                    </h3>
+
+                    <p>
+                        CP = ₹800 and SP = ₹680
+                    </p>
+
+                    <p>
+                        Loss = 800 − 680 = ₹120
+                    </p>
+
+                    <p>
+                        Loss % = (120 ÷ 800) × 100 = 15%
+                    </p>
+
+                    <span class="pl-answer">
+                        Answer: 15% Loss
+                    </span>
+
+                </div>
+
+
+                <div class="pl-example">
+
+                    <h3>
+                        Discount Example
+                    </h3>
+
+                    <p>
+                        Marked Price = ₹1500 and Discount = 20%
+                    </p>
+
+                    <p>
+                        Discount = 20% of ₹1500 = ₹300
+                    </p>
+
+                    <p>
+                        SP = ₹1500 − ₹300 = ₹1200
+                    </p>
+
+                    <span class="pl-answer">
+                        Answer: ₹1200
+                    </span>
+
+                </div>
+
+
+                <div class="pl-example">
+
+                    <h3>
+                        Placement-Level Example
+                    </h3>
+
+                    <p>
+                        An article is marked 25% above CP and sold at
+                        a 20% discount.
+                    </p>
+
+                    <p>
+                        Assume CP = 100 → MP = 125
+                    </p>
+
+                    <p>
+                        SP = 125 × 80/100 = 100
+                    </p>
+
+                    <span class="pl-answer">
+                        Answer: No Profit, No Loss
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 6. PLACEMENT QUESTIONS
+            ================================================== -->
+
+            <section class="pl-section" id="placement">
+
+                <div class="pl-section-heading">
+
+                    <div class="pl-section-number">
+                        6
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            🎯 Placement Questions
+                        </h2>
+
+                        <p>
+                            Question types commonly useful for placement preparation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ul class="pl-placement-list">
+
+                    <li>
+                        💰 Basic Cost Price and Selling Price questions
+                    </li>
+
+                    <li>
+                        📊 Profit Percentage and Loss Percentage
+                    </li>
+
+                    <li>
+                        🏷️ Marked Price and Discount problems
+                    </li>
+
+                    <li>
+                        🔄 Reverse calculation — finding CP from SP
+                    </li>
+
+                    <li>
+                        🧩 Successive discount problems
+                    </li>
+
+                    <li>
+                        ⚖️ Same CP / Same SP comparison questions
+                    </li>
+
+                    <li>
+                        🔥 Mixed Profit, Loss and Discount problems
+                    </li>
+
+                    <li>
+                        🚀 Difficult placement-level questions
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+            <!-- =================================================
+                 7. PRACTICE QUIZ
+            ================================================== -->
+
+            <div class="pl-quiz-heading" id="quiz">
+
+                <span class="pl-badge">
+                    🏆 Final Challenge
+                </span>
+
+                <h2>
+                    Practice Quiz
+                </h2>
+
+                <p>
+                    120-question bank • 10 random questions • 10-minute time limit
+                </p>
+
+            </div>
+
+
+            <section class="pl-quiz-card">
+
+
+                <!-- QUIZ START -->
+
+                <div class="pl-quiz-start" id="plQuizStart">
+
+                    <div class="pl-quiz-start-icon">
+                        🏆
+                    </div>
+
+                    <h2>
+                        Ready for the Profit & Loss Mock Test?
+                    </h2>
+
+                    <p>
+                        Every attempt selects 10 random questions
+                        from the 120-question bank.
+                        You have <strong>10 minutes</strong> to complete the test.
+                    </p>
+
+
+                    <div class="pl-quiz-rules">
+
+                        <div class="pl-rule">
+                            <strong>120+</strong>
+                            <span>Question Bank</span>
+                        </div>
+
+                        <div class="pl-rule">
+                            <strong>10</strong>
+                            <span>Questions / Test</span>
+                        </div>
+
+                        <div class="pl-rule">
+                            <strong>10:00</strong>
+                            <span>Time Limit</span>
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="pl-start-button"
+                        id="plStartButton"
+                        type="button">
+
+                        Start Mock Test →
+
+                    </button>
+
+                </div>
+
+
+                <!-- QUIZ TEST -->
+
+                <div
+                    class="pl-quiz-test"
+                    id="plQuizTest">
+
+
+                    <div class="pl-quiz-header">
+
+                        <span
+                            class="pl-question-number"
+                            id="plQuestionNumber">
+
+                            Question 1 of 10
+
+                        </span>
+
+
+                        <div class="pl-header-right">
+
+                            <span
+                                class="pl-timer"
+                                id="plTimer">
+
+                                10:00
+
+                            </span>
+
+                            <span
+                                class="pl-score"
+                                id="plScore">
+
+                                Score: 0
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pl-progress">
+
+                        <div
+                            class="pl-progress-fill"
+                            id="plProgressFill">
+                        </div>
+
+                    </div>
+
+
+                    <h2
+                        class="pl-question"
+                        id="plQuestionText">
+                    </h2>
+
+
+                    <div
+                        class="pl-options"
+                        id="plOptions">
+                    </div>
+
+
+                    <div
+                        class="pl-feedback"
+                        id="plFeedback">
+                    </div>
+
+
+                    <div class="pl-quiz-actions">
+
+                        <a
+                            href="aptitude.html"
+                            class="pl-back-button">
+
+                            ← Back to Aptitude
+
+                        </a>
+
+
+                        <button
+                            class="pl-next-button"
+                            id="plNextButton"
+                            type="button"
+                            disabled>
+
+                            Next →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT -->
+
+                <div
+                    class="pl-result"
+                    id="plResult">
+
+
+                    <div
+                        class="pl-result-icon"
+                        id="plResultIcon">
+
+                        🎉
+
+                    </div>
+
+
+                    <h2>
+                        Mock Test Completed!
+                    </h2>
+
+
+                    <p
+                        class="pl-result-message"
+                        id="plResultMessage">
+
+                        Great work! Here's your result.
+
+                    </p>
+
+
+                    <div
+                        class="pl-final-score"
+                        id="plFinalScore">
+
+                        0 / 10
+
+                    </div>
+
+
+                    <div class="pl-result-stats">
+
+                        <div class="pl-result-stat">
+
+                            <strong id="plCorrect">
+                                0
+                            </strong>
+
+                            <span>
+                                Correct
+                            </span>
+
+                        </div>
+
+
+                        <div class="pl-result-stat">
+
+                            <strong id="plWrong">
+                                0
+                            </strong>
+
+                            <span>
+                                Wrong / Unanswered
+                            </span>
+
+                        </div>
+
+
+                        <div class="pl-result-stat">
+
+                            <strong id="plAccuracy">
+                                0%
+                            </strong>
+
+                            <span>
+                                Accuracy
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pl-result-buttons">
+
+                        <button
+                            class="pl-next-button"
+                            id="plRestartButton"
+                            type="button">
+
+                            Try New Questions ↻
+
+                        </button>
+
+
+                        <a
+                            href="aptitude.html"
+                            class="pl-back-button">
+
+                            Back to Aptitude
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+</div>
+
+
+<!-- =========================================================
+     EXISTING SHARED JAVASCRIPT
+========================================================= -->
+
+<script src="script.js"></script>
+
+
+<script>
+
+/* =========================================================
+   PROFIT & LOSS QUESTION BANK
+   120+ QUESTIONS
+========================================================= */
+
+const profitLossBank = [
+
+    /* BASIC PROFIT */
+
+    {
+        q: "An article is bought for ₹500 and sold for ₹600. Find the profit.",
+        o: ["₹50", "₹100", "₹120", "₹150"],
+        a: "₹100"
+    },
+
+    {
+        q: "An article is bought for ₹800 and sold for ₹920. Find the profit.",
+        o: ["₹100", "₹120", "₹140", "₹160"],
+        a: "₹120"
+    },
+
+    {
+        q: "CP = ₹400 and SP = ₹460. Find the profit.",
+        o: ["₹40", "₹50", "₹60", "₹70"],
+        a: "₹60"
+    },
+
+    {
+        q: "CP = ₹750 and SP = ₹900. Find the profit.",
+        o: ["₹100", "₹125", "₹150", "₹175"],
+        a: "₹150"
+    },
+
+    {
+        q: "An item costs ₹250 and is sold for ₹300. Profit is:",
+        o: ["₹25", "₹40", "₹50", "₹60"],
+        a: "₹50"
+    },
+
+    {
+        q: "An item costs ₹1200 and is sold for ₹1500. Profit is:",
+        o: ["₹200", "₹250", "₹300", "₹350"],
+        a: "₹300"
+    },
+
+    {
+        q: "CP = ₹900 and SP = ₹1080. Profit is:",
+        o: ["₹160", "₹180", "₹200", "₹220"],
+        a: "₹180"
+    },
+
+    {
+        q: "CP = ₹1600 and SP = ₹2000. Profit is:",
+        o: ["₹300", "₹350", "₹400", "₹450"],
+        a: "₹400"
+    },
+
+    {
+        q: "CP = ₹700 and SP = ₹840. Profit is:",
+        o: ["₹120", "₹130", "₹140", "₹150"],
+        a: "₹140"
+    },
+
+    {
+        q: "CP = ₹2000 and SP = ₹2500. Profit is:",
+        o: ["₹400", "₹450", "₹500", "₹550"],
+        a: "₹500"
+    },
+
+
+    /* BASIC LOSS */
+
+    {
+        q: "An article is bought for ₹800 and sold for ₹720. Find the loss.",
+        o: ["₹60", "₹70", "₹80", "₹90"],
+        a: "₹80"
+    },
+
+    {
+        q: "CP = ₹1000 and SP = ₹850. Find the loss.",
+        o: ["₹100", "₹125", "₹150", "₹175"],
+        a: "₹150"
+    },
+
+    {
+        q: "CP = ₹600 and SP = ₹540. Find the loss.",
+        o: ["₹40", "₹50", "₹60", "₹70"],
+        a: "₹60"
+    },
+
+    {
+        q: "CP = ₹1200 and SP = ₹1020. Find the loss.",
+        o: ["₹150", "₹160", "₹180", "₹200"],
+        a: "₹180"
+    },
+
+    {
+        q: "An item costs ₹500 and is sold for ₹450. Loss is:",
+        o: ["₹40", "₹50", "₹60", "₹70"],
+        a: "₹50"
+    },
+
+    {
+        q: "CP = ₹1500 and SP = ₹1200. Loss is:",
+        o: ["₹200", "₹250", "₹300", "₹350"],
+        a: "₹300"
+    },
+
+    {
+        q: "CP = ₹2000 and SP = ₹1700. Loss is:",
+        o: ["₹200", "₹250", "₹300", "₹350"],
+        a: "₹300"
+    },
+
+    {
+        q: "CP = ₹900 and SP = ₹720. Loss is:",
+        o: ["₹160", "₹180", "₹200", "₹220"],
+        a: "₹180"
+    },
+
+
+    /* PROFIT PERCENTAGE */
+
+    {
+        q: "An article costs ₹500 and is sold for ₹600. Find profit %.",
+        o: ["10%", "15%", "20%", "25%"],
+        a: "20%"
+    },
+
+    {
+        q: "CP = ₹400 and SP = ₹480. Find profit %.",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "CP = ₹800 and SP = ₹1000. Find profit %.",
+        o: ["20%", "25%", "30%", "35%"],
+        a: "25%"
+    },
+
+    {
+        q: "CP = ₹600 and SP = ₹720. Find profit %.",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "CP = ₹1200 and SP = ₹1500. Find profit %.",
+        o: ["20%", "25%", "30%", "35%"],
+        a: "25%"
+    },
+
+    {
+        q: "CP = ₹1000 and SP = ₹1250. Find profit %.",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "25%"
+    },
+
+    {
+        q: "CP = ₹2000 and SP = ₹2400. Find profit %.",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "CP = ₹1600 and SP = ₹2000. Find profit %.",
+        o: ["20%", "25%", "30%", "35%"],
+        a: "25%"
+    },
+
+    {
+        q: "A book bought for ₹250 is sold for ₹300. Profit % is:",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "A pen bought for ₹40 is sold for ₹50. Profit % is:",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "25%"
+    },
+
+
+    /* LOSS PERCENTAGE */
+
+    {
+        q: "CP = ₹800 and SP = ₹720. Find loss %.",
+        o: ["5%", "8%", "10%", "12%"],
+        a: "10%"
+    },
+
+    {
+        q: "CP = ₹1000 and SP = ₹850. Find loss %.",
+        o: ["10%", "12%", "15%", "20%"],
+        a: "15%"
+    },
+
+    {
+        q: "CP = ₹600 and SP = ₹540. Find loss %.",
+        o: ["8%", "10%", "12%", "15%"],
+        a: "10%"
+    },
+
+    {
+        q: "CP = ₹1200 and SP = ₹1020. Find loss %.",
+        o: ["10%", "12%", "15%", "18%"],
+        a: "15%"
+    },
+
+    {
+        q: "CP = ₹500 and SP = ₹450. Find loss %.",
+        o: ["5%", "10%", "15%", "20%"],
+        a: "10%"
+    },
+
+    {
+        q: "CP = ₹2000 and SP = ₹1600. Find loss %.",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "CP = ₹1500 and SP = ₹1200. Find loss %.",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "CP = ₹900 and SP = ₹720. Find loss %.",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+
+    /* FIND SP FROM PROFIT */
+
+    {
+        q: "CP is ₹500 and profit is 20%. Find SP.",
+        o: ["₹550", "₹600", "₹620", "₹650"],
+        a: "₹600"
+    },
+
+    {
+        q: "CP is ₹800 and profit is 25%. Find SP.",
+        o: ["₹900", "₹950", "₹1000", "₹1050"],
+        a: "₹1000"
+    },
+
+    {
+        q: "CP is ₹1200 and profit is 15%. Find SP.",
+        o: ["₹1320", "₹1380", "₹1400", "₹1450"],
+        a: "₹1380"
+    },
+
+    {
+        q: "CP is ₹2000 and profit is 30%. Find SP.",
+        o: ["₹2400", "₹2500", "₹2600", "₹2700"],
+        a: "₹2600"
+    },
+
+    {
+        q: "CP is ₹600 and profit is 25%. Find SP.",
+        o: ["₹700", "₹750", "₹800", "₹850"],
+        a: "₹750"
+    },
+
+    {
+        q: "CP is ₹400 and profit is 10%. Find SP.",
+        o: ["₹420", "₹440", "₹460", "₹480"],
+        a: "₹440"
+    },
+
+
+    /* FIND SP FROM LOSS */
+
+    {
+        q: "CP is ₹1000 and loss is 10%. Find SP.",
+        o: ["₹850", "₹900", "₹950", "₹980"],
+        a: "₹900"
+    },
+
+    {
+        q: "CP is ₹800 and loss is 20%. Find SP.",
+        o: ["₹600", "₹640", "₹680", "₹700"],
+        a: "₹640"
+    },
+
+    {
+        q: "CP is ₹1200 and loss is 15%. Find SP.",
+        o: ["₹980", "₹1000", "₹1020", "₹1050"],
+        a: "₹1020"
+    },
+
+    {
+        q: "CP is ₹2000 and loss is 25%. Find SP.",
+        o: ["₹1400", "₹1500", "₹1600", "₹1700"],
+        a: "₹1500"
+    },
+
+    {
+        q: "CP is ₹600 and loss is 10%. Find SP.",
+        o: ["₹520", "₹540", "₹560", "₹580"],
+        a: "₹540"
+    },
+
+
+    /* FIND CP */
+
+    {
+        q: "An article is sold for ₹600 at 20% profit. Find CP.",
+        o: ["₹450", "₹500", "₹550", "₹580"],
+        a: "₹500"
+    },
+
+    {
+        q: "An article is sold for ₹750 at 25% profit. Find CP.",
+        o: ["₹550", "₹600", "₹650", "₹700"],
+        a: "₹600"
+    },
+
+    {
+        q: "An article is sold for ₹900 at 20% profit. Find CP.",
+        o: ["₹700", "₹750", "₹800", "₹850"],
+        a: "₹750"
+    },
+
+    {
+        q: "An article is sold for ₹1000 at 25% profit. Find CP.",
+        o: ["₹750", "₹800", "₹850", "₹900"],
+        a: "₹800"
+    },
+
+    {
+        q: "An article is sold for ₹800 at 20% loss. Find CP.",
+        o: ["₹900", "₹950", "₹1000", "₹1050"],
+        a: "₹1000"
+    },
+
+    {
+        q: "An article is sold for ₹680 at 15% loss. Find CP.",
+        o: ["₹750", "₹800", "₹850", "₹900"],
+        a: "₹800"
+    },
+
+    {
+        q: "An article is sold for ₹900 at 10% loss. Find CP.",
+        o: ["₹950", "₹1000", "₹1050", "₹1100"],
+        a: "₹1000"
+    },
+
+    {
+        q: "An article is sold for ₹1200 at 20% loss. Find CP.",
+        o: ["₹1400", "₹1450", "₹1500", "₹1600"],
+        a: "₹1500"
+    },
+
+
+    /* DISCOUNT */
+
+    {
+        q: "Marked Price is ₹1000 and discount is 10%. Find SP.",
+        o: ["₹850", "₹900", "₹950", "₹980"],
+        a: "₹900"
+    },
+
+    {
+        q: "Marked Price is ₹1200 and discount is 20%. Find SP.",
+        o: ["₹900", "₹960", "₹1000", "₹1040"],
+        a: "₹960"
+    },
+
+    {
+        q: "Marked Price is ₹1500 and discount is 20%. Find SP.",
+        o: ["₹1100", "₹1150", "₹1200", "₹1250"],
+        a: "₹1200"
+    },
+
+    {
+        q: "Marked Price is ₹2000 and discount is 15%. Find SP.",
+        o: ["₹1600", "₹1650", "₹1700", "₹1750"],
+        a: "₹1700"
+    },
+
+    {
+        q: "Marked Price is ₹2500 and discount is 20%. Find SP.",
+        o: ["₹1800", "₹1900", "₹2000", "₹2100"],
+        a: "₹2000"
+    },
+
+    {
+        q: "Marked Price is ₹800 and discount is 25%. Find SP.",
+        o: ["₹550", "₹600", "₹650", "₹700"],
+        a: "₹600"
+    },
+
+    {
+        q: "Marked Price is ₹1600 and discount is 10%. Find SP.",
+        o: ["₹1400", "₹1440", "₹1480", "₹1500"],
+        a: "₹1440"
+    },
+
+    {
+        q: "Marked Price is ₹1800 and discount is 15%. Find SP.",
+        o: ["₹1450", "₹1500", "₹1530", "₹1560"],
+        a: "₹1530"
+    },
+
+
+    /* DISCOUNT PERCENTAGE */
+
+    {
+        q: "MP = ₹1000 and SP = ₹900. Find discount %.",
+        o: ["5%", "10%", "15%", "20%"],
+        a: "10%"
+    },
+
+    {
+        q: "MP = ₹1200 and SP = ₹960. Find discount %.",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "MP = ₹1500 and SP = ₹1200. Find discount %.",
+        o: ["10%", "15%", "20%", "25%"],
+        a: "20%"
+    },
+
+    {
+        q: "MP = ₹2000 and SP = ₹1700. Find discount %.",
+        o: ["10%", "12%", "15%", "20%"],
+        a: "15%"
+    },
+
+
+    /* SUCCESSIVE DISCOUNTS */
+
+    {
+        q: "Two successive discounts of 10% and 20% are equivalent to:",
+        o: ["25%", "28%", "30%", "32%"],
+        a: "28%"
+    },
+
+    {
+        q: "Two successive discounts of 20% and 20% are equivalent to:",
+        o: ["36%", "38%", "40%", "44%"],
+        a: "36%"
+    },
+
+    {
+        q: "Successive discounts of 10% and 30% are equivalent to:",
+        o: ["35%", "37%", "40%", "43%"],
+        a: "37%"
+    },
+
+    {
+        q: "An article marked ₹1000 gets discounts of 10% and 20%. Final SP is:",
+        o: ["₹700", "₹720", "₹750", "₹800"],
+        a: "₹720"
+    },
+
+    {
+        q: "An article marked ₹2000 gets discounts of 10% and 10%. Final SP is:",
+        o: ["₹1600", "₹1620", "₹1640", "₹1680"],
+        a: "₹1620"
+    },
+
+
+    /* MIXED QUESTIONS */
+
+    {
+        q: "An article is marked 25% above CP and sold at 20% discount. Result is:",
+        o: ["5% profit", "No profit/no loss", "5% loss", "10% profit"],
+        a: "No profit/no loss"
+    },
+
+    {
+        q: "An article is marked 50% above CP and sold at 20% discount. Profit is:",
+        o: ["10%", "15%", "20%", "25%"],
+        a: "20%"
+    },
+
+    {
+        q: "An article is marked 60% above CP and sold at 25% discount. Profit is:",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "An article is marked 25% above CP and sold at 10% discount. Profit is:",
+        o: ["10%", "12.5%", "15%", "17.5%"],
+        a: "12.5%"
+    },
+
+    {
+        q: "An article is marked 20% above CP and sold at 5% discount. Profit is:",
+        o: ["12%", "14%", "15%", "16%"],
+        a: "14%"
+    },
+
+    {
+        q: "If CP = ₹800 and profit is 25%, SP is:",
+        o: ["₹900", "₹950", "₹1000", "₹1050"],
+        a: "₹1000"
+    },
+
+    {
+        q: "If CP = ₹800 and loss is 25%, SP is:",
+        o: ["₹500", "₹550", "₹600", "₹650"],
+        a: "₹600"
+    },
+
+    {
+        q: "If profit is 20%, the ratio SP : CP is:",
+        o: ["5 : 4", "4 : 5", "6 : 5", "5 : 6"],
+        a: "6 : 5"
+    },
+
+    {
+        q: "If loss is 20%, the ratio SP : CP is:",
+        o: ["5 : 4", "4 : 5", "3 : 5", "5 : 3"],
+        a: "4 : 5"
+    },
+
+    {
+        q: "If profit is 25%, the ratio SP : CP is:",
+        o: ["4 : 5", "5 : 4", "6 : 5", "5 : 6"],
+        a: "5 : 4"
+    },
+
+    {
+        q: "If loss is 25%, the ratio SP : CP is:",
+        o: ["4 : 5", "5 : 4", "3 : 4", "4 : 3"],
+        a: "3 : 4"
+    },
+
+    {
+        q: "A trader sells 5 articles for the price he paid for 4 articles. Profit % is:",
+        o: ["20%", "25%", "30%", "40%"],
+        a: "25%"
+    },
+
+    {
+        q: "A trader sells 4 articles for the price he paid for 5 articles. Loss % is:",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "CP of 12 articles equals SP of 10 articles. Profit % is:",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "CP of 10 articles equals SP of 12 articles. Loss % is:",
+        o: ["15%", "16.67%", "20%", "25%"],
+        a: "16.67%"
+    },
+
+    {
+        q: "Two articles are sold at the same CP. One gives 20% profit and the other 20% loss. Overall result is:",
+        o: ["20% profit", "20% loss", "No profit/no loss", "4% loss"],
+        a: "No profit/no loss"
+    },
+
+    {
+        q: "Two articles are sold at the same SP. One gives 20% profit and the other 20% loss. Overall result is:",
+        o: ["4% profit", "4% loss", "No profit/no loss", "2% loss"],
+        a: "4% loss"
+    },
+
+    {
+        q: "Two articles are sold at the same SP. One gives 25% profit and the other 25% loss. Overall result is:",
+        o: ["6.25% profit", "6.25% loss", "5% loss", "No loss"],
+        a: "6.25% loss"
+    },
+
+    {
+        q: "An item is sold at 20% profit. If CP is ₹1500, SP is:",
+        o: ["₹1700", "₹1750", "₹1800", "₹1850"],
+        a: "₹1800"
+    },
+
+    {
+        q: "An item is sold at 15% loss. If CP is ₹2000, SP is:",
+        o: ["₹1650", "₹1700", "₹1750", "₹1800"],
+        a: "₹1700"
+    },
+
+    {
+        q: "A seller gains 20% by selling an article for ₹1440. CP is:",
+        o: ["₹1100", "₹1200", "₹1250", "₹1300"],
+        a: "₹1200"
+    },
+
+    {
+        q: "A seller loses 20% by selling an article for ₹1440. CP is:",
+        o: ["₹1600", "₹1700", "₹1800", "₹1900"],
+        a: "₹1800"
+    },
+
+    {
+        q: "An item costs ₹1250 and is sold for ₹1500. Profit % is:",
+        o: ["15%", "18%", "20%", "25%"],
+        a: "20%"
+    },
+
+    {
+        q: "An item costs ₹1250 and is sold for ₹1000. Loss % is:",
+        o: ["15%", "18%", "20%", "25%"],
+        a: "20%"
+    },
+
+    {
+        q: "A product is sold at 40% profit for ₹980. CP is:",
+        o: ["₹650", "₹700", "₹750", "₹800"],
+        a: "₹700"
+    },
+
+    {
+        q: "A product is sold at 30% loss for ₹840. CP is:",
+        o: ["₹1100", "₹1150", "₹1200", "₹1250"],
+        a: "₹1200"
+    },
+
+    {
+        q: "An item costs ₹900 and is marked 40% above CP. After a 10% discount, profit % is:",
+        o: ["20%", "24%", "26%", "30%"],
+        a: "26%"
+    },
+
+    {
+        q: "An item costs ₹800 and is marked 25% above CP. After a 10% discount, SP is:",
+        o: ["₹850", "₹880", "₹900", "₹920"],
+        a: "₹900"
+    },
+
+    {
+        q: "A shopkeeper marks an article 50% above CP and gives 20% discount. Profit % is:",
+        o: ["15%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "A shopkeeper marks an article 40% above CP and gives 10% discount. Profit % is:",
+        o: ["20%", "24%", "26%", "30%"],
+        a: "26%"
+    },
+
+    {
+        q: "A shopkeeper wants 20% profit after giving 20% discount. If CP is ₹800, MP should be:",
+        o: ["₹1000", "₹1100", "₹1200", "₹1250"],
+        a: "₹1200"
+    },
+
+    {
+        q: "A trader wants 25% profit after giving 10% discount. If CP is ₹500, MP should be:",
+        o: ["₹625", "₹675", "₹694.44", "₹700"],
+        a: "₹694.44"
+    },
+
+    {
+        q: "A seller gives 1 article free with every 9 articles bought. Effective discount is:",
+        o: ["9%", "10%", "11.11%", "12.5%"],
+        a: "10%"
+    },
+
+    {
+        q: "A seller gives 2 articles free with every 8 articles sold at the same price. Effective discount is:",
+        o: ["10%", "20%", "25%", "30%"],
+        a: "20%"
+    },
+
+    {
+        q: "If profit is 10% on CP ₹1500, profit amount is:",
+        o: ["₹100", "₹120", "₹150", "₹180"],
+        a: "₹150"
+    },
+
+    {
+        q: "If loss is 12% on CP ₹2500, loss amount is:",
+        o: ["₹200", "₹250", "₹300", "₹350"],
+        a: "₹300"
+    },
+
+    {
+        q: "An article is sold at 15% profit for ₹920. CP is:",
+        o: ["₹750", "₹800", "₹850", "₹900"],
+        a: "₹800"
+    },
+
+    {
+        q: "An article is sold at 15% loss for ₹850. CP is:",
+        o: ["₹900", "₹950", "₹1000", "₹1050"],
+        a: "₹1000"
+    },
+
+    {
+        q: "An article marked ₹1000 is sold at 15% discount. Discount amount is:",
+        o: ["₹100", "₹120", "₹150", "₹180"],
+        a: "₹150"
+    },
+
+    {
+        q: "An article marked ₹2000 is sold at 25% discount. Discount amount is:",
+        o: ["₹400", "₹450", "₹500", "₹550"],
+        a: "₹500"
+    },
+
+    {
+        q: "If SP = CP, the result is:",
+        o: ["Profit", "Loss", "No profit/no loss", "Discount"],
+        a: "No profit/no loss"
+    },
+
+    {
+        q: "When SP is greater than CP, the seller makes:",
+        o: ["Loss", "Profit", "Discount", "No change"],
+        a: "Profit"
+    },
+
+    {
+        q: "When SP is less than CP, the seller makes:",
+        o: ["Profit", "Gain", "Loss", "Discount"],
+        a: "Loss"
+    },
+
+    {
+        q: "Profit percentage is calculated using which value as the base?",
+        o: ["SP", "CP", "MP", "Discount"],
+        a: "CP"
+    },
+
+    {
+        q: "Discount percentage is calculated using which value as the base?",
+        o: ["CP", "SP", "Marked Price", "Profit"],
+        a: "Marked Price"
+    }
+
+];
+
+
+/* =========================================================
+   QUIZ VARIABLES
+========================================================= */
+
+const PL_TOTAL_QUESTIONS = 10;
+
+const PL_TIME_LIMIT = 600;
+
+let plTestQuestions = [];
+
+let plCurrentQuestion = 0;
+
+let plScore = 0;
+
+let plSelectedOption = null;
+
+let plAnswered = false;
+
+let plRemainingSeconds = PL_TIME_LIMIT;
+
+let plTimerInterval = null;
+
+
+/* =========================================================
+   SHUFFLE
+========================================================= */
+
+function plShuffle(array) {
+
+    const shuffled = [...array];
+
+    for (
+        let i = shuffled.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(Math.random() * (i + 1));
+
+        [
+            shuffled[i],
+            shuffled[j]
+        ] = [
+            shuffled[j],
+            shuffled[i]
+        ];
+
+    }
+
+    return shuffled;
+}
+
+
+/* =========================================================
+   FORMAT TIMER
+========================================================= */
+
+function plFormatTime(seconds) {
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+    const remaining =
+        seconds % 60;
+
+    return (
+        String(minutes).padStart(2, "0")
+        +
+        ":"
+        +
+        String(remaining).padStart(2, "0")
+    );
+
+}
+
+
+/* =========================================================
+   START QUIZ
+========================================================= */
+
+function startProfitLossQuiz() {
+
+    clearInterval(plTimerInterval);
+
+    plTestQuestions =
+        plShuffle(profitLossBank)
+            .slice(0, PL_TOTAL_QUESTIONS);
+
+    plCurrentQuestion = 0;
+
+    plScore = 0;
+
+    plSelectedOption = null;
+
+    plAnswered = false;
+
+    plRemainingSeconds =
+        PL_TIME_LIMIT;
+
+
+    document.getElementById(
+        "plQuizStart"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "plResult"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "plQuizTest"
+    ).style.display = "block";
+
+
+    loadProfitLossQuestion();
+
+    updateProfitLossTimer();
+
+
+    plTimerInterval =
+        setInterval(() => {
+
+            plRemainingSeconds--;
+
+            updateProfitLossTimer();
+
+
+            if (
+                plRemainingSeconds <= 0
+            ) {
+
+                clearInterval(
+                    plTimerInterval
+                );
+
+                finishProfitLossQuiz(true);
+
+            }
+
+        }, 1000);
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function updateProfitLossTimer() {
+
+    const timer =
+        document.getElementById(
+            "plTimer"
+        );
+
+
+    timer.textContent =
+        plFormatTime(
+            Math.max(
+                plRemainingSeconds,
+                0
+            )
+        );
+
+
+    timer.classList.toggle(
+        "warning",
+        plRemainingSeconds <= 120
+    );
+
+}
+
+
+/* =========================================================
+   LOAD QUESTION
+========================================================= */
+
+function loadProfitLossQuestion() {
+
+    const question =
+        plTestQuestions[
+            plCurrentQuestion
+        ];
+
+
+    plSelectedOption = null;
+
+    plAnswered = false;
+
+
+    document.getElementById(
+        "plQuestionNumber"
+    ).textContent =
+        `Question ${plCurrentQuestion + 1} of ${PL_TOTAL_QUESTIONS}`;
+
+
+    document.getElementById(
+        "plScore"
+    ).textContent =
+        `Score: ${plScore}`;
+
+
+    document.getElementById(
+        "plProgressFill"
+    ).style.width =
+        `${((plCurrentQuestion + 1) / PL_TOTAL_QUESTIONS) * 100}%`;
+
+
+    document.getElementById(
+        "plQuestionText"
+    ).textContent =
+        question.q;
+
+
+    document.getElementById(
+        "plFeedback"
+    ).textContent =
+        "";
+
+
+    document.getElementById(
+        "plFeedback"
+    ).className =
+        "pl-feedback";
+
+
+    const optionsContainer =
+        document.getElementById(
+            "plOptions"
+        );
+
+
+    optionsContainer.innerHTML = "";
+
+
+    const shuffledOptions =
+        plShuffle(question.o);
+
+
+    shuffledOptions.forEach(
+        optionText => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.type = "button";
+
+            button.className =
+                "pl-option";
+
+            button.textContent =
+                optionText;
+
+
+            button.dataset.correct =
+                optionText === question.a
+                    ? "true"
+                    : "false";
+
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    if (plAnswered) {
+                        return;
+                    }
+
+
+                    document
+                        .querySelectorAll(
+                            ".pl-option"
+                        )
+                        .forEach(
+                            option => {
+
+                                option.classList.remove(
+                                    "selected"
+                                );
+
+                            }
+                        );
+
+
+                    button.classList.add(
+                        "selected"
+                    );
+
+
+                    plSelectedOption =
+                        button;
+
+
+                    document.getElementById(
+                        "plNextButton"
+                    ).disabled = false;
+
+                }
+            );
+
+
+            optionsContainer.appendChild(
+                button
+            );
+
+        }
+    );
+
+
+    const nextButton =
+        document.getElementById(
+            "plNextButton"
+        );
+
+
+    nextButton.disabled = true;
+
+
+    nextButton.textContent =
+        plCurrentQuestion ===
+        PL_TOTAL_QUESTIONS - 1
+            ? "Submit Test →"
+            : "Next →";
+
+}
+
+
+/* =========================================================
+   SUBMIT ANSWER
+========================================================= */
+
+function submitProfitLossAnswer() {
+
+    if (
+        !plSelectedOption ||
+        plAnswered
+    ) {
+        return;
+    }
+
+
+    plAnswered = true;
+
+
+    const isCorrect =
+        plSelectedOption.dataset.correct ===
+        "true";
+
+
+    document
+        .querySelectorAll(
+            ".pl-option"
+        )
+        .forEach(
+            option => {
+
+                option.disabled = true;
+
+
+                if (
+                    option.dataset.correct ===
+                    "true"
+                ) {
+
+                    option.classList.add(
+                        "correct"
+                    );
+
+                }
+
+            }
+        );
+
+
+    const feedback =
+        document.getElementById(
+            "plFeedback"
+        );
+
+
+    if (isCorrect) {
+
+        plScore++;
+
+        plSelectedOption.classList.add(
+            "correct"
+        );
+
+        feedback.textContent =
+            "✓ Correct!";
+
+        feedback.className =
+            "pl-feedback good";
+
+    } else {
+
+        plSelectedOption.classList.add(
+            "wrong"
+        );
+
+        feedback.textContent =
+            "✗ Incorrect — the correct answer is highlighted.";
+
+        feedback.className =
+            "pl-feedback bad";
+
+    }
+
+
+    document.getElementById(
+        "plScore"
+    ).textContent =
+        `Score: ${plScore}`;
+
+
+    document.getElementById(
+        "plNextButton"
+    ).disabled = false;
+
+}
+
+
+/* =========================================================
+   FINISH QUIZ
+========================================================= */
+
+function finishProfitLossQuiz(timeUp = false) {
+
+    clearInterval(
+        plTimerInterval
+    );
+
+
+    document.getElementById(
+        "plQuizTest"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "plResult"
+    ).style.display = "block";
+
+
+    const wrong =
+        PL_TOTAL_QUESTIONS -
+        plScore;
+
+
+    const accuracy =
+        Math.round(
+            (plScore /
+                PL_TOTAL_QUESTIONS) *
+            100
+        );
+
+
+    document.getElementById(
+        "plFinalScore"
+    ).textContent =
+        `${plScore} / ${PL_TOTAL_QUESTIONS}`;
+
+
+    document.getElementById(
+        "plCorrect"
+    ).textContent =
+        plScore;
+
+
+    document.getElementById(
+        "plWrong"
+    ).textContent =
+        wrong;
+
+
+    document.getElementById(
+        "plAccuracy"
+    ).textContent =
+        `${accuracy}%`;
+
+
+    const icon =
+        document.getElementById(
+            "plResultIcon"
+        );
+
+
+    const message =
+        document.getElementById(
+            "plResultMessage"
+        );
+
+
+    if (timeUp) {
+
+        icon.textContent = "⏰";
+
+        message.textContent =
+            "Time is up! Unanswered questions are counted as wrong.";
+
+    } else if (accuracy >= 80) {
+
+        icon.textContent = "🏆";
+
+        message.textContent =
+            "Excellent! Your Profit & Loss preparation is strong.";
+
+    } else if (accuracy >= 60) {
+
+        icon.textContent = "🔥";
+
+        message.textContent =
+            "Good attempt! Practice more to improve your speed.";
+
+    } else {
+
+        icon.textContent = "💪";
+
+        message.textContent =
+            "Good start! Review the concepts and try another mock test.";
+
+    }
+
+}
+
+
+/* =========================================================
+   NEXT BUTTON
+========================================================= */
+
+document
+    .getElementById(
+        "plNextButton"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            if (!plAnswered) {
+
+                submitProfitLossAnswer();
+
+                return;
+
+            }
+
+
+            if (
+                plCurrentQuestion <
+                PL_TOTAL_QUESTIONS - 1
+            ) {
+
+                plCurrentQuestion++;
+
+                loadProfitLossQuestion();
+
+            } else {
+
+                finishProfitLossQuiz(false);
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   START / RESTART
+========================================================= */
+
+document
+    .getElementById(
+        "plStartButton"
+    )
+    .addEventListener(
+        "click",
+        startProfitLossQuiz
+    );
+
+
+document
+    .getElementById(
+        "plRestartButton"
+    )
+    .addEventListener(
+        "click",
+        startProfitLossQuiz
+    );
+
+</script>
+
+</body>
+</html>

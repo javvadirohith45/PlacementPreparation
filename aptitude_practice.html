@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlacePrep | Aptitude Practice</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f7fb;
+            color: #172033;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+            background: #ffffff;
+            border-bottom: 1px solid #e9eaf0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            width: min(1180px, 92%);
+            margin: auto;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #172033;
+        }
+
+        .logo span:last-child {
+            color: #6366f1;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #6366f1;
+            color: white;
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-links a {
+            color: #667085;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .login-btn,
+        .signup-btn {
+            padding: 10px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .login-btn {
+            color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        .signup-btn {
+            color: white;
+            background: #6366f1;
+        }
+
+        /* ================= PAGE ================= */
+
+        .page {
+            width: min(1180px, 92%);
+            margin: auto;
+            padding: 55px 0 80px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 9px 17px;
+            border-radius: 30px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .hero h1 {
+            margin-top: 20px;
+            font-size: clamp(38px, 6vw, 60px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #6366f1;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 18px auto 0;
+            color: #737d8f;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            max-width: 850px;
+            margin: 30px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid #e7e8ef;
+            border-radius: 17px;
+            padding: 19px;
+            transition: .3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(30, 41, 59, .08);
+        }
+
+        .stat strong {
+            display: block;
+            color: #4f46e5;
+            font-size: 26px;
+        }
+
+        .stat span {
+            color: #737d8f;
+            font-size: 12px;
+        }
+
+        /* ================= TOPIC SECTION ================= */
+
+        .section-title {
+            margin-bottom: 24px;
+        }
+
+        .section-title h2 {
+            font-size: 29px;
+            margin-bottom: 7px;
+        }
+
+        .section-title p {
+            color: #737d8f;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .topic-card {
+            position: relative;
+            overflow: hidden;
+            padding: 25px;
+            min-height: 245px;
+            border: 1px solid #e6e7ee;
+            border-radius: 22px;
+            background: white;
+            transition: .35s ease;
+        }
+
+        .topic-card::before {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: -65px;
+            top: -65px;
+            border-radius: 50%;
+            background: #eef2ff;
+            transition: .4s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-9px);
+            border-color: #b9beff;
+            box-shadow: 0 25px 50px rgba(79, 70, 229, .12);
+        }
+
+        .topic-card:hover::before {
+            transform: scale(1.7);
+        }
+
+        .topic-icon {
+            position: relative;
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: #eef2ff;
+            font-size: 26px;
+            margin-bottom: 18px;
+            transition: .3s;
+        }
+
+        .topic-card:hover .topic-icon {
+            transform: rotate(-7deg) scale(1.08);
+        }
+
+        .topic-card h3 {
+            position: relative;
+            margin-bottom: 9px;
+            font-size: 19px;
+        }
+
+        .topic-card p {
+            position: relative;
+            min-height: 45px;
+            color: #737d8f;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 19px;
+        }
+
+        .practice-btn {
+            position: relative;
+            display: inline-flex;
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: #eef2ff;
+            color: #4f46e5;
+            border: 0;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .practice-btn:hover {
+            background: #6366f1;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* ================= TEST SCREEN ================= */
+
+        #testScreen {
+            display: none;
+        }
+
+        .test-header {
+            background: white;
+            border: 1px solid #e6e7ee;
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .test-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .test-title h2 {
+            font-size: 25px;
+        }
+
+        .test-title p {
+            color: #737d8f;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        .timer {
+            padding: 12px 18px;
+            border-radius: 13px;
+            background: #fff1f2;
+            color: #e11d48;
+            font-size: 18px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 9px;
+            background: #eceef5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: #6366f1;
+            transition: width .3s;
+        }
+
+        .question-card {
+            background: white;
+            border: 1px solid #e6e7ee;
+            border-radius: 22px;
+            padding: 30px;
+        }
+
+        .question-number {
+            color: #6366f1;
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 21px;
+            line-height: 1.55;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .options {
+            display: grid;
+            gap: 13px;
+        }
+
+        .option {
+            width: 100%;
+            text-align: left;
+            border: 2px solid #e6e7ee;
+            background: white;
+            padding: 16px;
+            border-radius: 13px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            color: #344054;
+            transition: .25s;
+        }
+
+        .option:hover {
+            border-color: #9da3ff;
+            background: #f8f8ff;
+            transform: translateX(4px);
+        }
+
+        .option.selected {
+            border-color: #6366f1;
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        .test-actions {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .action-btn {
+            border: 0;
+            cursor: pointer;
+            padding: 13px 21px;
+            border-radius: 12px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .back-btn {
+            background: #f1f2f6;
+            color: #475467;
+        }
+
+        .next-btn,
+        .submit-btn {
+            background: #6366f1;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ================= RESULT ================= */
+
+        #resultScreen {
+            display: none;
+        }
+
+        .result-card {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 45px;
+            text-align: center;
+            border-radius: 28px;
+            background: white;
+            border: 1px solid #e5e7ef;
+            box-shadow: 0 25px 60px rgba(30, 41, 59, .08);
+        }
+
+        .result-icon {
+            width: 80px;
+            height: 80px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 25px;
+            background: #eef2ff;
+            font-size: 40px;
+        }
+
+        .result-card h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .result-card > p {
+            color: #737d8f;
+            margin-bottom: 30px;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+            margin-bottom: 30px;
+        }
+
+        .result-stat {
+            padding: 20px 10px;
+            border-radius: 15px;
+            background: #f7f8fc;
+        }
+
+        .result-stat strong {
+            display: block;
+            color: #4f46e5;
+            font-size: 25px;
+        }
+
+        .result-stat span {
+            color: #737d8f;
+            font-size: 12px;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .topic-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .page {
+                padding-top: 35px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .test-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .question-card {
+                padding: 22px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">P</span>
+
+                <span>
+                    PlacePrep
+                </span>
+
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="aptitude.html">
+                    Aptitude
+                </a>
+
+                <a href="#">
+                    Coding
+                </a>
+
+                <a href="#">
+                    Interview
+                </a>
+
+            </nav>
+
+            <div class="nav-buttons">
+
+                <a href="login.html" class="login-btn">
+                    Login
+                </a>
+
+                <a href="register.html" class="signup-btn">
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="page">
+
+        <!-- ================= TOPIC SCREEN ================= -->
+
+        <section id="topicScreen">
+
+            <div class="hero">
+
+                <span class="badge">
+                    🧮 Aptitude Practice System
+                </span>
+
+                <h1>
+                    Practice.
+                    <span>Improve.</span>
+                    Get Placed.
+                </h1>
+
+                <p>
+                    Select a topic and test your aptitude skills
+                    with random placement-oriented questions,
+                    a time limit and instant results.
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <strong>10+</strong>
+                        <span>Aptitude Topics</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>100+</strong>
+                        <span>Question Bank</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>10 Min</strong>
+                        <span>Test Time</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+
+                <h2>
+                    📚 Choose Your Topic
+                </h2>
+
+                <p>
+                    Select a topic to start a 10-question practice test.
+                </p>
+
+            </div>
+
+
+            <div class="topic-grid">
+
+
+                <!-- PERCENTAGE -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Percentage
+                    </h3>
+
+                    <p>
+                        Practice percentage calculations,
+                        increase, decrease and placement questions.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Percentage')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- PROFIT LOSS -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        💰
+                    </div>
+
+                    <h3>
+                        Profit & Loss
+                    </h3>
+
+                    <p>
+                        Practice CP, SP, profit, loss,
+                        discount and marked price questions.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Profit & Loss')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- TIME WORK -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        ⏱️
+                    </div>
+
+                    <h3>
+                        Time & Work
+                    </h3>
+
+                    <p>
+                        Solve work efficiency and combined
+                        work placement questions.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Time & Work')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- SPEED -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        🚗
+                    </div>
+
+                    <h3>
+                        Time, Speed & Distance
+                    </h3>
+
+                    <p>
+                        Practice speed, distance, trains,
+                        boats and relative motion.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Time, Speed & Distance')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- AVERAGE -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        📈
+                    </div>
+
+                    <h3>
+                        Average
+                    </h3>
+
+                    <p>
+                        Practice average calculations and
+                        placement-level problems.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Average')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- RATIO -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        ⚖️
+                    </div>
+
+                    <h3>
+                        Ratio & Proportion
+                    </h3>
+
+                    <p>
+                        Solve ratios, proportions and
+                        shortcut-based questions.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Ratio & Proportion')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- INTEREST -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        💵
+                    </div>
+
+                    <h3>
+                        Simple & Compound Interest
+                    </h3>
+
+                    <p>
+                        Practice interest formulas and
+                        common placement questions.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Simple & Compound Interest')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- PROBABILITY -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        🎲
+                    </div>
+
+                    <h3>
+                        Probability
+                    </h3>
+
+                    <p>
+                        Test your probability concepts
+                        with placement-oriented questions.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Probability')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- NUMBER SYSTEM -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        🔢
+                    </div>
+
+                    <h3>
+                        Number System
+                    </h3>
+
+                    <p>
+                        Practice factors, multiples,
+                        divisibility and remainders.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Number System')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+                <!-- LOGICAL -->
+
+                <article class="topic-card">
+
+                    <div class="topic-icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Logical Reasoning
+                    </h3>
+
+                    <p>
+                        Practice series, patterns,
+                        puzzles and logical questions.
+                    </p>
+
+                    <button
+                        class="practice-btn"
+                        onclick="startTest('Logical Reasoning')">
+
+                        Practice Now →
+
+                    </button>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TEST SCREEN ================= -->
+
+        <section id="testScreen">
+
+            <div class="test-header">
+
+                <div class="test-top">
+
+                    <div class="test-title">
+
+                        <h2 id="testTopic">
+                            Percentage Practice
+                        </h2>
+
+                        <p>
+                            Question
+                            <span id="currentNumber">1</span>
+                            of 10
+                        </p>
+
+                    </div>
+
+                    <div class="timer" id="timer">
+                        10:00
+                    </div>
+
+                </div>
+
+                <div class="progress-container">
+
+                    <div
+                        class="progress"
+                        id="progress">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="question-card">
+
+                <div
+                    class="question-number"
+                    id="questionNumber">
+                    QUESTION 1
+                </div>
+
+                <div
+                    class="question-text"
+                    id="questionText">
+                </div>
+
+                <div
+                    class="options"
+                    id="options">
+                </div>
+
+
+                <div class="test-actions">
+
+                    <button
+                        class="action-btn back-btn"
+                        onclick="backToTopics()">
+
+                        ← Topics
+
+                    </button>
+
+
+                    <button
+                        class="action-btn next-btn"
+                        id="nextButton"
+                        onclick="nextQuestion()">
+
+                        Next Question →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESULT SCREEN ================= -->
+
+        <section id="resultScreen">
+
+            <div class="result-card">
+
+                <div class="result-icon">
+                    🏆
+                </div>
+
+                <h2>
+                    Test Completed!
+                </h2>
+
+                <p id="resultMessage">
+                    Great work! Keep practicing.
+                </p>
+
+
+                <div class="result-stats">
+
+                    <div class="result-stat">
+
+                        <strong id="score">
+                            0/10
+                        </strong>
+
+                        <span>
+                            Score
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-stat">
+
+                        <strong id="accuracy">
+                            0%
+                        </strong>
+
+                        <span>
+                            Accuracy
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-stat">
+
+                        <strong id="timeTaken">
+                            00:00
+                        </strong>
+
+                        <span>
+                            Time Used
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-actions">
+
+                    <button
+                        class="action-btn back-btn"
+                        onclick="backToTopics()">
+
+                        ← Choose Topic
+
+                    </button>
+
+                    <button
+                        class="action-btn next-btn"
+                        onclick="retryTest()">
+
+                        🔄 Try New Questions
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        /* =====================================================
+           QUESTION BANK
+        ===================================================== */
+
+        const questionBank = {
+
+            "Percentage": [
+
+                {
+                    q: "What is 25% of 240?",
+                    options: ["50", "60", "70", "80"],
+                    answer: 1
+                },
+
+                {
+                    q: "20% of 350 is equal to?",
+                    options: ["60", "70", "80", "90"],
+                    answer: 1
+                },
+
+                {
+                    q: "A number is increased from 200 to 250. What is the percentage increase?",
+                    options: ["20%", "25%", "30%", "35%"],
+                    answer: 1
+                },
+
+                {
+                    q: "What is 15% of 600?",
+                    options: ["75", "80", "90", "100"],
+                    answer: 2
+                },
+
+                {
+                    q: "40% of a number is 80. What is the number?",
+                    options: ["160", "180", "200", "220"],
+                    answer: 2
+                },
+
+                {
+                    q: "10% of 500 + 20% of 300 = ?",
+                    options: ["100", "110", "120", "130"],
+                    answer: 2
+                },
+
+                {
+                    q: "If 30% of a number is 90, the number is:",
+                    options: ["200", "250", "300", "350"],
+                    answer: 2
+                },
+
+                {
+                    q: "A price of ₹800 is reduced by 10%. New price?",
+                    options: ["₹700", "₹720", "₹740", "₹760"],
+                    answer: 1
+                },
+
+                {
+                    q: "What percentage of 80 is 20?",
+                    options: ["20%", "25%", "30%", "35%"],
+                    answer: 1
+                },
+
+                {
+                    q: "If a number is increased by 20% and becomes 360, the original number is:",
+                    options: ["280", "300", "320", "340"],
+                    answer: 1
+                },
+
+                {
+                    q: "50% of 500 is:",
+                    options: ["200", "225", "250", "275"],
+                    answer: 2
+                },
+
+                {
+                    q: "5% of 1000 is:",
+                    options: ["25", "50", "75", "100"],
+                    answer: 1
+                }
+
+            ],
+
+
+            "Profit & Loss": [
+
+                {
+                    q: "A product is bought for ₹500 and sold for ₹600. What is the profit?",
+                    options: ["₹50", "₹75", "₹100", "₹125"],
+                    answer: 2
+                },
+
+                {
+                    q: "CP = ₹800 and SP = ₹720. What is the loss?",
+                    options: ["₹60", "₹70", "₹80", "₹90"],
+                    answer: 2
+                },
+
+                {
+                    q: "CP = ₹500 and SP = ₹600. Profit percentage?",
+                    options: ["10%", "15%", "20%", "25%"],
+                    answer: 2
+                },
+
+                {
+                    q: "CP = ₹1000 and loss = 10%. SP is:",
+                    options: ["₹850", "₹900", "₹950", "₹990"],
+                    answer: 1
+                },
+
+                {
+                    q: "A shopkeeper buys an item for ₹400 and sells it for ₹480. Profit percentage?",
+                    options: ["15%", "20%", "25%", "30%"],
+                    answer: 1
+                },
+
+                {
+                    q: "An item bought for ₹750 is sold at ₹675. Loss percentage?",
+                    options: ["5%", "8%", "10%", "12%"],
+                    answer: 2
+                },
+
+                {
+                    q: "If CP is ₹600 and profit is 25%, SP is:",
+                    options: ["₹700", "₹725", "₹750", "₹775"],
+                    answer: 2
+                },
+
+                {
+                    q: "If an article is sold for ₹900 at a loss of 10%, CP is:",
+                    options: ["₹950", "₹1000", "₹1050", "₹1100"],
+                    answer: 1
+                },
+
+                {
+                    q: "Profit = ₹120 and CP = ₹600. Profit percentage?",
+                    options: ["15%", "20%", "25%", "30%"],
+                    answer: 1
+                },
+
+                {
+                    q: "An article marked ₹1000 is sold at 20% discount. SP is:",
+                    options: ["₹750", "₹800", "₹850", "₹900"],
+                    answer: 1
+                },
+
+                {
+                    q: "If CP = ₹200 and SP = ₹250, profit is:",
+                    options: ["₹25", "₹40", "₹50", "₹60"],
+                    answer: 2
+                },
+
+                {
+                    q: "Loss is calculated as:",
+                    options: [
+                        "SP − CP",
+                        "CP − SP",
+                        "CP + SP",
+                        "CP × SP"
+                    ],
+                    answer: 1
+                }
+
+            ],
+
+
+            "Time & Work": [
+
+                {
+                    q: "If A can complete a work in 10 days, A's one-day work is:",
+                    options: ["1/5", "1/10", "1/15", "1/20"],
+                    answer: 1
+                },
+
+                {
+                    q: "A completes a job in 12 days. How much work does A complete in 3 days?",
+                    options: ["1/2", "1/3", "1/4", "1/6"],
+                    answer: 2
+                },
+
+                {
+                    q: "A can do a work in 20 days and B in 30 days. Their combined one-day work is:",
+                    options: ["1/10", "1/12", "1/15", "1/20"],
+                    answer: 1
+                },
+
+                {
+                    q: "If a work takes 8 days, how many days are required for half the work?",
+                    options: ["2", "3", "4", "6"],
+                    answer: 2
+                },
+
+                {
+                    q: "A does a job in 15 days. Work done in 5 days is:",
+                    options: ["1/2", "1/3", "1/4", "1/5"],
+                    answer: 1
+                },
+
+                {
+                    q: "If 5 workers finish a job in 12 days, more workers generally mean:",
+                    options: [
+                        "More days",
+                        "Same days",
+                        "Fewer days",
+                        "No relation"
+                    ],
+                    answer: 2
+                },
+
+                {
+                    q: "A completes work in 6 days. A's rate of work per day is:",
+                    options: ["1/3", "1/4", "1/5", "1/6"],
+                    answer: 3
+                },
+
+                {
+                    q: "Two people working together usually complete work:",
+                    options: [
+                        "Slower",
+                        "Faster",
+                        "Never",
+                        "At the same speed"
+                    ],
+                    answer: 1
+                },
+
+                {
+                    q: "If a person completes 1/5 of work per day, total time is:",
+                    options: ["3 days", "4 days", "5 days", "6 days"],
+                    answer: 2
+                },
+
+                {
+                    q: "Work efficiency is related to:",
+                    options: [
+                        "Rate of completing work",
+                        "Only salary",
+                        "Only age",
+                        "Only distance"
+                    ],
+                    answer: 0
+                }
+
+            ],
+
+
+            "Time, Speed & Distance": [
+
+                {
+                    q: "Speed is calculated as:",
+                    options: [
+                        "Distance × Time",
+                        "Distance ÷ Time",
+                        "Time ÷ Distance",
+                        "Distance + Time"
+                    ],
+                    answer: 1
+                },
+
+                {
+                    q: "A car travels 120 km in 3 hours. Speed?",
+                    options: ["30 km/h", "40 km/h", "50 km/h", "60 km/h"],
+                    answer: 1
+                },
+
+                {
+                    q: "If speed is 60 km/h, distance covered in 2 hours?",
+                    options: ["100 km", "110 km", "120 km", "130 km"],
+                    answer: 2
+                },
+
+                {
+                    q: "1 hour equals:",
+                    options: ["30 minutes", "45 minutes", "60 minutes", "90 minutes"],
+                    answer: 2
+                },
+
+                {
+                    q: "If distance is 100 km and speed is 50 km/h, time is:",
+                    options: ["1 hour", "2 hours", "3 hours", "4 hours"],
+                    answer: 1
+                },
+
+                {
+                    q: "When distance is fixed, increasing speed causes time to:",
+                    options: [
+                        "Increase",
+                        "Decrease",
+                        "Remain same",
+                        "Become zero"
+                    ],
+                    answer: 1
+                },
+
+                {
+                    q: "A train travels 300 km in 5 hours. Speed?",
+                    options: ["50", "60", "70", "80"],
+                    answer: 1
+                },
+
+                {
+                    q: "90 minutes equals:",
+                    options: ["1 hour", "1.25 hours", "1.5 hours", "2 hours"],
+                    answer: 2
+                },
+
+                {
+                    q: "Distance = Speed ×",
+                    options: [
+                        "Time",
+                        "Work",
+                        "Profit",
+                        "Percentage"
+                    ],
+                    answer: 0
+                },
+
+                {
+                    q: "A person walks at 5 km/h for 4 hours. Distance?",
+                    options: ["15 km", "20 km", "25 km", "30 km"],
+                    answer: 1
+                }
+
+            ],
+
+
+            "Average": [
+
+                {
+                    q: "Average of 10 and 20 is:",
+                    options: ["10", "15", "20", "30"],
+                    answer: 1
+                },
+
+                {
+                    q: "Average of 5, 10 and 15 is:",
+                    options: ["8", "10", "12", "15"],
+                    answer: 1
+                },
+
+                {
+                    q: "Average is calculated by:",
+                    options: [
+                        "Total ÷ Number of values",
+                        "Total × Number",
+                        "Total + Number",
+                        "Total − Number"
+                    ],
+                    answer: 0
+                },
+
+                {
+                    q: "Average of 20, 30 and 40 is:",
+                    options: ["20", "25", "30", "35"],
+                    answer: 2
+                },
+
+                {
+                    q: "Average of 10 numbers is 20. Their total is:",
+                    options: ["100", "150", "200", "250"],
+                    answer: 2
+                },
+
+                {
+                    q: "Average of 4 and 8 is:",
+                    options: ["4", "5", "6", "7"],
+                    answer: 2
+                },
+
+                {
+                    q: "Average of 6, 8, 10 is:",
+                    options: ["6", "7", "8", "9"],
+                    answer: 2
+                },
+
+                {
+                    q: "If average of 5 numbers is 10, sum is:",
+                    options: ["40", "50", "60", "70"],
+                    answer: 1
+                },
+
+                {
+                    q: "Average of 2, 4, 6, 8 is:",
+                    options: ["4", "5", "6", "7"],
+                    answer: 1
+                },
+
+                {
+                    q: "Average is also called:",
+                    options: [
+                        "Arithmetic Mean",
+                        "Median only",
+                        "Mode only",
+                        "Range"
+                    ],
+                    answer: 0
+                }
+
+            ],
+
+
+            "Ratio & Proportion": [
+
+                {
+                    q: "Simplify the ratio 10:20.",
+                    options: ["1:2", "2:3", "1:3", "2:5"],
+                    answer: 0
+                },
+
+                {
+                    q: "Ratio of 15 to 5 is:",
+                    options: ["2:1", "3:1", "4:1", "5:1"],
+                    answer: 1
+                },
+
+                {
+                    q: "If 2:3 = 10:x, x is:",
+                    options: ["12", "15", "18", "20"],
+                    answer: 1
+                },
+
+                {
+                    q: "Ratio 4:8 simplified is:",
+                    options: ["1:2", "2:3", "3:4", "4:5"],
+                    answer: 0
+                },
+
+                {
+                    q: "If A:B = 2:5 and A = 10, B =:",
+                    options: ["15", "20", "25", "30"],
+                    answer: 2
+                },
+
+                {
+                    q: "Ratio of 20 minutes to 1 hour is:",
+                    options: ["1:2", "1:3", "1:4", "1:5"],
+                    answer: 1
+                },
+
+                {
+                    q: "3:6 is equivalent to:",
+                    options: ["1:2", "2:3", "3:4", "4:5"],
+                    answer: 0
+                },
+
+                {
+                    q: "If x:y = 4:5 and x = 20, y is:",
+                    options: ["20", "25", "30", "35"],
+                    answer: 1
+                },
+
+                {
+                    q: "Ratio compares:",
+                    options: [
+                        "Two quantities",
+                        "Only one quantity",
+                        "Only percentages",
+                        "Only time"
+                    ],
+                    answer: 0
+                },
+
+                {
+                    q: "12:18 simplified is:",
+                    options: ["2:3", "3:4", "4:5", "1:2"],
+                    answer: 0
+                }
+
+            ],
+
+
+            "Simple & Compound Interest": [
+
+                {
+                    q: "Simple Interest formula is:",
+                    options: [
+                        "P × R × T / 100",
+                        "P + R + T",
+                        "P × R + T",
+                        "P / R / T"
+                    ],
+                    answer: 0
+                },
+
+                {
+                    q: "SI on ₹1000 at 10% for 1 year is:",
+                    options: ["₹50", "₹100", "₹150", "₹200"],
+                    answer: 1
+                },
+
+                {
+                    q: "Principal means:",
+                    options: [
+                        "Original amount",
+                        "Interest only",
+                        "Final amount only",
+                        "Rate"
+                    ],
+                    answer: 0
+                },
+
+                {
+                    q: "Rate is usually expressed as:",
+                    options: [
+                        "Percentage",
+                        "Kilometres",
+                        "Days only",
+                        "Rupees only"
+                    ],
+                    answer: 0
+                },
+
+                {
+                    q: "SI on ₹500 at 20% for 2 years is:",
+                    options: ["₹100", "₹150", "₹200", "₹250"],
+                    answer: 2
+                },
+
+                {
+                    q: "If P = ₹2000, R = 5%, T = 2 years, SI is:",
+                    options: ["₹100", "₹150", "₹200", "₹250"],
+                    answer: 2
+                },
+
+                {
+                    q: "Amount is generally:",
+                    options: [
+                        "Principal + Interest",
+                        "Principal − Interest",
+                        "Interest only",
+                        "Rate only"
+                    ],
+                    answer: 0
+                },
+
+                {
+                    q: "Compound interest is calculated on:",
+                    options: [
+                        "Principal only",
+                        "Principal plus accumulated interest",
+                        "Rate only",
+                        "Time only"
+                    ],
+                    answer: 1
+                },
+
+                {
+                    q: "If SI is ₹200 and principal is ₹1000, amount is:",
+                    options: ["₹800", "₹1000", "₹1200", "₹1400"],
+                    answer: 2
+                },
+
+                {
+                    q: "Time in the SI formula is measured in:",
+                    options: [
+                        "Years generally",
+                        "Kilometres",
+                        "Percentage",
+                        "Rupees"
+                    ],
+                    answer: 0
+                }
+
+            ],
+
+
+            "Probability": [
+
+                {
+                    q: "Probability of a certain event is:",
+                    options: ["0", "1", "2", "100"],
+                    answer: 1
+                },
+
+                {
+                    q: "Probability of an impossible event is:",
+                    options: ["0", "1", "2", "10"],
+                    answer: 0
+                },
+
+                {
+                    q: "Probability lies between:",
+                    options: ["0 and 1", "1 and 2", "2 and 5", "5 and 10"],
+                    answer: 0
+                },
+
+                {
+                    q: "A coin has how many possible outcomes?",
+                    options: ["1", "2", "3", "4"],
+                    answer: 1
+                },
+
+                {
+                    q: "A standard die has how many faces?",
+                    options: ["4", "5", "6", "8"],
+                    answer: 2
+                },
+
+                {
+                    q: "Probability of getting head in a fair coin toss is:",
+                    options: ["0", "1/4", "1/2", "1"],
+                    answer: 2
+                },
+
+                {
+                    q: "Probability of getting a 6 on a fair die is:",
+                    options: ["1/2", "1/3", "1/6", "1/4"],
+                    answer: 2
+                },
+
+                {
+                    q: "Total outcomes when tossing two coins are:",
+                    options: ["2", "3", "4", "6"],
+                    answer: 2
+                },
+
+                {
+                    q: "Probability is commonly written as:",
+                    options: [
+                        "Favourable outcomes / Total outcomes",
+                        "Total / Favourable",
+                        "Total × Favourable",
+                        "Total + Favourable"
+                    ],
+                    answer: 0
+                },
+
+                {
+                    q: "A probability of 0 means the event is:",
+                    options: [
+                        "Certain",
+                        "Impossible",
+                        "Likely",
+                        "Equal"
+                    ],
+                    answer: 1
+                }
+
+            ],
+
+
+            "Number System": [
+
+                {
+                    q: "Which is a prime number?",
+                    options: ["4", "6", "7", "9"],
+                    answer: 2
+                },
+
+                {
+                    q: "Smallest prime number is:",
+                    options: ["0", "1", "2", "3"],
+                    answer: 2
+                },
+
+                {
+                    q: "Which number is divisible by 2?",
+                    options: ["15", "21", "34", "37"],
+                    answer: 2
+                },
+
+                {
+                    q: "LCM of 2 and 3 is:",
+                    options: ["3", "5", "6", "9"],
+                    answer: 2
+                },
+
+                {
+                    q: "HCF of 12 and 18 is:",
+                    options: ["3", "4", "6", "9"],
+                    answer: 2
+                },
+
+                {
+                    q: "Which number is divisible by 5?",
+                    options: ["12", "23", "35", "47"],
+                    answer: 2
+                },
+
+                {
+                    q: "The only even prime number is:",
+                    options: ["1", "2", "3", "5"],
+                    answer: 1
+                },
+
+                {
+                    q: "10 × 10 equals:",
+                    options: ["10", "50", "100", "1000"],
+                    answer: 2
+                },
+
+                {
+                    q: "Which is an odd number?",
+                    options: ["20", "24", "31", "40"],
+                    answer: 2
+                },
+
+                {
+                    q: "The successor of 99 is:",
+                    options: ["98", "99", "100", "101"],
+                    answer: 2
+                }
+
+            ],
+
+
+            "Logical Reasoning": [
+
+                {
+                    q: "Find the next number: 2, 4, 6, 8, ?",
+                    options: ["9", "10", "11", "12"],
+                    answer: 1
+                },
+
+                {
+                    q: "Find the next number: 5, 10, 15, 20, ?",
+                    options: ["22", "23", "25", "30"],
+                    answer: 2
+                },
+
+                {
+                    q: "Which comes next? A, C, E, G, ?",
+                    options: ["H", "I", "J", "K"],
+                    answer: 1
+                },
+
+                {
+                    q: "If CAT is coded as DBU, DOG is coded as:",
+                    options: ["EPH", "EOG", "DPH", "FQI"],
+                    answer: 0
+                },
+
+                {
+                    q: "Find the odd one: Apple, Mango, Carrot, Banana",
+                    options: ["Apple", "Mango", "Carrot", "Banana"],
+                    answer: 2
+                },
+
+                {
+                    q: "Find the next number: 1, 4, 9, 16, ?",
+                    options: ["20", "24", "25", "30"],
+                    answer: 2
+                },
+
+                {
+                    q: "If all roses are flowers, then a rose is a:",
+                    options: ["Tree", "Flower", "Fruit", "Leaf"],
+                    answer: 1
+                },
+
+                {
+                    q: "Find the odd one: 2, 4, 6, 9",
+                    options: ["2", "4", "6", "9"],
+                    answer: 3
+                },
+
+                {
+                    q: "Which word does not belong? Dog, Cat, Cow, Rose",
+                    options: ["Dog", "Cat", "Cow", "Rose"],
+                    answer: 3
+                },
+
+                {
+                    q: "Find next: 10, 20, 30, 40, ?",
+                    options: ["45", "50", "55", "60"],
+                    answer: 1
+                }
+
+            ]
+
+        };
+
+
+        /* =====================================================
+           TEST VARIABLES
+        ===================================================== */
+
+        let selectedTopic = "";
+
+        let currentQuestions = [];
+
+        let currentQuestionIndex = 0;
+
+        let userAnswers = [];
+
+        let timerInterval;
+
+        let totalSeconds = 600;
+
+        let testStartTime;
+
+
+        /* =====================================================
+           SHUFFLE
+        ===================================================== */
+
+        function shuffle(array) {
+
+            const copied = [...array];
+
+            for (
+                let i = copied.length - 1;
+                i > 0;
+                i--
+            ) {
+
+                const j =
+                    Math.floor(
+                        Math.random() * (i + 1)
+                    );
+
+                [
+                    copied[i],
+                    copied[j]
+                ] =
+                [
+                    copied[j],
+                    copied[i]
+                ];
+
+            }
+
+            return copied;
+        }
+
+
+        /* =====================================================
+           START TEST
+        ===================================================== */
+
+        function startTest(topic) {
+
+            selectedTopic = topic;
+
+            const bank =
+                questionBank[topic];
+
+            if (!bank || bank.length === 0) {
+
+                alert(
+                    "Questions for this topic are not available yet."
+                );
+
+                return;
+
+            }
+
+
+            currentQuestions =
+                shuffle(bank).slice(
+                    0,
+                    Math.min(10, bank.length)
+                );
+
+
+            currentQuestionIndex = 0;
+
+            userAnswers =
+                new Array(
+                    currentQuestions.length
+                ).fill(null);
+
+
+            totalSeconds = 600;
+
+            testStartTime =
+                Date.now();
+
+
+            document.getElementById(
+                "topicScreen"
+            ).style.display = "none";
+
+
+            document.getElementById(
+                "resultScreen"
+            ).style.display = "none";
+
+
+            document.getElementById(
+                "testScreen"
+            ).style.display = "block";
+
+
+            document.getElementById(
+                "testTopic"
+            ).textContent =
+                topic + " Practice";
+
+
+            startTimer();
+
+            showQuestion();
+
+        }
+
+
+        /* =====================================================
+           SHOW QUESTION
+        ===================================================== */
+
+        function showQuestion() {
+
+            const question =
+                currentQuestions[
+                    currentQuestionIndex
+                ];
+
+
+            document.getElementById(
+                "currentNumber"
+            ).textContent =
+                currentQuestionIndex + 1;
+
+
+            document.getElementById(
+                "questionNumber"
+            ).textContent =
+                "QUESTION " +
+                (currentQuestionIndex + 1);
+
+
+            document.getElementById(
+                "questionText"
+            ).textContent =
+                question.q;
+
+
+            const optionsContainer =
+                document.getElementById(
+                    "options"
+                );
+
+
+            optionsContainer.innerHTML = "";
+
+
+            question.options.forEach(
+                (option, index) => {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    button.className =
+                        "option";
+
+
+                    button.textContent =
+                        String.fromCharCode(
+                            65 + index
+                        ) +
+                        ". " +
+                        option;
+
+
+                    if (
+                        userAnswers[
+                            currentQuestionIndex
+                        ] === index
+                    ) {
+
+                        button.classList.add(
+                            "selected"
+                        );
+
+                    }
+
+
+                    button.onclick =
+                        function () {
+
+                            selectOption(
+                                index
+                            );
+
+                        };
+
+
+                    optionsContainer.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+
+            const percentage =
+                (
+                    currentQuestionIndex /
+                    currentQuestions.length
+                ) * 100;
+
+
+            document.getElementById(
+                "progress"
+            ).style.width =
+                percentage + "%";
+
+
+            const nextButton =
+                document.getElementById(
+                    "nextButton"
+                );
+
+
+            if (
+                currentQuestionIndex ===
+                currentQuestions.length - 1
+            ) {
+
+                nextButton.textContent =
+                    "Submit Test ✓";
+
+                nextButton.className =
+                    "action-btn submit-btn";
+
+            } else {
+
+                nextButton.textContent =
+                    "Next Question →";
+
+                nextButton.className =
+                    "action-btn next-btn";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SELECT OPTION
+        ===================================================== */
+
+        function selectOption(index) {
+
+            userAnswers[
+                currentQuestionIndex
+            ] = index;
+
+
+            document
+                .querySelectorAll(".option")
+                .forEach(
+                    button =>
+                        button.classList.remove(
+                            "selected"
+                        )
+                );
+
+
+            const selected =
+                document.querySelectorAll(
+                    ".option"
+                )[index];
+
+
+            if (selected) {
+
+                selected.classList.add(
+                    "selected"
+                );
+
+            }
+
+        }
+
+
+        /* =====================================================
+           NEXT QUESTION
+        ===================================================== */
+
+        function nextQuestion() {
+
+            if (
+                currentQuestionIndex <
+                currentQuestions.length - 1
+            ) {
+
+                currentQuestionIndex++;
+
+                showQuestion();
+
+            } else {
+
+                submitTest();
+
+            }
+
+        }
+
+
+        /* =====================================================
+           TIMER
+        ===================================================== */
+
+        function startTimer() {
+
+            clearInterval(timerInterval);
+
+
+            updateTimer();
+
+
+            timerInterval =
+                setInterval(
+                    function () {
+
+                        totalSeconds--;
+
+                        updateTimer();
+
+
+                        if (
+                            totalSeconds <= 0
+                        ) {
+
+                            clearInterval(
+                                timerInterval
+                            );
+
+                            submitTest(true);
+
+                        }
+
+                    },
+                    1000
+                );
+
+        }
+
+
+        function updateTimer() {
+
+            const minutes =
+                Math.floor(
+                    totalSeconds / 60
+                );
+
+
+            const seconds =
+                totalSeconds % 60;
+
+
+            document.getElementById(
+                "timer"
+            ).textContent =
+                String(minutes).padStart(
+                    2,
+                    "0"
+                ) +
+                ":" +
+                String(seconds).padStart(
+                    2,
+                    "0"
+                );
+
+
+            const timer =
+                document.getElementById(
+                    "timer"
+                );
+
+
+            if (
+                totalSeconds <= 60
+            ) {
+
+                timer.style.background =
+                    "#fee2e2";
+
+                timer.style.color =
+                    "#dc2626";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SUBMIT TEST
+        ===================================================== */
+
+        function submitTest(autoSubmit = false) {
+
+            clearInterval(
+                timerInterval
+            );
+
+
+            let correct = 0;
+
+
+            currentQuestions.forEach(
+                (question, index) => {
+
+                    if (
+                        userAnswers[index] ===
+                        question.answer
+                    ) {
+
+                        correct++;
+
+                    }
+
+                }
+            );
+
+
+            const total =
+                currentQuestions.length;
+
+
+            const accuracy =
+                Math.round(
+                    (correct / total) * 100
+                );
+
+
+            const usedSeconds =
+                600 - totalSeconds;
+
+
+            const usedMinutes =
+                Math.floor(
+                    usedSeconds / 60
+                );
+
+
+            const remainingSeconds =
+                usedSeconds % 60;
+
+
+            document.getElementById(
+                "score"
+            ).textContent =
+                correct +
+                "/" +
+                total;
+
+
+            document.getElementById(
+                "accuracy"
+            ).textContent =
+                accuracy + "%";
+
+
+            document.getElementById(
+                "timeTaken"
+            ).textContent =
+                String(
+                    usedMinutes
+                ).padStart(2, "0") +
+                ":" +
+                String(
+                    remainingSeconds
+                ).padStart(2, "0");
+
+
+            let message = "";
+
+
+            if (accuracy >= 90) {
+
+                message =
+                    "Excellent! 🔥 Your aptitude preparation is strong.";
+
+            } else if (accuracy >= 70) {
+
+                message =
+                    "Great job! 💪 Keep practicing to improve further.";
+
+            } else if (accuracy >= 50) {
+
+                message =
+                    "Good start! 📚 Review the concepts and try again.";
+
+            } else {
+
+                message =
+                    "Keep going! 🚀 Practice more questions and improve.";
+
+            }
+
+
+            if (autoSubmit) {
+
+                message =
+                    "Time's up! ⏰ " +
+                    message;
+
+            }
+
+
+            document.getElementById(
+                "resultMessage"
+            ).textContent =
+                message;
+
+
+            document.getElementById(
+                "testScreen"
+            ).style.display =
+                "none";
+
+
+            document.getElementById(
+                "resultScreen"
+            ).style.display =
+                "block";
+
+        }
+
+
+        /* =====================================================
+           RETRY
+        ===================================================== */
+
+        function retryTest() {
+
+            startTest(
+                selectedTopic
+            );
+
+        }
+
+
+        /* =====================================================
+           BACK TO TOPICS
+        ===================================================== */
+
+        function backToTopics() {
+
+            clearInterval(
+                timerInterval
+            );
+
+
+            document.getElementById(
+                "testScreen"
+            ).style.display =
+                "none";
+
+
+            document.getElementById(
+                "resultScreen"
+            ).style.display =
+                "none";
+
+
+            document.getElementById(
+                "topicScreen"
+            ).style.display =
+                "block";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
